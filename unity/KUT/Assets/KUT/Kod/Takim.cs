@@ -6,18 +6,46 @@ namespace Kut
     /// Oyuncunun yanında eksik rolleri dolduran üç yapay arkadaş yürür.
     public partial class Oyun
     {
-        public readonly List<Bot> takim = new(); [NonSerialized] public bool takimAcik = true;
+        public readonly List<Bot> takim = new(); public bool takimAcik => takim.Count > 0;
         float cekT; static bool Tank(Canli c) => c is Kahraman k ? k.cls.ad == "alp" : c is Bot b && b.takim && b.cls.ad == "alp"; bool Bizden(Canli c) => c == P || c is Bot { takim: true };
         /// Kayıtlı karakter: bir kez seçilir, sonra hep onunla oynanır
         public static string Kayitli { get => PlayerPrefs.GetString("kut.karakter", ""); set { PlayerPrefs.SetString("kut.karakter", value); PlayerPrefs.Save(); } }
         void KarakterBul() { if (Kural.Siniflar.ContainsKey(Kayitli)) secili = Kayitli; else secili = Kural.Sira.OrderByDescending(KayitliSeviye).First(); }
 
-        void TakimKur()
+        // ---- takım: oyuncu kendisi kurar, en çok dört kişi ----
+        public const int TakimBoy = 4; static readonly float[] TakimPay = { 1, 1.05f, 1.1f, 1.15f };
+        /// Takım kalabalıklaştıkça yaratıktan gelen deneyim artar: 2 kişi 1.05, 3 kişi 1.1, 4 kişi 1.15, dördü de aynı klandansa 1.2
+        public bool KlanTakimi => Klan != "" && takim.Count >= 3 && takim.All(b => KlanUye.Contains(b.ad)); public float TakimDeneyim => KlanTakimi ? 1.2f : TakimPay[Mathf.Min(takim.Count, 3)];
+        /// Hasar payı: deneyim ve ganimet indirilen cana göre bölünür. Takım tek kişi sayılır, kendi içinde bölünmez.
+        public float Pay(Mob e) { float t = 0, b = 0; foreach (var (k, v) in e.hasar) { t += v; if (Bizden(k)) b += v; } return t > 0 ? b / t : 1; }
+        void TakimKur() { var ad = PlayerPrefs.GetString("kut.takimAd", "").Split(',', StringSplitOptions.RemoveEmptyEntries); foreach (var b in bot) if (ad.Contains(b.ad) && takim.Count < 3) Kat(b); }
+        void Kat(Bot b) { b.takim = true; b.olu = false; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
+        void TakimYaz() { PlayerPrefs.SetString("kut.takimAd", string.Join(",", takim.Select(b => b.ad))); PlayerPrefs.Save(); }
+        public bool Davet(Bot b) { if (P == null || b.takim || takim.Count >= 3) return false; Kat(b); if (Klan != "") KlanEkle(b.ad); TakimYaz(); ui.Haber(Dil.Al("joined", "n", b.ad), "#9ff0a8"); ui.Ses("seviye"); return true; }
+        public void Cikar(Bot b) { if (!b.takim) return; b.takim = b.olu = false; b.t = null; takim.Remove(b); foreach (var e in dusman) if (e.hedef == b) e.hedef = null; TakimYaz(); }
+        // sınama için: takımı üç farklı rolle doldurur ya da dağıtır
+        public void TakimDegis() { if (takim.Count > 0) { foreach (var b in takim.ToList()) Cikar(b); return; } foreach (var c in Kural.Sira) if (c != P.cls.ad) Davet(bot.First(q => q.cls.ad == c && !q.takim)); }
+
+        // ---- klan: gerçek oyuncular sunucuyla gelecek, şimdilik üyeler yapaydır ----
+        public const int KlanBedel = 1000, KlanSv = 5; public static string Klan { get => PlayerPrefs.GetString("kut.klan", ""); private set => PlayerPrefs.SetString("kut.klan", value); }
+        public static string[] KlanUye => PlayerPrefs.GetString("kut.klanUye", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        static void KlanEkle(string ad) { var l = KlanUye; if (!l.Contains(ad)) PlayerPrefs.SetString("kut.klanUye", string.Join(",", l.Append(ad))); }
+        public bool KlanKur(string ad) { ad = ad.Trim().Replace(",", ""); if (P == null || Klan != "" || ad.Length < 2 || P.akce < KlanBedel || P.lvl < KlanSv) return false; P.akce -= KlanBedel; Klan = ad; foreach (var b in takim) KlanEkle(b.ad); Kaydet(); ui.Bildir(ad, Dil.Al("clanMade")); ui.Ses("seviye"); fx.Isik(P.x, P.z, "#ffd76a"); return true; }
+
+        // ---- otomatik av ----
+        [NonSerialized] public bool farm; float farmX, farmZ, farmT, farmBos;
+        public void FarmDegis() { if (P == null || P.olu || evre != Evre.Oyun || panel || ors || konusan != null) return; farm = !farm; farmX = P.x; farmZ = P.z; farmBos = 0; git = false; if (!farm) P.savas = false; ui.Bildir("", Dil.Al(farm ? "farmOn" : "farmOff")); ui.Ses("tik"); ui.Gorevi(); }
+        void FarmAkli(float dt)
         {
-            takim.Clear(); if (!takimAcik) return; foreach (var c in Kural.Sira) { if (c == P.cls.ad) continue; var b = bot.First(q => q.cls.ad == c && !takim.Contains(q)); b.takim = true; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
+            farmT -= dt; if (P.hp < P.max * .45f) Ic(); if (!(P.savas && Gecerli(P.kilit, 22)))
+            {
+                float Puan(Mob q) => U(q, P) - (Simdiki.diyar == Zemin.No && Simdiki.tur.Contains(q.tur.ad) ? 9 : 0); bool Uygun(Mob q) => Gecerli(q, 40) && !q.tur.bas && q.tur.ad != "vein" && (q.x - farmX) * (q.x - farmX) + (q.z - farmZ) * (q.z - farmZ) < 18 * 18 && q.lv <= P.lvl + 3 && KacVurus(q) < 12 && (q.hedef == null || Bizden(q.hedef));
+                // canı azsa ve iksiri yoksa biraz dinlenir
+                var m = Saldiran(8) ?? (P.hp < P.max * .35f && P.pot < 1 ? null : dusman.Where(Uygun).OrderBy(Puan).FirstOrDefault()); if (m != null) { farmBos = 0; P.kilit = m; P.savas = true; P.bekleyen = 0; } else { if (P.hp > P.max * .6f) farmBos += dt; if (farmBos > 20) { farm = false; ui.Bildir("", Dil.Al("farmNone")); return; } Yuru(dt, farmX, farmZ, 2.5f); return; }
+            }
+            if (farmT > 0 || P.kilit == null || U(P.kilit, P) - P.kilit.r > Mathf.Max(3, P.cls.menzil)) return; farmT = .9f; bool can = P.hp < P.max * .6f; if (P.cls.ad is "kam" or "ocakli" && !can && P.cd1 <= 0) Yetenek(1); else if (P.cd1 <= 0) Yetenek(P.cls.ad == "kam" && can && P.cd2 <= 0 ? 2 : 1); else if (P.cd2 <= 0 && (P.cls.ad != "kam" || can)) Yetenek(2); else if (P.cd3 <= 0 && !string.IsNullOrEmpty(P.yol) && Pesinde > 1) Yetenek(3);
         }
         float TakimCan(Bot b) => Mathf.Round(b.cls.hp * (1 + (P.lvl - 1) * .13f) * 1.5f);
-        public void TakimDegis() { takimAcik = !takimAcik; PlayerPrefs.SetInt("kut.takim", takimAcik ? 1 : 0); if (P == null) return; if (takimAcik) TakimKur(); else { foreach (var b in takim) { b.takim = b.olu = false; b.t = null; foreach (var e in dusman) if (e.hedef == b) e.hedef = null; } takim.Clear(); } }
         // yürürken dizilim: Alp önde, Ocaklı yanda, Kam ve Avcı arkada
         (float x, float z) Yeri(Bot b) { var (yan, on) = b.cls.ad switch { "alp" => (-.8f, 2.6f), "ocakli" => (2, .7f), "kam" => (-1.5f, -2.4f), _ => (1.6f, -2.7f) }; float s = Mathf.Sin(P.rot), c = Mathf.Cos(P.rot); return (P.x + s * on + c * yan, P.z + c * on - s * yan); }
         void BotYuru(Bot b, float gx, float gz, float pay, float hiz, float dt)

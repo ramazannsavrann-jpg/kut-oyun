@@ -113,3 +113,22 @@ place.solucan	Worms	Solucanlar
 place.yavru	Wolf Cubs	Yavrular
 s.0	Kill 5 worms beside the camp	Obanın yanındaki 5 solucanı öldür
 s.1	Hunt 6 wolf cubs	6 kurt yavrusu avla
+teamTitle	Team and clan	Takım ve klan
+teamMake	+ Team	+ Takım kur
+teamAdd	+ Invite	+ Davet et
+teamXp	Experience ×{x}.  2 players ×1.05, 3 players ×1.1, 4 players ×1.15, 4 clan mates ×1.2	Deneyim ×{x}.  2 kişi ×1.05, 3 kişi ×1.1, 4 kişi ×1.15, dördü de klandan ×1.2
+invite	Invite	Davet et
+kick	Remove	Çıkar
+others	Others {a}/{b}	Diğerleri {a}/{b}
+joined	{n} joined your team	{n} takımına katıldı
+clanName	Clan name	Klan adı
+clanMake	Found, {g} silver	Klan kur, {g} akçe
+clanMade	Your clan is founded	Klanın kuruldu
+clanNeed	You need level {l}, {g} silver and a name	{l}. seviye, {g} akçe ve bir ad gerekiyor
+clanInfo	Clan: {n}  ·  members: {u}	Klan: {n}  ·  {u} üye
+farmOn	Auto hunt on. Move to change the place, tap again to stop.	Otomatik av açık. Yürürsen yerin değişir, durdurmak için yine dokun.
+farmOff	Auto hunt off	Otomatik av kapandı
+farmNone	No suitable monster left here	Burada sana uygun yaratık kalmadı
+shareMe	yours {p}%	senin %{p}
+shareTeam	team {p}%	takım %{p}
+shareGot	Your share {p}%	Payın %{p}
