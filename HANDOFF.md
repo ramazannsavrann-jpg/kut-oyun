@@ -56,6 +56,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 4 (0.1.4):** ikinci harita **Devin Omzu**. Haritalar `Kural.Diyarlar` içinde, etkin olan `Kural.D` / `Zemin.No`; geçiş `Oyun.Gec` (`Av.cs`), yol taşı ya da büyük haritadaki tuşla, yedi oba görevi bitince açılır. Yükseklik, engel, küçük harita ve dizilim `araclar/gercek/omuz.py` ile üretilir (`zemin2.bytes`, `zemin2.png`, `aktarim/omuz.json`), sahneye `GercekKur.OmuzYap` koyar. Yeni düşman modelleri `araclar/gercek/kit2.py`. Düşman özel saldırısı `Tur.oz`: atla, yuvar, ayaz (daire, yavaşlatır), ez (önüne vurur), tos (boğa, taşa çarpınca sersemler). Oynanış: son anda kaçma ödülü (`TamZamaninda`), dolmak üzere olan yeteneğin sıraya alınması, koşunca saldırının sürmesi, hedef değiştirme tuşu, menüde "sıradaki hedef" ve titreşim. Yedi yeni görev, altı av görevi. Sınama: `OyunKur.Dene -kisim 2` (`-poz 1` yalnız görüntü).
 
+**Sürüm 5 (0.1.5), kullanıcının geri bildirimi:** yaratıklar kaçınca bırakır (`kovT`, `vazT`), aynı anda en çok üçü saldırır; vuruş taşa (dev damarı) yalnız dokununca ya da görev isteyince gider (`VurBas`); kamera varsayılan arkadan, kamera tuşuyla üç duruş, parmakla her açı, açı kaydedilir; can azalınca yalnız kenarlar kızarır. İlk ölçüm: Devin Omzu'nda 48 fps (1080x2340, 0.1.4). Sınama: `-kisim 2 -poz 2`.
+
 **Unity'de henüz olmayanlar:** üçüncü ve sonraki bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |
