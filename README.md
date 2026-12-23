@@ -33,11 +33,16 @@ Web denemesinden görüntü:
 - [x] Tarayıcıda oynanan tek kişilik deneme, yapay oyuncularla (`web-deneme`)
 - [x] Sekiz parça kuşam, çanta, ortak depo, güç ve yetenek puanları, sınıf başına iki uzmanlık (`web-deneme/gear.js`, `web-deneme/panel.js`)
 - [x] Dalga dalga yonga çağıran dev damarı, yere saçılan ganimet, küçük harita, göreve yürüme, otomatik av
+- [x] 8'e 8 klan savaşı denemesi, yapay savaşçılarla (`web-deneme/war.js`). Denge ayarı sürüyor
+- [x] Boş yerleri botların tutması, oyuncu gelince bir botun ayrılması: kural hazır (`web-deneme/seats.js`)
+- [ ] Bu kuralın oba ve savaşa bağlanması
 - [x] Deneme mağazası: altın, premium, sezon bileti, seviye fonu, kılıklar, yoldaşlar. Gerçek ödeme yok (`web-deneme/shop.js`)
 - [x] Telefonun dilinde açılma, ana dil İngilizce (`web-deneme/lang.js`)
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
 - [ ] Yürüme, savaş ve demircinin Unity'ye taşınması
 - [ ] Gerçek çok oyunculu sunucu
+
+Kaldığımız yer ve sıradaki işler: [HANDOFF.md](HANDOFF.md)
 
 ## Klasörler
 

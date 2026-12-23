@@ -2,6 +2,7 @@
 import { t, pct, num } from './lang.js';
 import * as GR from './gear.js';
 import { RESPEC } from './shop.js';
+import { COLOR, TITLES, titleOf } from './war.js';
 
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const IC = {
@@ -76,5 +77,16 @@ export const panels = (game, S) => {
     d.innerHTML = `<h2>${t('trader')}</h2><p>${t('traderSub', { n: P.pot })}</p>${note ? `<p class="not">${note}</p>` : ''}<div class="sat">${[5, 20].map(n => `<button class="btn" data-n="${n}" ${P.gold < c * n ? 'disabled' : ''}>${t('buyPot', { n, g: c * n })}</button>`).join('')}</div><div class="sat"><button class="btn alt" id="kapa">${t('back')}</button><button class="btn alt" id="dpo">${t('openStore')}</button></div>`;
     d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const n = +b.dataset.n; if (P.gold < c * n) return; P.gold -= c * n; P.pot = Math.min(99, P.pot + n); S().coin(); g.refresh(); g.save(); trader() }); $('kapa').onclick = shut; $('dpo').onclick = () => { shut(); store = true; hero('gear') };
   };
-  return { hero, forge, trader, close, name, kind };
+  // ---- clan war ----
+  const warSheet = () => {
+    const g = game(), P = g.P, w = g.purse.s, d = $('dem'), shut = () => { d.hidden = true; g.G.pause = false; $('hud').style.visibility = '' }; w.clan ??= { name: '', color: 't' }; if (g.G.phase !== 'oyun') return g.ui.toast(t('warOnlyDay'), ''); d.hidden = false; g.G.pause = true; g.G.hold = false; $('hud').style.visibility = 'hidden'; const n = titleOf(P.glory), nx = TITLES[n + 1];
+    d.innerHTML = `<h2>${t('warTitle')}</h2><p>${t('warSub')}</p><ul class="kural">${[1, 2, 3].map(i => `<li>${t('warRule' + i)}</li>`).join('')}</ul><p><b class="altinr">${t('title.' + n)}, ${t('glory', { n: P.glory })}</b>. ${t('record', { w: P.won, l: P.lost })}. ${nx ? t('nextTitle', { n: nx - P.glory, t: t('title.' + (n + 1)) }) : ''}</p><h3>${t('clanName')}</h3><input id="kad" maxlength="16" autocomplete="off" aria-label="${t('clanName')}" value="${esc(w.clan.name || t('clanDefault'))}"><h3>${t('clanColor')}</h3><div class="renkler" role="group" aria-label="${t('clanColor')}">${['t', 'b', 'y', 'g'].map(c => `<button type="button" data-c="${c}" aria-pressed="${w.clan.color === c}"><i style="background:${COLOR[c]}"></i>${t('col.' + c)}</button>`).join('')}</div><p class="kucuk">${t('warBots')}</p><div class="sat"><button class="btn alt" id="kapa">${t('back')}</button><button class="btn" id="svs">${t('warStart')}</button></div>`;
+    const keep = () => { w.clan.name = $('kad').value.trim().replace(/\s+/g, ' ') || t('clanDefault') }; d.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { keep(); w.clan.color = b.dataset.c; warSheet() }); $('kapa').onclick = () => { keep(); g.purse.save(); shut() }; $('svs').onclick = () => { keep(); g.purse.save(); shut(); g.warStart(w.clan.name, w.clan.color) };
+  };
+  const warEnd = r => {
+    const g = game(), q = g.warReward(r), d = $('son'), row = x => `<li class="${x.me ? 'ben' : ''}"><i style="background:${COLOR[x.team ? 'r' : r.color]}"></i><span>${esc(x.name)}${x.me ? '' : ` <small>${t('cls.' + x.cls)}</small>`}</span><span>${x.k} / ${x.d}</span><span>${num(Math.round(x.dmg))}</span></li>`, me = r.rows.find(x => x.me), top = r.rows.slice(0, 6); if (!top.includes(me)) top.push(me); d.hidden = false; $('hud').hidden = true;
+    d.innerHTML = `<h2 style="color:${r.win ? 'var(--gold)' : '#ff9a85'}">${t(r.win ? 'won' : 'lost')}</h2><p class="skorb"><b style="color:${COLOR[r.color]}">${esc(r.clan)} ${r.score[0]}</b><b style="color:${COLOR.r}">${r.score[1]} ${esc(r.foe)}</b></p>${q.up ? `<p class="not">${t('newTitle', { t: t('title.' + q.title) })}</p>` : ''}<p>${t('warReward', { g: q.g, k: q.k, o: q.o })}${q.it ? ' ' + t('warItem', { n: `<b style="color:${GR.RAR[q.it.r].c}">${esc(name(q.it))}</b>` }) : ''}. ${r.mvp ? t('best', { n: esc(r.mvp.name) }) : ''}</p><ol class="savas"><li class="bas"><i></i><span>${t('fighter')}</span><span>${t('downFell')}</span><span>${t('dmgCol')}</span></li>${top.map(row).join('')}</ol><div class="sat"><button class="btn alt" id="s0">${t('backCamp')}</button><button class="btn" id="s1b">${t('fightAgain')}</button></div>`;
+    const out = again => { d.hidden = true; $('hud').hidden = false; g.warLeave(); g.ui.path(g.P); g.ui.dot(g.P); if (again) g.warStart(g.purse.s.clan.name, g.purse.s.clan.color) }; $('s0').onclick = () => out(false); $('s1b').onclick = () => out(true);
+  };
+  return { hero, forge, trader, close, name, kind, warSheet, warEnd };
 };

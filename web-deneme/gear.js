@@ -34,7 +34,7 @@ export const strength = (P, atkClass, hp) => { const d = total(P); return Math.r
 
 // ---- fresh hero and old saves ----
 export const equipNew = plus => [make(0, 0, 0, plus || 0), null, make(2, 0, 0), null, make(4, 0, 0), null, null, null];
-export const heal = P => { P.eq ??= equipNew(P.plus); P.bag ??= []; P.st ??= {}; P.sk ??= {}; P.path ??= null; P.pot ??= 5; for (const it of [...P.eq, ...P.bag]) if (it && it.i > uid) uid = it.i; return P };
+export const heal = P => { P.eq ??= equipNew(P.plus); P.bag ??= []; P.st ??= {}; P.sk ??= {}; P.path ??= null; P.pot ??= 5; P.glory ??= 0; P.won ??= 0; P.lost ??= 0; for (const it of [...P.eq, ...P.bag]) if (it && it.i > uid) uid = it.i; return P };
 
 // ---- helpers behind the "recommended" buttons ----
 const PLAN = { alp: ['m', 'v', 'm', 'v', 'a'], kam: ['s', 'm', 's', 'v'], avci: ['m', 'a', 'm', 'a', 'v'], ocakli: ['m', 'v', 'm', 's'] };

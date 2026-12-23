@@ -11,14 +11,15 @@ export const ITEMS = [
   { id: 'raven', k: 'outfit', gold: 450, a: '#262433', b: '#46557a', t: '#c3ccd6' }, { id: 'sea', k: 'outfit', gold: 450, a: '#1c5688', b: '#d9ceb2', t: '#e2b24a' }, { id: 'rose', k: 'outfit', gold: 450, a: '#b04a70', b: '#5d3a72', t: '#f3cda6' }, { id: 'khan', k: 'outfit', gold: 900, a: '#ece2ca', b: '#8d1f2b', t: '#ffc62e' }, { id: 'raider', k: 'outfit', starter: 1, a: '#2f6240', b: '#8a5228', t: '#e09a3e' },
   { id: 'gfire', k: 'glow', gold: 250, a: '#ff7a1c' }, { id: 'gfrost', k: 'glow', gold: 250, a: '#8fd8ff' }, { id: 'gspirit', k: 'glow', gold: 250, a: '#b06bff' },
   { id: 'pup', k: 'pet', gold: 700, a: '#e8742a', b: '#ffd061' }, { id: 'frostpup', k: 'pet', gold: 700, a: '#9fc6e0', b: '#ffffff' }, { id: 'shard', k: 'pet', pass: 10, a: '#736f88', b: '#ffb52e' },
+  { id: 'war_t', k: 'war', a: '#1c9a93', b: '#124a55', t: '#ffd061' }, { id: 'war_b', k: 'war', a: '#2f6fd0', b: '#1b2f5c', t: '#e8eef6' }, { id: 'war_y', k: 'war', a: '#e0a51c', b: '#5c3b14', t: '#fff0c8' }, { id: 'war_g', k: 'war', a: '#469a3c', b: '#1f4526', t: '#ffe08a' }, { id: 'war_r', k: 'war', a: '#c92f22', b: '#3a1420', t: '#2b2026' },
   { id: 'nturq', k: 'name', gold: 100, a: '#6ff5e2' }, { id: 'ngold', k: 'name', gold: 100, a: '#ffcf4a' },
 ];
 export const item = id => ITEMS.find(i => i.id === id), KINDS = ['outfit', 'glow', 'pet', 'name'];
 // season pass: 10 levels, number = gold, text = item
 export const STEP = 250, FREE = [10, 0, 10, 0, 20, 0, 20, 0, 20, 'nturq'], PAID = [50, 'gfrost', 50, 'nturq', 50, 'sea', 50, 50, 50, 'shard'];
-const SP = { wolf: 3, boz: 5, yonga: 5, vein: 8, konco: 80, yurek: 20, quest: 20, forge: 4, night: 150 };
+const SP = { wolf: 3, boz: 5, yonga: 5, vein: 8, konco: 80, yurek: 20, quest: 20, forge: 4, night: 150, warWin: 80, warLoss: 35 };
 
-const KEY = 'kut1-kese', empty = () => ({ gold: 0, own: [], wear: {}, sp: 0, pass: false, starter: false, free: 0, paid: 0, log: [], tal: 1, talW: null, bag: 0, depo: 0, store: [], prem: 0, fund: false, fundN: 0, respec: 0, hunt: null });
+const KEY = 'kut1-kese', empty = () => ({ gold: 0, own: [], wear: {}, sp: 0, pass: false, starter: false, free: 0, paid: 0, log: [], tal: 1, talW: null, bag: 0, depo: 0, store: [], prem: 0, fund: false, fundN: 0, respec: 0, hunt: null, clan: { name: '', color: 't' } });
 export const wallet = () => {
   let w = empty(); try { w = { ...w, ...JSON.parse(localStorage.getItem(KEY)) } } catch { }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(w)) } catch { } };
