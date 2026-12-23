@@ -62,6 +62,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 7 (0.1.7), kullanıcının kararları:** takım kendiliğinden gelmez, oyuncu kurar (`Davet`, `Cikar`, en çok 4 kişi). Hasar payı: deneyim ve ganimet indirilen cana göre bölünür, takım tek kişi sayılır (`Mob.hasar`, `Pay`). Takım çarpanı 1.05 / 1.1 / 1.15, dördü de klandansa 1.2 (`TakimDeneyim`; Metin2'de 4 kişi %26, Knight'ta 4 kişinin toplamı %160). Klan 5. seviyede 1000 akçeyle kurulur (`KlanKur`), üyeler şimdilik yapay, gerçek klan sunucu ister. Otomatik av `FarmAkli`: görev yaratığını yeğler, yürüyünce yeri değişir. Seviye eğrisi `Gerek` ağırlaştırıldı. Sınama: `-kisim 2 -poz 4` (`-kisa 1` hızlı), takımlı oynatma `-takim 1`.
 
+**Sürüm 8 (0.1.8):** devler yalnız dokunulunca hedef olur (`giantTap`), yoldaşlar dairesinden kaçar; Avcı düğmesi yeniden çizildi (`araclar/yay_simge.py`); takım devleri Kor Ata (oba, sv12) ve Ayaz Ata (donmuş göl, sv20): `Tur.dev`. Son 6 saniyede 3 ayrı kişi vurmuyorsa kabuk kapanır (`KabukKapali`): hasar yirmide bire iner, can dolar. Ödül: başka yerden düşmeyen **Kadim** (r=4, +4) eşya, ilk devirişte silah kesin, sonra %60. Demirci şansı Knight düzenine çekildi. Kullanıcı Knight/Metin2 örneklerini tek tek vermek istemiyor, kendimiz inceleyip uyarlayacağız: `KNIGHT_METIN_INCELEME.md` (yapım sırası da orada). Sınama: `-kisim 2 -poz 5`.
+
 **Unity'de henüz olmayanlar:** üçüncü ve sonraki bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |

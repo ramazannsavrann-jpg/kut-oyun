@@ -4,11 +4,11 @@ namespace Kut
 {
     /// Sınıflar, düşmanlar, görevler: web denemesindeki game.js ile aynı sayılar.
     public class Sinif { public string ad, model; public float hp, atk, menzil, hiz, s1, s2; public int yakin; public float boy = 1, zarar = 1; }
-    public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1, zirh; public Vector2Int akce; public string oz, klip; public bool bas, tas; }
+    public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1, zirh; public Vector2Int akce; public string oz, klip; public bool bas, tas, dev; }
     public class Alan { public string tur; public float x, z, r; public int n, lv; [NonSerialized] public int olen; }
     public class Gorev { public string yazi; public string[] tur; public int n; public bool demirci, av, gec; public int diyar; public Func<Vector3?> yer; }
     /// Bir harita: avlar, damarlar, oba yerleri, büyük düşman
-    public class Diyar { public string ad; public Alan[] alanlar; public Vector2[] damarlar; public Vector2 ors, durak, sifaci, kapi, dogus, basYer; public string bas; public int basLv, basDon; public float ka; public (string k, float x, float z, string renk)[] yerler; }
+    public class Diyar { public string ad; public Alan[] alanlar; public Vector2[] damarlar; public Vector2 ors, durak, sifaci, kapi, dogus, basYer; public string bas, dev; public int basLv, basDon, devLv; public Vector2 devYer; public float ka; public (string k, float x, float z, string renk)[] yerler; }
 
     public static class Kural
     {
@@ -29,6 +29,9 @@ namespace Kut
             ["yonga"] = new() { ad = "yonga", zirh = 7, oz = "yuvar", tas = true, model = "Yonga", hp = 52, dmg = 8, spd = 3.4f, r = .75f, xp = 21, akce = new(12, 22), koz = .5f, h = 1.8f },
             ["konco"] = new() { ad = "konco", zirh = 8, bas = true, model = "Karakoncolos", hp = 1250, dmg = 24, spd = 3.6f, r = 1.3f, xp = 240, akce = new(200, 260), koz = 1, h = 3.1f },
             ["vein"] = new() { ad = "vein", zirh = 5, tas = true, model = "DevDamari", hp = 420, dmg = 0, spd = 0, r = 1.2f, xp = 34, akce = new(20, 30), koz = 1, h = 3 },
+            // takım devleri: kabukları yalnız üç kişi birden vurunca açılır
+            ["korata"] = new() { ad = "korata", zirh = 10, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Yonga", hp = 25000, dmg = 29, spd = 2.6f, r = 1.7f, xp = 1500, akce = new(2200, 3000), koz = 1, h = 4.6f, boy = 2.45f },
+            ["ayazata"] = new() { ad = "ayazata", zirh = 14, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Buzul", hp = 48000, dmg = 29, spd = 2.8f, r = 1.8f, xp = 4200, akce = new(4500, 6000), koz = 1, h = 4.9f, boy = 2.6f },
             // Devin Omzu
             ["ak"] = new() { ad = "ak", zirh = 8, oz = "atla", model = "AkKurt", hp = 64, dmg = 8, spd = 5.8f, r = .78f, xp = 34, akce = new(20, 34), koz = .4f, h = 1.7f, boy = 1.22f },
             ["obur"] = new() { ad = "obur", zirh = 6, oz = "ayaz", model = "Obur", hp = 60, dmg = 8, spd = 4.2f, r = .6f, xp = 38, akce = new(22, 38), koz = .45f, h = 2 },
@@ -38,18 +41,18 @@ namespace Kut
         };
         public static readonly Diyar[] Diyarlar =
         {
-            new() { ad = "land.0", bas = "konco", basLv = 9, basDon = 240, basYer = new(-3, 41), ors = new(6.9f, -3.5f), durak = new(6.75f, -2.35f), sifaci = new(-7.2f, 1.2f), kapi = new(-4.5f, 9), dogus = new(0, 3),
+            new() { ad = "land.0", dev = "korata", devLv = 12, devYer = new(-36, 33), bas = "konco", basLv = 9, basDon = 240, basYer = new(-3, 41), ors = new(6.9f, -3.5f), durak = new(6.75f, -2.35f), sifaci = new(-7.2f, 1.2f), kapi = new(-4.5f, 9), dogus = new(0, 3),
                 alanlar = new Alan[] { new() { tur = "solucan", x = 13, z = 9, r = 5, n = 7, lv = 1 }, new() { tur = "yavru", x = -2, z = 17, r = 5, n = 6, lv = 2 }, new() { tur = "wolf", x = 0, z = -29, r = 8.5f, n = 9, lv = 3 }, new() { tur = "yonga", x = -29, z = 13, r = 10, n = 8, lv = 4 }, new() { tur = "yonga", x = 30, z = 17, r = 10, n = 8, lv = 5 }, new() { tur = "boz", x = 2, z = 31, r = 9.5f, n = 8, lv = 7 } },
                 damarlar = new Vector2[] { new(-8, -28), new(9, -30), new(-35, 8), new(-23, 20), new(35, 11), new(25, 24), new(13, 35) },
-                yerler = new[] { ("place.giant", 0f, -43f, "#b8a6c0"), ("place.solucan", 13, 9, "#ff4a38"), ("place.yavru", -2, 17, "#ff4a38"), ("place.wolf", 0, -29, "#ff4a38"), ("place.yonga", -29, 13, "#ff4a38"), ("place.yonga", 30, 17, "#ff4a38"), ("place.boz", 6, 30, "#ff4a38"), ("place.konco", -4, 41, "#ff4a38"), ("place.camp", 0, 4, "#fff4e0"), ("place.smith", 9, -4, "#ffd76a"), ("place.healer", -10, 0, "#6ff5e2"), ("place.gate", -4.5f, 9, "#b272f5") } },
-            new() { ad = "land.1", bas = "boga", basLv = 17, basDon = 300, basYer = new(17, -33), ors = new(3.3f, 29.5f), durak = new(2.6f, 28.3f), sifaci = new(-3.5f, 29.8f), kapi = new(0, 41.4f), dogus = new(0, 35),
+                yerler = new[] { ("place.giant", 0f, -43f, "#b8a6c0"), ("place.korata", -36, 33, "#b272f5"), ("place.solucan", 13, 9, "#ff4a38"), ("place.yavru", -2, 17, "#ff4a38"), ("place.wolf", 0, -29, "#ff4a38"), ("place.yonga", -29, 13, "#ff4a38"), ("place.yonga", 30, 17, "#ff4a38"), ("place.boz", 6, 30, "#ff4a38"), ("place.konco", -4, 41, "#ff4a38"), ("place.camp", 0, 4, "#fff4e0"), ("place.smith", 9, -4, "#ffd76a"), ("place.healer", -10, 0, "#6ff5e2"), ("place.gate", -4.5f, 9, "#b272f5") } },
+            new() { ad = "land.1", dev = "ayazata", devLv = 20, devYer = new(0, 4), bas = "boga", basLv = 17, basDon = 300, basYer = new(17, -33), ors = new(3.3f, 29.5f), durak = new(2.6f, 28.3f), sifaci = new(-3.5f, 29.8f), kapi = new(0, 41.4f), dogus = new(0, 35),
                 alanlar = new Alan[] { new() { tur = "ak", x = -24, z = 21, r = 8.5f, n = 8, lv = 10 }, new() { tur = "ak", x = 23, z = 23, r = 8, n = 6, lv = 11 }, new() { tur = "obur", x = -28, z = -6, r = 9, n = 8, lv = 12 }, new() { tur = "buz", x = 27, z = -3, r = 9, n = 7, lv = 13 }, new() { tur = "arcura", x = -15, z = -28, r = 9, n = 5, lv = 15 } },
                 damarlar = new Vector2[] { new(-10, 17), new(34, 12), new(-38, 7), new(-34, -20), new(32, -15), new(1, -17), new(-27, -34) },
-                yerler = new[] { ("place.ak", -24f, 21f, "#ff4a38"), ("place.ak", 23, 23, "#ff4a38"), ("place.obur", -28, -6, "#ff4a38"), ("place.buz", 27, -3, "#ff4a38"), ("place.arcura", -15, -28, "#ff4a38"), ("place.boga", 17, -33, "#ff4a38"), ("place.lake", 0, 4, "#8fd8ff"), ("place.camp", 0, 31, "#fff4e0"), ("place.gate", 0, 41, "#b272f5") } },
+                yerler = new[] { ("place.ak", -24f, 21f, "#ff4a38"), ("place.ak", 23, 23, "#ff4a38"), ("place.obur", -28, -6, "#ff4a38"), ("place.buz", 27, -3, "#ff4a38"), ("place.arcura", -15, -28, "#ff4a38"), ("place.boga", 17, -33, "#ff4a38"), ("place.ayazata", 0, 4, "#b272f5"), ("place.camp", 0, 31, "#fff4e0"), ("place.gate", 0, 41, "#b272f5") } },
         };
         public static Diyar D => Diyarlar[Zemin.No]; public static Vector2 Ors => D.ors; public static Vector2 Durak => D.durak; public static Vector2 Sifaci => D.sifaci;
         public static readonly string[,] Botlar = { { "Borte", "alp" }, { "Tomris07", "avci" }, { "IronFist", "ocakli" }, { "Moonveil", "kam" }, { "Kursad34", "alp" }, { "Mistral", "avci" }, { "QuietArrow", "avci" }, { "SkyWolf", "ocakli" }, { "Asena", "kam" }, { "SaltyCoffee", "alp" }, { "Yamtar", "ocakli" }, { "NovaBlade", "kam" } };
-        public static readonly int[] Sans = { 95, 90, 80, 70, 60, 50, 40, 30, 20 };
+        public static readonly int[] Sans = { 100, 100, 100, 75, 55, 40, 25, 14, 7 };
         static readonly int[] Kademe = { 1, 5, 10, 16, 23, 31 };
         public static int KademeOf(int lv) { int t = 0; for (int i = 0; i < Kademe.Length; i++) if (lv >= Kademe[i]) t = i; return t; }
         /// En yüksek seviye. Bir bölge aşağı yukarı on seviyedir.

@@ -1,0 +1,34 @@
+# Knight Online ve Metin2 incelemesi
+
+24 Aralık 2026. Amaç: sayıları ve kuralları öğrenip KUT'a kendi adımız ve dünyamızla uyarlamak. Ad, çizim ve yazı alınmaz. Rakamlar oyuncu rehberlerinden, bir kısmı birbiriyle uyuşmaz; oyunların kendisinde denenmedi.
+
+| Konu | Onlarda | KUT'ta | Durum |
+| --- | --- | --- | --- |
+| Seviye sınırı | Knight 83, Metin2 120 | 80 | 0.1.6 |
+| İlk yaratıklar | Worm sv1 can 7 defans 5, Bandicoot sv2 can 11, Kecoon sv6 can 32, Kecoon Captain sv20 can 352 defans 138 | Solucan 1, yavru 2, kurt 3 ... | 0.1.6 |
+| Grup deneyimi | Knight 4 kişide kişi başı %40, toplam %160; Metin2 4 kişide +%26, 8 kişide +%100 | 1.05 / 1.1 / 1.15, klan 1.2 | 0.1.7 |
+| Hasar payı | Ganimet ve deneyim en çok vurana ya da paya göre | Paya göre | 0.1.7 |
+| Büyük yaratık | Knight 8 saat 53 dk, Metin2 30 dk - 2 saat arayla doğar | Karakoncolos 4 dk, Demir Boğa 5 dk, takım devi 10 dk | 0.1.8 |
+| + basma | Knight BUS: +4'e kadar %100, sonra 75, 55, 30, 10, 1 | +3'e kadar %100, sonra 75, 55, 40, 25, 14, 7 (vuruş ve kor ekler) | 0.1.8 |
+| Yaratık geri gelişi | Moradon 30 sn, Eslant 25-60 sn | 4-8 sn (tek kişilik), sunucuda 20-30 sn | Sunucuyla |
+| Meslek basamağı | Knight 10. seviyede ilk, 60'ta usta | 8. seviyede yol; usta yok | Sırada 2 |
+| Puanlar | Knight seviyede 3 stat, 10'dan sonra 2 yetenek | 3 stat, 1 yetenek | Var |
+| Biyolog | Metin2 30-94 arası: yaratıktan parça topla, kalıcı güç kazan | Bilge Nine | Sırada 1 |
+| Günlük görev | İkisinde de var | Günlük üç av | Sırada 1 |
+| Yetenek ustalığı | Metin2 17-21 puanda usta, sonra kitapla M10 | Yetenek kitabı | Sırada 2 |
+| Metin taşı | Her 5 seviyede başka taş, vuruldukça yaratık çağırır | Dev damarı, tek tür | Sırada 3 |
+| At | Metin2 25. seviye | Binek | Sırada 4 |
+| Klan | Knight 500 bin Noah, 24-50 üye, NP ile 5 derece, 3. derecede pelerin; Metin2 40. seviye, 200 bin yang | 5. seviye 1000 akçe, yapay üyeler | Kısmen, sunucu ister |
+| Kale savaşı | Knight 10 klan, kazanan vergi koyar | Dev Kalbi Kuşatması | Sunucu ister |
+
+## Yapım sırası (sunucusuz yapılabilenler)
+
+1. **Bilge Nine ve günlük av:** yaratıktan düşen parçaları götür, kalıcı güç kazan.
+2. **Yetenek kitabı ve ustalık.**
+3. **Üçüncü harita (17-27), seviyeye göre damar türleri, ilk zindan.**
+4. **Binek.**
+5. **Sunucu:** gerçek oyuncu, gerçek klan, takas, klan savaşı. Aylık ücretli, önce kullanıcıya bütçe sorulur.
+
+## Kaynaklar
+
+knightforum.com/moblar, knightpin.com (mob levelleri, upgrade oranları, skill açma), ucuzagb.com (EXP tablosu, boss saatleri), knightonlinerehber.net (yeni başlayanlar, klan, CSW), kofarmanaliz.com, en-wiki.metin2.gameforge.com (EXP, Monster, Guilds, Chief_Orc), gameforge.com (biyolog), oyuncukonseyi.com (Metin2 başlangıç).

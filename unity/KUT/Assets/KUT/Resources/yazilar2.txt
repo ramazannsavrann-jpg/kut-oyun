@@ -132,3 +132,14 @@ farmNone	No suitable monster left here	Burada sana uygun yaratık kalmadı
 shareMe	yours {p}%	senin %{p}
 shareTeam	team {p}%	takım %{p}
 shareGot	Your share {p}%	Payın %{p}
+r.4	Ancient	Kadim
+mob.korata	Ember Elder (team)	Kor Ata (takım)
+mob.ayazata	Frost Elder (team)	Ayaz Ata (takım)
+place.korata	Ember Elder: team	Kor Ata: takım
+place.ayazata	Frost Elder: team	Ayaz Ata: takım
+shellShut	Shell closed! {n}/{k} attackers	Kabuk kapalı! Vuran {n}/{k}
+shellNeed	{n}/{k} attackers	vuran {n}/{k}
+shellOpen	shell open	kabuk açık
+giantDown	{n} has fallen	{n} devrildi
+giantSub	The team takes the ancient spoils	Kadim ganimet takımın
+giantTap	Team giant: tap it to challenge it	Takım devi: savaşmak için üstüne dokun
