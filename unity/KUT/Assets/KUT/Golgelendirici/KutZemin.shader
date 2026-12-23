@@ -24,7 +24,7 @@ Shader "KUT/Zemin"
             TEXTURE2D(_Renk); SAMPLER(sampler_Renk); TEXTURE2D(_A); SAMPLER(sampler_A); TEXTURE2D(_AN); TEXTURE2D(_B); TEXTURE2D(_BN); TEXTURE2D(_D); TEXTURE2D(_DN); float4 _KutAlan; float _KutKar;
             half4 yuz(Ara i, bool on : SV_IsFrontFace) : SV_Target
             {
-                UNITY_SETUP_INSTANCE_ID(i); kes(i.w, i.pos);
+                UNITY_SETUP_INSTANCE_ID(i); 
                 float3 n = normalize(i.n) * (on ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)); float2 u = i.w.xz;
                 // eski boyama yalnız nerenin çimen nerenin toprak olduğunu söyler
                 half3 e = SAMPLE_TEXTURE2D(_Renk, sampler_Renk, (float2(-i.w.x, i.w.z) - _KutAlan.xy) * _KutAlan.zw).rgb; half yes = saturate((e.g - e.r * .86) * 9), sr = SAMPLE_TEXTURE2D(_KutGurultu, sampler_KutGurultu, u * .037).r;
@@ -60,7 +60,7 @@ Shader "KUT/Zemin"
             #pragma fragment f
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            half f(Ara i) : SV_Target { kes(i.w, i.pos); return i.pos.z; }
+            half f(Ara i) : SV_Target {  return i.pos.z; }
             ENDHLSL
         }
         Pass
@@ -71,7 +71,7 @@ Shader "KUT/Zemin"
             #pragma fragment f
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            half4 f(Ara i, bool on : SV_IsFrontFace) : SV_Target { kes(i.w, i.pos); return half4(normalize(i.n) * (on ? 1 : -1), 0); }
+            half4 f(Ara i, bool on : SV_IsFrontFace) : SV_Target {  return half4(normalize(i.n) * (on ? 1 : -1), 0); }
             ENDHLSL
         }
     }

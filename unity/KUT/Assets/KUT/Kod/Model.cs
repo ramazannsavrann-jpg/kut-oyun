@@ -51,7 +51,7 @@ namespace Kut
         bool Sira(ref float dt) { if (an == null || !acik) return false; bekle += dt; if (bekle < .03f) return false; dt = bekle; bekle = 0; return true; }
         public void Bot(Bot b, float dt)
         {
-            b.run = Mathf.Lerp(b.run, b.mv > 0 ? 1 : 0, Mathf.Min(1, dt * 9)); if (!Sira(ref dt)) return; float k = b.act > 0 ? 1 - b.act / .4f : 0, ag = b.act > 0 ? Kural.Yumusak(0, .15f, k) * (1 - Kural.Yumusak(.75f, 1, k)) : 0; bool av = b.cls.ad == "avci"; Insan(dt, b.run, .94f, V2, Yer(V2, k, .4f), av ? 0 : ag); if (av) Ger(ag);
+            b.run = Mathf.Lerp(b.run, b.mv > 0 ? 1 : 0, Mathf.Min(1, dt * 9)); if (!Sira(ref dt)) return; if (b.olu) { Insan(dt, 0, 1, Ol, b.yatT / 1.1f, 1); return; } float k = b.act > 0 ? 1 - b.act / .4f : 0, ag = b.act > 0 ? Kural.Yumusak(0, .15f, k) * (1 - Kural.Yumusak(.75f, 1, k)) : 0; bool av = b.cls.ad == "avci"; Insan(dt, b.run, .94f, V2, Yer(V2, k, .4f), av ? 0 : ag); if (av) Ger(ag);
         }
         public void Dusman(Mob e, float t, float dt)
         {
@@ -70,5 +70,5 @@ namespace Kut
 
     public class Canli { public float x, y, z, rot, hp, max, r = .4f, mv, ph, run; public bool olu; public string ad; public Model m; public Transform golge; }
     public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, kovT, vazT, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu, ofke; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
-    public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99; public Alan f; public Mob t; }
+    public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99, yatT, becT, yaraT; public bool takim; public Alan f; public Mob t; }
 }

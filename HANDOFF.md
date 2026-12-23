@@ -58,6 +58,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 5 (0.1.5), kullanıcının geri bildirimi:** yaratıklar kaçınca bırakır (`kovT`, `vazT`), aynı anda en çok üçü saldırır; vuruş taşa (dev damarı) yalnız dokununca ya da görev isteyince gider (`VurBas`); kamera varsayılan arkadan, kamera tuşuyla üç duruş, parmakla her açı, açı kaydedilir; can azalınca yalnız kenarlar kızarır. İlk ölçüm: Devin Omzu'nda 48 fps (1080x2340, 0.1.4). Sınama: `-kisim 2 -poz 2`.
 
+**Sürüm 6 (0.1.6), kullanıcının kararları:** (1) Karakter bir kez seçilir, sonra hep onunla oynanır (`Oyun.Kayitli`). (2) Roller (`Takim.cs`): Alp öncü, Kam şifacı, Avcı nişancı, Ocaklı kırıcı; oyuncunun yanında eksik üç rolü yapay arkadaşlar doldurur, menüden kapanır. (3) Yaratıklar kendiliğinden saldırmaz, yalnız vurulan karşılık verir. (4) Knight Online düzeni: her yaratığın canı ve zırhı var (`Tur.zirh`, `Zirh`, `Isleme`, `Ustun`), güç arttıkça vuruş sayısı düşer; hedefin adı yeşil/sarı/kırmızı kolaylığını gösterir. (5) En yüksek seviye 80 (`Kural.EnSv`), bölge başına yaklaşık on seviye; deneyim seviye farkına bağlı (`DenPay`), yedi seviyeden çok aşağıdaki yaratık iyi eşya düşürmez. Merdiven: solucan 1, yavru 2, kurt 3, yonga 4-5, bozkurt 7, Karakoncolos 9; ak kurt 10-11, obur 12, buzul 13, arçura 15, Demir Boğa 17. Başa iki görev eklendi, eski kayıtlar kaydırılır (`Kayit.surum` 5). Yer artık kameranın önünde kesilmez. "Güçlen" tuşu en iyi eşyaları giydirir, puanları dağıtır. Sınama: `-kisim 2 -poz 2` (pasiflik, vuruş sayıları), `-poz 3` (roller).
+
 **Unity'de henüz olmayanlar:** üçüncü ve sonraki bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |

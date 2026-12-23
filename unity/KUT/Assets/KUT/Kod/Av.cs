@@ -22,7 +22,7 @@ namespace Kut
         public void VurBas()
         {
             if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; bool tas = P.kilit != null && P.kilit.tur.ad == "vein"; Mob m = Gecerli(P.kilit, 22) ? P.kilit : null, s = Saldiran(5); if (m != null && s != null && s != m && (tas || U(m, P) - m.r > 6)) m = s; if (m != null && tas && m == P.kilit && !P.savas && !Simdiki.tur.Contains("vein")) m = null;
-            if (m == null) { bool ist = Simdiki.tur.Contains("vein"); m = s ?? dusman.Where(q => Gecerli(q, 15) && (ist || q.tur.ad != "vein")).OrderBy(q => U(q, P) - q.r).FirstOrDefault() ?? dusman.Where(q => Gecerli(q, 7)).OrderBy(q => U(q, P)).FirstOrDefault(); }
+            if (m == null) { bool ist = Simdiki.tur.Contains("vein"); m = s ?? dusman.Where(q => Gecerli(q, 15) && (ist || q.tur.ad != "vein")).OrderBy(q => U(q, P) - q.r - (Simdiki.tur.Contains(q.tur.ad) ? 6 : 0) + Mathf.Max(0, q.lv - P.lvl - 2) * 2.5f).FirstOrDefault() ?? dusman.Where(q => Gecerli(q, 7)).OrderBy(q => U(q, P)).FirstOrDefault(); }
             if (m == null) { Bosa(); return; } if (P.kilit != m || !P.savas) Sec(m);
         }
         void Bosa() { if (P.cdA > 0) return; P.cdA = P.cls.hiz; Hareket("vur", P.cls.hiz * .95f, .38f, () => ui.Ses("savur")); }
@@ -52,7 +52,7 @@ namespace Kut
                 Adim(e, e.dx * dt, e.dz * dt, Zemin.Buyuk, true); float q0 = 1 - e.dal / e.dalT; e.zip = kurt ? Mathf.Sin(Mathf.Clamp01(q0) * Mathf.PI) * 1.15f : 0; if (!e.vurdu && U(e, P) < e.r * e.boy + (kurt ? .85f : .7f) && (!kurt || q0 > .62f)) { e.vurdu = true; Yaralan(e.dmg * (tos ? 1.9f : 1.5f), e.ad, e); } else if (!e.vurdu && (!kurt || q0 > .62f) && Kacti(e.x, e.z, e.r * e.boy + .9f)) { e.vurdu = true; TamZamaninda(); } if (!kurt && UnityEngine.Random.value < .6f) fx.Sac(e.x, e.y + .2f, e.z, 1, Zemin.No > 0 ? "#e8f2ff" : "#ff9a3a", 2, 2, .4f); if (e.dal <= 0) { e.zip = 0; e.cd = R(1, 1.6f); if (kurt) fx.Sac(e.x, e.y + .1f, e.z, 5, Zemin.No > 0 ? "#f0f6ff" : "#cbb894", 2, 1.4f, .35f); } return true;
             }
             if (e.ozel) { e.wind -= dt; if (e.wind <= 0) { e.ozel = false; e.wind = 0; e.vurdu = false; if (k is "ayaz" or "ez") { e.act = .3f; e.cd = R(.9f, 1.4f); } else e.dalT = e.dal = kurt ? .38f : tos ? .95f : .8f; } return true; }
-            if (e.hedef != P || P.olu || e.cd2 > 0 || e.kovT > 1.4f && !tos || ozelT > 0 || e.wind > 0 || panel) return false; float d = U(e, P); if (d < (k == "ez" ? 0 : k == "ayaz" ? 1.6f : 2.4f) || d > (kurt ? 6 : k == "ez" ? 3.6f : k == "ayaz" ? 9 : tos ? 13 : 8)) return false;
+            if (e.hedef != P && !tos || e.hedef == null || P.olu || e.cd2 > 0 || e.kovT > 1.4f && !tos || ozelT > 0 || e.wind > 0 || panel) return false; float d = U(e, P); if (d < (k == "ez" ? 0 : k == "ayaz" ? 1.2f : 1) || d > (kurt ? 6 : k == "ez" ? 3.6f : k == "ayaz" ? 9 : tos ? 13 : 8)) return false;
             ozelT = 1.1f; e.cd2 = tos ? e.ofke ? R(3, 4.5f) : R(5, 7) : R(5, 10); e.ozel = true; e.wind = e.windT = kurt ? .6f : k == "ayaz" ? .7f : k == "ez" ? 1 : tos ? e.ofke ? .8f : 1.05f : .85f; float a = Mathf.Atan2(P.x - e.x, P.z - e.z); e.rot = a;
             if (kurt) { e.dx = (P.x - e.x) / .38f; e.dz = (P.z - e.z) / .38f; Uyari(P.x, P.z, 1.35f * e.boy, .98f); } else if (k == "ayaz") { Patla(P.x, P.z, 2, 1.05f, e.dmg * 1.3f, e.ad, true, e); fx.Isik(e.x, e.z, "#8fd8ff"); } else if (k == "ez") Patla(e.x + Mathf.Sin(a) * 1.7f, e.z + Mathf.Cos(a) * 1.7f, 3, 1, e.dmg * 1.6f, e.ad, false, e);
             else { float v = tos ? 17 : 11.5f; e.dx = Mathf.Sin(a) * v; e.dz = Mathf.Cos(a) * v; Serit(e.x, e.z, a, tos ? 16.5f : 9.5f, (tos ? 2.7f : 1.7f) * e.boy, e.windT + (tos ? .7f : .65f)); } return true;
@@ -75,7 +75,7 @@ namespace Kut
         public void HedefDegis() { if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; var l = dusman.Where(q => Gecerli(q, 13)).OrderBy(q => U(q, P) + (q.tur.ad == "vein" ? 50 : q.hedef == P ? -20 : 0)).ToList(); if (l.Count == 0) { ui.Bildir(Dil.Al("noTarget"), ""); return; } int i = l.IndexOf(P.kilit); Sec(l[(i + 1) % l.Count]); }
 
         // ---- diyarlar ----
-        public readonly List<Bot> satici = new(); public bool KapiAcik => P != null && (gorev >= 7 || Zemin.No > 0); public bool KapiYakin => Yakinda(Kural.D.kapi, 3); public bool GecebilirMi => KapiAcik && evre == Evre.Oyun && !P.olu && !ors && konusan == null && P.sakin > 3;
+        public readonly List<Bot> satici = new(); public bool KapiAcik => P != null && (gorev >= 9 || Zemin.No > 0); public bool KapiYakin => Yakinda(Kural.D.kapi, 3); public bool GecebilirMi => KapiAcik && evre == Evre.Oyun && !P.olu && !ors && konusan == null && P.sakin > 3;
         public Texture2D HaritaResmi => Zemin.No > 0 ? harita2 : harita;
         public Vector3? GorevYer() { var g = Simdiki; if (g == null) return null; if (g.diyar != Zemin.No) return new Vector3(Kural.D.kapi.x, 0, Kural.D.kapi.y); return g.yer(); }
         void DiyarKur(int no)
@@ -85,7 +85,7 @@ namespace Kut
         }
         public void Gec(int no)
         {
-            if (P == null || no == Zemin.No || !KapiAcik) return; Bosalt(); DiyarKur(no); git = P.savas = false; P.kilit = null; P.vur = null; P.atil = P.yavas = 0; P.sira = 0; kol = Vector2.zero; Koy(P, Kural.D.dogus.x, Kural.D.dogus.y); P.rot = Mathf.PI; P.inv = 2; ka = 0; bak = new(P.x, P.y + .6f, P.z); bakA = 0; Doldur(); ui.Perde(); ui.Bildir(Dil.Al(Kural.D.ad), Dil.Al(Kural.D.ad + "s")); ui.Ses("seviye"); fx.Isik(P.x, P.z, "#b272f5"); if (Simdiki.gec && no == 1) GorevBitti(); ui.Gorevi(); Kaydet();
+            if (P == null || no == Zemin.No || !KapiAcik) return; Bosalt(); DiyarKur(no); git = P.savas = false; P.kilit = null; P.vur = null; P.atil = P.yavas = 0; P.sira = 0; kol = Vector2.zero; Koy(P, Kural.D.dogus.x, Kural.D.dogus.y); P.rot = Mathf.PI; P.inv = 2; ka = 0; bak = new(P.x, P.y + .6f, P.z); bakA = 0; Doldur(); TakimKur(); ui.Perde(); ui.Bildir(Dil.Al(Kural.D.ad), Dil.Al(Kural.D.ad + "s")); ui.Ses("seviye"); fx.Isik(P.x, P.z, "#b272f5"); if (Simdiki.gec && no == 1) GorevBitti(); ui.Gorevi(); Kaydet();
         }
         void BasDogur() => Dogur(Kural.D.bas, Kural.D.basYer.x, Kural.D.basYer.y, Kural.D.basLv, null);
         // sürü başı görevi varken ortada yoksa biri sürü başı olur
@@ -98,8 +98,9 @@ namespace Kut
         static int[] Bolge(string t) => t switch { "wolf" => new[] { 3, 4 }, "boz" => new[] { 1, 5 }, "yonga" => new[] { 2, 7 }, "vein" => new[] { 0, 0, 6 }, "ak" => new[] { 3, 4 }, "obur" => new[] { 6, 7 }, "buz" => new[] { 1, 2 }, "arcura" => new[] { 0, 2, 5 }, _ => null };
         void EsyaDus(Mob e)
         {
-            string k = e.tur.ad; int lv = Mathf.Max(e.lv, P.lvl - 2); void D(int l, float s) => Sacil(e, Kusam.Dussun(l, s, Bolge(k))); float sans = k switch { "wolf" => .16f, "boz" => .18f, "yonga" => .17f, "vein" => .9f, "ak" or "obur" or "buz" => .2f, "arcura" => .4f, _ => 1 }; if (e.sefi) { D(lv + 1, 24); D(lv, 6); return; }
-            if (UnityEngine.Random.value < sans) D(lv, k == "vein" ? 8 : e.tur.bas ? 30 : k == "arcura" ? 6 : 0); if (e.tur.bas) { D(lv + 2, 45); D(lv, 10); } if (k == "vein" && UnityEngine.Random.value < .4f) D(lv, 0);
+            string k = e.tur.ad; int lv = Mathf.Max(e.lv, P.lvl - 2); void D(int l, float s) => Sacil(e, Kusam.Dussun(l, s, Bolge(k))); float sans = k switch { "solucan" or "yavru" => .1f, "wolf" => .16f, "boz" => .18f, "yonga" => .17f, "vein" => .9f, "ak" or "obur" or "buz" => .2f, "arcura" => .4f, _ => 1 }; if (e.sefi) { D(lv + 1, 24); D(lv, 6); return; }
+            // sizden 7 seviyeden çok aşağıdakiler iyi eşya düşürmez
+            if (P.lvl > e.lv + 7 && k != "vein" && !e.tur.bas) { if (UnityEngine.Random.value < sans * .3f) D(e.lv, -99); return; } if (UnityEngine.Random.value < sans) D(lv, k == "vein" ? 8 : e.tur.bas ? 30 : k == "arcura" ? 6 : 0); if (e.tur.bas) { D(lv + 2, 45); D(lv, 10); } if (k == "vein" && UnityEngine.Random.value < .4f) D(lv, 0);
         }
         // yere düşer, adı üstünde yazar, sonra kahramana uçar
         void Sacil(Mob e, Esya it)
@@ -123,7 +124,7 @@ namespace Kut
             var q = P.yol; if (string.IsNullOrEmpty(q)) { ui.Bildir(Dil.Al("lock3"), Dil.Al("lock3Sub", "l", Kusam.YolSv)); return; } var m = Nisan(15); float g = Guc() * P.d.skill * Kusam.KadGuc(P, 2); if (m == null && q is not ("guard" or "rune" or "beast")) { ui.Bildir(Dil.Al("noTarget"), ""); return; } if (m != null) Bak(m); P.cd3 = 28 * Kusam.KadSure(P, 2) * P.d.cool; ui.Bildir(Dil.Al("u." + q), ""); sars = .25f;
             switch (q)
             {
-                case "guard": Hareket("kalkan", .6f, .3f, () => { ui.Ses("yer"); P.duvar = 7; Iyiles(P.max * .25f); fx.Halka(P.x, P.z, 6, "#ffe9c0", .8f); fx.Isik(P.x, P.z, "#ffe9c0"); foreach (var e in Hedefler(7).ToList()) { Vur(e, g * .8f, P, 0, 1); e.hedef = P; } }); break;
+                case "guard": Hareket("kalkan", .6f, .3f, () => { ui.Ses("yer"); P.duvar = 7; Iyiles(P.max * .25f); fx.Halka(P.x, P.z, 6, "#ffe9c0", .8f); fx.Isik(P.x, P.z, "#ffe9c0"); TakimIyi(.25f); foreach (var e in Hedefler(7).ToList()) { Vur(e, g * .8f, P, 0, 1); if (e.tur.spd > 0) e.hedef = P; } }); break;
                 case "blade": P.inv = 1.6f; Hareket("firtina", 1.5f, 0, () => { for (int n = 0; n < 6; n++) Sonra(n * .22f, () => { var l = Hedefler(13).Where(e => Gecerli(e, 13)).ToList(); if (l.Count == 0 || P.olu) return; var e = l[UnityEngine.Random.Range(0, l.Count)]; float a = R(0, 6.28f); fx.Sac(P.x, P.y + 1, P.z, 8, "#fff0d0", 2, 2, .3f); Koy(P, e.x + Mathf.Cos(a) * (e.r + .8f), e.z + Mathf.Sin(a) * (e.r + .8f)); Bak(e); ui.Ses("savur"); fx.Ekle("tur", "#ffd76a", .22f, null, k => .3f * (1 - k)).localPosition = Zemin.Yer(P.x, P.y + 1, P.z); Vur(e, g * 2.1f, P, 0, .5f); }); }); break;
                 case "beast": Hareket("vur", .6f, .3f, () => { ui.Ses("davul"); var y = new Yoldas { m = new Model(Al("Kurt"), canlilar), x = P.x + 1, z = P.z + 1, t = 15, guc = g * 1.25f }; y.e.tur = Kural.Turler["wolf"]; y.m.kok.localScale = Vector3.one * 1.6f; yoldas.Add(y); fx.Isik(P.x, P.z, "#6ff5e2"); }); break;
                 case "storm": Hareket("vur", .6f, .25f, () => { for (int n = 0; n < 5; n++) Sonra(n * .3f, () => { ui.Ses("yer"); foreach (var e in Hedefler(12).OrderBy(e => U(e, P)).Take(6).ToList()) { fx.Isik(e.x, e.z, "#b9d8ff"); Vur(e, g * 1.15f, P, 0, .3f); } }); }); break;

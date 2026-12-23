@@ -32,7 +32,7 @@ Shader "KUT/Cimen"
                 float2 wv = SAMPLE_TEXTURE2D_LOD(_KutGurultu, sampler_KutGurultu, o * .02 - float2(_Time.y * .05, _Time.y * .022), 0).rg - .48; q.xz += (float2(.24, .1) + wv * 1.5 + .05 * sin(_Time.y * 4 + i.o.w * 3 + o.x)) * up * up * k * .52;
                 float2 d = o - _KutBen.xz; float l = max(length(d), .05), pr = smoothstep(1.05, .15, l) * step(abs(yer.x - _KutBen.y), .8); q.xz += d / l * pr * .5 * up; q.y *= 1 - .6 * pr;
                 float3 w = float3(o.x, yer.x - .02, o.y) + q, c = lerp(float3(1.55, 1.6, .95), float3(1.25, 1.5, .9), pt) * lerp(.8, 1.25, saturate(up / .3)); c = lerp(c, lerp(float3(2.3, 1.35, 1.1), float3(2.7, 2.2, 2.6), saturate(up / .26 - .35)), _KutKar); r.u = i.u;
-                r.w = float3(o.x, yer.x + .12, o.y); r.c = c * max(0, dot(n, _MainLightPosition.xyz)) * _MainLightColor.rgb; r.h = c * SampleSH(n); r.p = TransformWorldToHClip(w); r.s = ComputeFogFactor(r.p.z); return r;
+                r.w = float3(o.x, yer.x + .12, o.y); r.c = c * max(0, dot(n, _MainLightPosition.xyz)) * _MainLightColor.rgb; r.h = c * SampleSH(n) * (1 + .7 * _KutKar); r.p = TransformWorldToHClip(w); r.s = ComputeFogFactor(r.p.z); return r;
             }
             half4 f(A i) : SV_Target { half4 q = SAMPLE_TEXTURE2D(_Res, sampler_Res, i.u); clip(q.a - .38); float s = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.w)); return half4(MixFog(q.rgb * (i.c * s + i.h), i.s), 1); }
             ENDHLSL

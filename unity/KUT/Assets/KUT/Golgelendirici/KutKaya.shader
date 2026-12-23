@@ -12,7 +12,7 @@ Shader "KUT/Kaya"
         TEXTURE2D(_Res); SAMPLER(sampler_Res); TEXTURE2D(_Nor); float _KutKes;
         struct G { float4 p : POSITION; float3 n : NORMAL; float4 t : TANGENT; float2 u : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID }; struct V { float4 pos : SV_POSITION; float3 w : TEXCOORD0; half3 n : TEXCOORD1; float2 u : TEXCOORD2; half f : TEXCOORD3; half4 t : TEXCOORD4; };
         V kose(G i) { V o; UNITY_SETUP_INSTANCE_ID(i); o.w = TransformObjectToWorld(i.p.xyz); o.pos = TransformWorldToHClip(o.w); o.n = TransformObjectToWorldNormal(i.n); o.t = half4(TransformObjectToWorldDir(i.t.xyz), i.t.w); o.u = i.u; o.f = ComputeFogFactor(o.pos.z); return o; }
-        void sey(float3 w, float4 p) { float3 v = TransformWorldToView(w); float z = -v.z; if (_KutKes > 0 && z < _KutKes - 1.2 && length(v.xy / z) < .2 && (fmod(p.x, 3) >= 1 || fmod(p.y, 3) >= 1)) discard; }
+        void sey(float3 w, float4 p) { float3 v = TransformWorldToView(w); float z = -v.z; if (_KutKes > 0 && (z < _KutKes * .55 || z < _KutKes - 1.2 && length(v.xy / z) < .2) && (fmod(p.x, 3) >= 1 || fmod(p.y, 3) >= 1)) discard; }
         ENDHLSL
         Pass
         {
