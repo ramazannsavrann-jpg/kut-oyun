@@ -13,4 +13,4 @@ def open_(p,w=412,h=860):
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True); pg=c.new_page(); pg.set_default_timeout(120000)
     pg.on('console',lambda m:print('LOG',m.text[:500]) if m.type in('error','warning') and 'GPU stall' not in m.text and 'ERR_FAILED' not in m.text else None); pg.on('pageerror',lambda e:print('ERR',str(e)[:600]))
-    pg.route('**/*',route); pg.add_init_script('window.__hold=true'); pg.goto('http://kut.local/index.html'); pg.wait_for_function("window.kut&&!document.getElementById('basla').disabled||document.getElementById('anlat').textContent.includes('açılamadı')"); return b,pg
+    pg.route('**/*',route); pg.add_init_script('window.__hold=true'); pg.goto('http://kut.local/index.html'); pg.wait_for_function("window.kut&&!document.getElementById('basla').disabled||/could not open|açılamadı/.test(document.getElementById('anlat').textContent)"); return b,pg

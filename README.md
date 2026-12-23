@@ -31,6 +31,8 @@ Web denemesinden görüntü:
 
 - [x] Karakter ve dünya çizimi (`web-cizim`)
 - [x] Tarayıcıda oynanan tek kişilik deneme, yapay oyuncularla (`web-deneme`)
+- [x] Deneme mağazası: altın, sezon bileti, kılıklar, yoldaşlar. Gerçek ödeme yok (`web-deneme/shop.js`)
+- [x] Telefonun dilinde açılma, ana dil İngilizce (`web-deneme/lang.js`)
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
 - [ ] Yürüme, savaş ve demircinin Unity'ye taşınması
 - [ ] Gerçek çok oyunculu sunucu

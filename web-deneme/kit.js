@@ -82,6 +82,7 @@ export const mat = {
 
 // ---- parça: üçgenleri malzemeye göre toplar ----
 const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S = V(1, 1, 1), a = V(0, 0, 0), b = V(0, 0, 0), c = V(0, 0, 0), nr = V(0, 0, 0), ce = V(0, 0, 0);
+export const dye = { map: null }; // satın alınan kılık: kumaş renklerini değiştirir
 export class Part {
   constructor() { this.b = {} }
   // k: d mat, m metal, e ışıyan · j: yüz başına ton oynaması · top: üst renk · f: yüz rengi işlevi
@@ -89,7 +90,7 @@ export class Part {
     if (g.index) g = g.toNonIndexed();
     s = Array.isArray(s) ? s : [s, s, s];
     M.compose(V(...p), Q.setFromEuler(E.set(...r)), S.set(...s));
-    const o = this.b[k] ??= { p: [], c: [], n: [] }, i0 = o.p.length, q = g.attributes.position, A = new T.Color(col), B = top && new T.Color(top), out = new T.Color(), flip = s[0] * s[1] * s[2] < 0;
+    const o = this.b[k] ??= { p: [], c: [], n: [] }, i0 = o.p.length, q = g.attributes.position, dy = x => dye.map?.[x] || x, A = new T.Color(dy(col)), B = top && new T.Color(dy(top)), out = new T.Color(), flip = s[0] * s[1] * s[2] < 0;
     let lo = 1e9, hi = -1e9;
     if (B) for (let i = 0; i < q.count; i++) { const y = a.fromBufferAttribute(q, i).applyMatrix4(M).y; lo = Math.min(lo, y); hi = Math.max(hi, y) }
     for (let i = 0; i < q.count; i += 3) {
@@ -97,7 +98,7 @@ export class Part {
       if (flip) { ce.copy(b); b.copy(c); c.copy(ce) }
       ce.copy(a).add(b).add(c).multiplyScalar(1 / 3);
       nr.copy(b).sub(a).cross(c.clone().sub(a)); if (nr.lengthSq() < 1e-14) continue; nr.normalize();
-      const got = f && f(ce, nr, i / 3); got ? out.set(got) : out.copy(A);
+      const got = f && f(ce, nr, i / 3); got ? out.set(dy(got)) : out.copy(A);
       if (B && !got) out.lerp(B, clamp((ce.y - lo) / (hi - lo || 1)));
       out.multiplyScalar(1 + (rnd() - .5) * 2 * j);
       o.p.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
