@@ -1,0 +1,71 @@
+Shader "KUT/Zemin"
+{
+    Properties { _Renk("Renk", 2D) = "white" {} _Metal("Metal parlaklığı", Range(0,1)) = 0 _Kenar("Kenar ışığı", Range(0,2)) = 0.5 _Isima("Çatlak ışıması", Range(0,1)) = 0 _Agac("Ağaç", Float) = 0 }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
+        Cull Off
+        Pass
+        {
+            Name "ForwardLit" Tags { "LightMode"="UniversalForward" }
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex kose
+            #pragma fragment yuz
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #pragma multi_compile_fog
+            #pragma multi_compile_instancing
+            #include "KutOrtak.hlsl"
+            TEXTURE2D(_Renk); SAMPLER(sampler_Renk); float4 _KutAlan;
+            half4 yuz(Ara i, bool on : SV_IsFrontFace) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(i); kes(i.w, i.pos);
+                float3 n = normalize(i.n) * (on || _Agac > .5 ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = SAMPLE_TEXTURE2D(_Renk, sampler_Renk, (float2(-i.w.x, i.w.z) - _KutAlan.xy) * _KutAlan.zw).rgb; a *= .8 + .4 * SAMPLE_TEXTURE2D(_KutGurultu, sampler_KutGurultu, i.w.xz * .47).b;
+                float2 ekran = GetNormalizedScreenSpaceUV(i.pos); AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(ekran);
+                Light m = GetMainLight(TransformWorldToShadowCoord(i.w), i.w, half4(1,1,1,1));
+                half3 r = isik(m, n, v, a, _Metal) * ao.directAmbientOcclusion + SampleSH(n) * a * ao.indirectAmbientOcclusion;
+                InputData inputData = (InputData)0; inputData.positionWS = i.w; inputData.normalizedScreenSpaceUV = ekran;
+                #if defined(_ADDITIONAL_LIGHTS)
+                uint pixelLightCount = GetAdditionalLightsCount();
+                #if USE_CLUSTER_LIGHT_LOOP
+                [loop] for (uint q = 0; q < min(URP_FP_DIRECTIONAL_LIGHTS_COUNT, MAX_VISIBLE_LIGHTS); q++) r += isik(GetAdditionalLight(q, i.w, half4(1,1,1,1)), n, v, a, _Metal);
+                #endif
+                LIGHT_LOOP_BEGIN(pixelLightCount)
+                    r += isik(GetAdditionalLight(lightIndex, i.w, half4(1,1,1,1)), n, v, a, _Metal);
+                LIGHT_LOOP_END
+                #endif
+                float k = pow(1 - saturate(dot(n, v)), 3) * _Kenar * (.35 + .65 * saturate(n.y + .35));
+                r += _KutKenarRenk.rgb * k + half3(5.2, 1.1, .16) * i.g.x * _Isima * _KutUyanis * (.75 + .25 * sin(_Time.y * 2));
+                return half4(MixFog(r, i.g.y), 1);
+            }
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthOnly" Tags { "LightMode"="DepthOnly" } ZWrite On ColorMask R
+            HLSLPROGRAM
+            #pragma vertex kose
+            #pragma fragment f
+            #pragma multi_compile_instancing
+            #include "KutOrtak.hlsl"
+            half f(Ara i) : SV_Target { kes(i.w, i.pos); return i.pos.z; }
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthNormals" Tags { "LightMode"="DepthNormals" } ZWrite On
+            HLSLPROGRAM
+            #pragma vertex kose
+            #pragma fragment f
+            #pragma multi_compile_instancing
+            #include "KutOrtak.hlsl"
+            half4 f(Ara i, bool on : SV_IsFrontFace) : SV_Target { kes(i.w, i.pos); return half4(normalize(i.n) * (on ? 1 : -1), 0); }
+            ENDHLSL
+        }
+    }
+}

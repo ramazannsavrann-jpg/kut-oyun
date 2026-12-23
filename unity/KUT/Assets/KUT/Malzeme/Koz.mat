@@ -25,7 +25,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Guc: 2.6
+    - _Guc: 1.45
     - _Isima: 0
     - _Kenar: 0
     - _Metal: 0

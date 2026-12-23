@@ -1,0 +1,5 @@
+/home/claude/kut-oyun/unity/KUT/.utmp/RelWithDebInfo/i18676v3/arm64-v8a/CMakeFiles/edit_cache.dir
+/home/claude/kut-oyun/unity/KUT/.utmp/RelWithDebInfo/i18676v3/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/home/claude/kut-oyun/unity/KUT/.utmp/RelWithDebInfo/i18676v3/arm64-v8a/GameActivity/CMakeFiles/game.dir
+/home/claude/kut-oyun/unity/KUT/.utmp/RelWithDebInfo/i18676v3/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+/home/claude/kut-oyun/unity/KUT/.utmp/RelWithDebInfo/i18676v3/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

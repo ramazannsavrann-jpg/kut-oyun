@@ -1,6 +1,6 @@
 Shader "KUT/Yuzey"
 {
-    Properties { _Metal("Metal parlaklığı", Range(0,1)) = 0 _Kenar("Kenar ışığı", Range(0,2)) = 0.5 _Isima("Çatlak ışıması", Range(0,1)) = 0 }
+    Properties { _Metal("Metal parlaklığı", Range(0,1)) = 0 _Kenar("Kenar ışığı", Range(0,2)) = 0.5 _Isima("Çatlak ışıması", Range(0,1)) = 0 _Agac("Ağaç", Float) = 0 }
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
@@ -21,16 +21,10 @@ Shader "KUT/Yuzey"
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            half3 isik(Light l, float3 n, float3 v, float3 a, float s)
-            {
-                float d = saturate(dot(n, l.direction)), k = l.distanceAttenuation * l.shadowAttenuation;
-                float h = pow(saturate(dot(n, normalize(l.direction + v))), 38) * s * 1.6;
-                return l.color * k * (a * d + h * step(0.001, d));
-            }
             half4 yuz(Ara i, bool on : SV_IsFrontFace) : SV_Target
             {
-                UNITY_SETUP_INSTANCE_ID(i);
-                float3 n = normalize(i.n) * (on ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = i.c.rgb;
+                UNITY_SETUP_INSTANCE_ID(i); kes(i.w, i.pos);
+                float3 n = normalize(i.n) * (on || _Agac > .5 ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = i.c.rgb;
                 float2 ekran = GetNormalizedScreenSpaceUV(i.pos); AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(ekran);
                 Light m = GetMainLight(TransformWorldToShadowCoord(i.w), i.w, half4(1,1,1,1));
                 half3 r = isik(m, n, v, a, _Metal) * ao.directAmbientOcclusion + SampleSH(n) * a * ao.indirectAmbientOcclusion;
@@ -72,7 +66,7 @@ Shader "KUT/Yuzey"
             #pragma fragment f
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            half f(Ara i) : SV_Target { return i.pos.z; }
+            half f(Ara i) : SV_Target { kes(i.w, i.pos); return i.pos.z; }
             ENDHLSL
         }
         Pass
@@ -83,7 +77,7 @@ Shader "KUT/Yuzey"
             #pragma fragment f
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            half4 f(Ara i, bool on : SV_IsFrontFace) : SV_Target { return half4(normalize(i.n) * (on ? 1 : -1), 0); }
+            half4 f(Ara i, bool on : SV_IsFrontFace) : SV_Target { kes(i.w, i.pos); return half4(normalize(i.n) * (on ? 1 : -1), 0); }
             ENDHLSL
         }
     }

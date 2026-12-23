@@ -23,6 +23,10 @@ Uyuyan bir devin sırtına kurulmuş obada geçen, telefon için çok oyunculu r
 
 ![Dört sınıf](gorseller/dort-sinif.jpg)
 
+Unity telefon sürümünden:
+
+![Oba](gorseller/telefon-oba.jpg)
+
 Web denemesinden görüntü:
 
 ![Web denemesi](gorseller/web-deneme.jpg)
@@ -39,7 +43,8 @@ Web denemesinden görüntü:
 - [x] Deneme mağazası: altın, premium, sezon bileti, seviye fonu, kılıklar, yoldaşlar. Gerçek ödeme yok (`web-deneme/shop.js`)
 - [x] Telefonun dilinde açılma, ana dil İngilizce (`web-deneme/lang.js`)
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
-- [ ] Yürüme, savaş ve demircinin Unity'ye taşınması
+- [x] Yürüme, kamera, dövüş, düşmanlar, botlar ve görevlerin Unity'ye taşınması
+- [ ] Demirci, kuşam, Karakoncolos, son gece ve klan savaşının Unity'ye taşınması
 - [ ] Gerçek çok oyunculu sunucu
 
 Kaldığımız yer ve sıradaki işler: [HANDOFF.md](HANDOFF.md)
@@ -48,7 +53,7 @@ Kaldığımız yer ve sıradaki işler: [HANDOFF.md](HANDOFF.md)
 
 | Klasör | İçerik |
 | --- | --- |
-| `unity/KUT` | Unity 6000.3.31f1 projesi (URP). Sahne: `Assets/KUT/Sahne/Koy.unity` |
+| `unity/KUT` | Unity 6000.3.31f1 projesi (URP). Sahne: `Assets/KUT/Sahne/Oyun.unity` |
 | `unity/aktarim` | Web denemesinden Unity'ye aktarılan model verisi |
 | `web-deneme` | Oynanabilir deneme. Derleme gerekmez, bir yerel sunucuyla açılır |
 | `web-cizim` | Karakter ve dünya görüntüleyici |

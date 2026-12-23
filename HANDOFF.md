@@ -46,15 +46,23 @@ Bütün sistemlerin listesi ve aşamalar: [YOL_HARITASI.md](YOL_HARITASI.md). Sa
 
 Kahramanı "ortalama oyuncu" gibi oynayan yapay deneme ölçtü, gerçek oyuncu değil. Ocaklı +24 seviyede zayıf kaldı (7/20). Ayar yerleri: `war.js` içinde `EDGE`, `game.js` içinde `WAR.A.M * .037` satırındaki sınıf çarpanları.
 
-### Sıradaki: Unity'de telefon sürümü
+### Unity'de telefon sürümü (`unity/KUT`)
 
-Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yalnız mobil.** `web-deneme` kuralların kaynağı olarak kalır.
+Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yalnız mobil.** `web-deneme` kuralların kaynağı olarak kalır. Mac'e Unity kurulmayacak.
 
-1. **Harita eski.** `unity/aktarim` ve `Koy.unity`, doğa yenilenmeden önceki dünyadan alınmış. Zemin yükseklikleri ve ağaçlar bugünkü `world.js` ile tutmuyor. Önce yeni zemin, çimen, dere ve dağlar aktarılmalı.
-2. Yürüme, kamera, dokunmatik tuşlar, dövüş ve düşmanlar.
-3. Android derlemesi ve gerçek telefonda hız ölçümü.
+**Unity'de olanlar:** yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt).
 
-Unity 6000.3.31f1 Linux'ta ekransız çalışıyor: `xvfb-run Unity -batchmode -quit -projectPath unity/KUT -executeMethod Kut.Duzenleyici.Aktar.Cek` görüntüleri üretiyor. Mac'e Unity kurulmayacak.
+**Unity'de henüz olmayanlar:** demirci ve basma, kuşam ve çanta, stat ve yetenek puanı, üçüncü yetenek, Karakoncolos, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
+
+| Betik | İş |
+| --- | --- |
+| `araclar/aktar.py` | Modelleri, zemin yüksekliğini ve dokusunu web denemesinden yazar |
+| `araclar/ikon.py` | Simgeleri ve yazıları yazar |
+| `araclar/unity.sh Aktar.Hepsi` | Sahneyi yeniden kurar (`Sahne/Oyun.unity`) |
+| `araclar/unity.sh OyunKur.Dene -cikti /tmp/kut` | Oyunu ekransız oynatır, görüntü alır |
+| `araclar/unity.sh OyunKur.Android` | APK çıkarır (`KUT_APK` yol, `KUT_NO` sürüm numarası) |
+
+Konumlar kodda web yönündedir, çizerken x ters çevrilir (`Zemin.Yer`). Deneme sürümü hata ayıklama anahtarıyla imzalanır; anahtar değişirse telefondaki eski sürüm silinip yenisi kurulur.
 
 ### 4. Sonra
 
