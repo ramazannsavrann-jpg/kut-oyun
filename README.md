@@ -1,6 +1,6 @@
 # KUT
 
-Uyuyan bir devin sırtına kurulmuş obada geçen, telefon ve bilgisayar için çok oyunculu rol yapma oyunu. Çalışma adı KUT'tur, oyun geliştirme aşamasındadır.
+Uyuyan bir devin sırtına kurulmuş obada geçen, telefon için çok oyunculu rol yapma oyunu. Çalışma adı KUT'tur, oyun geliştirme aşamasındadır.
 
 ![Son gece](gorseller/son-gece.jpg)
 
@@ -10,7 +10,7 @@ Uyuyan bir devin sırtına kurulmuş obada geçen, telefon ve bilgisayar için �
 - **Harita uyuyan bir devin sırtıdır.** Dev damarlarını kırdıkça köz toplarsın, ama devi de uyandırırsın.
 - **Son gece dev uyanır.** Bütün oba ona karşı savaşır, en çok katkı verenin adı sonraki dünyada köye verilir.
 - **Demirci meydandadır.** Silah yanınca yok olmaz, közü yeni silaha geçer.
-- **Güç satılmaz.**
+- **Silah, + seviyesi ve basma şansı satılmaz.** Premium gelişimi hızlandırır, koruma tılsımı haftada en çok 5 tane alınır ve oyunda da düşer.
 
 ## Sınıflar
 
@@ -31,7 +31,9 @@ Web denemesinden görüntü:
 
 - [x] Karakter ve dünya çizimi (`web-cizim`)
 - [x] Tarayıcıda oynanan tek kişilik deneme, yapay oyuncularla (`web-deneme`)
-- [x] Deneme mağazası: altın, sezon bileti, kılıklar, yoldaşlar. Gerçek ödeme yok (`web-deneme/shop.js`)
+- [x] Sekiz parça kuşam, çanta, ortak depo, güç ve yetenek puanları, sınıf başına iki uzmanlık (`web-deneme/gear.js`, `web-deneme/panel.js`)
+- [x] Dalga dalga yonga çağıran dev damarı, yere saçılan ganimet, küçük harita, göreve yürüme, otomatik av
+- [x] Deneme mağazası: altın, premium, sezon bileti, seviye fonu, kılıklar, yoldaşlar. Gerçek ödeme yok (`web-deneme/shop.js`)
 - [x] Telefonun dilinde açılma, ana dil İngilizce (`web-deneme/lang.js`)
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
 - [ ] Yürüme, savaş ve demircinin Unity'ye taşınması
