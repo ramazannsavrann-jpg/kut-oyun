@@ -10,14 +10,14 @@ namespace Kut
     /// Eşya, güç puanı ve yetenek kuralları: web denemesindeki gear.js ile aynı sayılar. Uzmanlık yolu burada 8. seviyede açılır.
     public static class Kusam
     {
-        public static readonly string[] Yer = { "weapon", "helmet", "armor", "gloves", "boots", "belt", "neck", "ring" }, Renk = { "#a89a92", "#69b556", "#4a9fe0", "#b272f5" }, Puan = { "m", "v", "a", "s" }, Beceri = { "s1", "s2", "s3", "p1", "p2", "p3" };
-        public static readonly int[] Seviye = { 1, 5, 10, 16, 23, 31 }; static readonly float[] Kat = { 1, 1.12f, 1.26f, 1.42f }; public const int Kademe = 5, YolSv = 8, CantaBoy = 24;
+        public static readonly string[] Yer = { "weapon", "helmet", "armor", "gloves", "boots", "belt", "neck", "ring" }, Renk = { "#a89a92", "#69b556", "#4a9fe0", "#b272f5", "#ff9a2e" }, Puan = { "m", "v", "a", "s" }, Beceri = { "s1", "s2", "s3", "p1", "p2", "p3" };
+        public static readonly int[] Seviye = { 1, 5, 10, 16, 23, 31 }; static readonly float[] Kat = { 1, 1.12f, 1.26f, 1.42f, 1.75f }; public const int Kademe = 5, YolSv = 8, CantaBoy = 24;
         static readonly (string k, float a, float b)[] Ana = { ("atk", 2, 5.5f), ("def", 3, 3), ("def", 5, 5), ("atk", 1, 1.6f), ("def", 2, 2.2f), ("hp", 14, 17), ("skill", 3, 1.6f), ("crit", 1.5f, .8f) };
         static readonly Dictionary<string, (float a, float b, float deger)> Ekler = new() { ["atk"] = (1, 1.2f, 6), ["def"] = (1.5f, 1.6f, 3.2f), ["hp"] = (8, 10, .55f), ["crit"] = (1, .4f, 9), ["skill"] = (1.5f, .8f, 5), ["speed"] = (1, .4f, 5), ["leech"] = (.5f, .2f, 14), ["xp"] = (2, .8f, 2), ["silver"] = (3, 1.2f, 1) };
         public static bool Yuzde(string k) => k is "crit" or "skill" or "speed" or "leech" or "xp" or "silver";
         public static readonly Dictionary<string, string[]> Yollar = new() { ["alp"] = new[] { "guard", "blade" }, ["kam"] = new[] { "beast", "storm" }, ["avci"] = new[] { "falcon", "sniper" }, ["ocakli"] = new[] { "lava", "rune" } };
         static float R1(float x) => Mathf.Round(x * 10) / 10; static float Z => UnityEngine.Random.value;
-        public static Esya Yap(int s, int t, int r = 0, int p = 0) { var e = new Esya { s = s, t = t, r = r, p = p }; var ks = Ekler.Keys.ToList(); while (e.x.Count < r) { var k = ks[UnityEngine.Random.Range(0, ks.Count)]; if (e.x.Any(q => q.k == k)) continue; var v = Ekler[k]; e.x.Add(new Ek { k = k, v = R1((v.a + v.b * t) * (.8f + Z * .45f)) }); } return e; }
+        public static Esya Yap(int s, int t, int r = 0, int p = 0) { var e = new Esya { s = s, t = t, r = r, p = p }; var ks = Ekler.Keys.ToList(); while (e.x.Count < r) { var k = ks[UnityEngine.Random.Range(0, ks.Count)]; if (e.x.Any(q => q.k == k)) continue; var v = Ekler[k]; e.x.Add(new Ek { k = k, v = R1((v.a + v.b * t) * (.8f + Z * .45f) * (r > 3 ? 1.25f : 1)) }); } return e; }
         // yer: bölgenin iyi düşürdüğü eşyalar
         public static Esya Dussun(int lv, float sans, int[] yer) { int t = Kural.KademeOf(lv); if (t > 0 && Z < .25f) t--; float q = Z * 100 - sans; int s = yer != null && Z < .6f ? yer[UnityEngine.Random.Range(0, yer.Length)] : UnityEngine.Random.Range(0, 8); return Yap(s, t, q < 1.2f ? 3 : q < 8 ? 2 : q < 36 ? 1 : 0); }
         public static Ek AnaDeger(Esya e) { var a = Ana[e.s]; return new Ek { k = a.k, v = R1((a.a + a.b * e.t) * Kat[e.r] * (1 + e.p * .1f)) }; }
