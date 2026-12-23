@@ -25,3 +25,13 @@ ver	Version {v}, up to date	Sürüm {v}, güncel
 verNo	Version {v}	Sürüm {v}
 buy5	5 potions, {g} silver	5 iksir, {g} akçe
 next	Next: {q}	Sıradaki: {q}
+bagTab	Bag	Çanta
+lock3	Third skill	Üçüncü yetenek
+lock3Sub	Choose a path at level {l}	{l}. seviyede yolunu seçince açılır
+pathLater	At level 8 you choose one of two paths.	8. seviyede iki yoldan birini seçersin.
+pathOpenSub	Tap the armour button at the top right	Sağ üstteki zırh tuşuna dokun
+tipPoints2	Tap the armour button at the top right	Sağ üstteki zırh tuşuna dokun, gücünü artır
+chief.wolf	Wolf Chief	Kurt Başı
+chief.boz	Grey Wolf Chief	Bozkurt Başı
+chief.yonga	Shard Chief	Yonga Başı
+chiefUp	{n} has appeared	{n} ortaya çıktı

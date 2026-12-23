@@ -21,10 +21,19 @@ Shader "KUT/Yuzey"
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
+            TEXTURE2D(_KutTas); SAMPLER(sampler_KutTas); TEXTURE2D(_KutAhsap); TEXTURE2D(_KutKumas);
+            half3 uc(TEXTURE2D_PARAM(t, sm), float3 p, float3 k) { return SAMPLE_TEXTURE2D(t, sm, p.zy).rgb * k.x + SAMPLE_TEXTURE2D(t, sm, p.xz).rgb * k.y + SAMPLE_TEXTURE2D(t, sm, p.xy).rgb * k.z; }
+            // düz renkli modele fotoğraf dokusu giydirir: renksiz yer taş, kahverengi ahşap, canlı renk kumaş
+            float3 giydir(float3 a, float3 w, inout float3 n)
+            {
+                float3 k = pow(abs(n), 4); k /= k.x + k.y + k.z; half mx = max(a.r, max(a.g, a.b)), mn = min(a.r, min(a.g, a.b)), s = (mx - mn) / max(mx, .02), kah = saturate((a.r - a.g) * 14) * saturate((a.g - a.b) * 18) * saturate((.34 - a.r) * 9); half tas = saturate((.42 - s) * 5), ahs = (1 - tas) * kah, kum = 1 - tas - ahs;
+                half3 T = uc(TEXTURE2D_ARGS(_KutTas, sampler_KutTas), w * lerp(.5, .16, _Isima), k) * 4.6, A = uc(TEXTURE2D_ARGS(_KutAhsap, sampler_KutTas), w * .8, k) * 4.6, K = uc(TEXTURE2D_ARGS(_KutKumas, sampler_KutTas), w * 1.3, k) * 4.6; half3 d = T * tas + A * ahs + K * kum; half l = dot(d, .333);
+                n = normalize(n + (ddx(l) * normalize(ddx(w) + 1e-5) + ddy(l) * normalize(ddy(w) + 1e-5)) * -.8 * (1 - kum * .7)); half g = dot(a, half3(.3, .55, .15)); return lerp(g.xxx, a, lerp(.6, .82, kum)) * lerp(1, lerp(l.xxx, d, .5), .92) * .92;
+            }
             half4 yuz(Ara i, bool on : SV_IsFrontFace) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i); kes(i.w, i.pos);
-                float3 n = normalize(i.n) * (on || _Agac > .5 ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = i.c.rgb;
+                float3 n = normalize(i.n) * (on || _Agac > .5 ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = i.c.rgb; if (_Metal < .1) a = giydir(a, i.w, n);
                 float2 ekran = GetNormalizedScreenSpaceUV(i.pos); AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(ekran);
                 Light m = GetMainLight(TransformWorldToShadowCoord(i.w), i.w, half4(1,1,1,1));
                 half3 r = isik(m, n, v, a, _Metal) * ao.directAmbientOcclusion + SampleSH(n) * a * ao.indirectAmbientOcclusion;
@@ -38,7 +47,7 @@ Shader "KUT/Yuzey"
                     r += isik(GetAdditionalLight(lightIndex, i.w, half4(1,1,1,1)), n, v, a, _Metal);
                 LIGHT_LOOP_END
                 #endif
-                float k = pow(1 - saturate(dot(n, v)), 3) * _Kenar * (.35 + .65 * saturate(n.y + .35));
+                float k = pow(1 - saturate(dot(n, v)), 3) * _Kenar * .25 * (.35 + .65 * saturate(n.y + .35));
                 r += _KutKenarRenk.rgb * k + half3(5.2, 1.1, .16) * i.g.x * _Isima * _KutUyanis * (.75 + .25 * sin(_Time.y * 2));
                 return half4(MixFog(r, i.g.y), 1);
             }

@@ -1,63 +1,74 @@
-using System.Collections.Generic; using UnityEngine; using UnityEngine.Rendering;
+using System.Collections.Generic; using UnityEngine; using UnityEngine.Animations; using UnityEngine.Playables;
 
 namespace Kut
 {
-    /// Bir karakterin eklemleri ve duruşu. Açılar web denemesindeki pose() ile aynıdır.
+    /// Bir karakterin görüntüsü: hazır hareketler (duruş, yürüme, koşma, vuruş, ölüm) elle ilerletilip karıştırılır.
     public class Model
     {
-        public GameObject g; public Transform kok, govde, bas, solKol, sagKol, solBacak, sagBacak, solDiz, sagDiz, pelerin, a, b; readonly Dictionary<Transform, Quaternion> dur = new(); readonly Renderer[] rs;
+        public const int Dur = 0, Yuru = 1, Kos = 2, V1 = 3, V2 = 4, V3 = 5, Agir = 6, Yuvarlan = 7, Darbe = 8, Ol = 9, N = 10;
+        public static AnimationClip[] Klip; public static AnimationClip KurtKlip;
+        // her vuruşun başladığı, değdiği ve bittiği yer (klibin oranı)
+        static readonly Vector3[] An = { default, default, default, new(.12f, .4f, .72f), new(.08f, .33f, .62f), new(.2f, .4f, .7f), new(.3f, .5f, .84f), new(0, .45f, .92f), new(0, .5f, 1), new(0, .5f, 1) };
+        public GameObject g; public Transform kok; readonly Animator an; PlayableGraph gr; AnimationMixerPlayable mix; readonly AnimationClipPlayable[] kl; readonly float[] w; readonly bool insan, kurt; float th, bekle; bool acik = true; readonly Transform su, sa, sel, gu, ga, bas;
         public Model(GameObject parca, Transform ust)
         {
-            g = Object.Instantiate(parca, ust); g.name = parca.name; kok = new GameObject("Kok").transform; kok.SetParent(ust, false); g.transform.SetParent(kok, false); g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; rs = g.GetComponentsInChildren<Renderer>();
-            Transform B(string n) { foreach (var t in g.GetComponentsInChildren<Transform>(true)) if (t.name == n) { dur[t] = t.localRotation; return t; } return null; }
-            govde = B("Govde"); bas = B("Bas"); solKol = B("SolKol"); sagKol = B("SagKol"); solBacak = B("SolBacak"); sagBacak = B("SagBacak"); solDiz = B("SolDiz"); sagDiz = B("SagDiz"); pelerin = B("Pelerin"); a = B("BacakA"); b = B("BacakB");
+            g = Object.Instantiate(parca, ust); g.name = parca.name; g.SetActive(true); kok = new GameObject("Kok").transform; kok.SetParent(ust, false); g.transform.SetParent(kok, false); g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; an = g.GetComponentInChildren<Animator>(); th = Random.value * 5; if (!an) return;
+            insan = an.avatar && an.avatar.isHuman; kurt = !insan; int n = insan ? N : 3; if (insan ? Klip == null : !KurtKlip) { an = null; return; } an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate; gr = PlayableGraph.Create("Kut"); gr.SetTimeUpdateMode(DirectorUpdateMode.Manual); mix = AnimationMixerPlayable.Create(gr, n); kl = new AnimationClipPlayable[n]; w = new float[n]; for (int i = 0; i < n; i++) { kl[i] = AnimationClipPlayable.Create(gr, insan ? Klip[i] : KurtKlip); kl[i].SetApplyFootIK(false); gr.Connect(kl[i], 0, mix, i); } AnimationPlayableOutput.Create(gr, "k", an).SetSourcePlayable(mix); gr.Play();
+            if (insan) { su = an.GetBoneTransform(HumanBodyBones.LeftUpperArm); sa = an.GetBoneTransform(HumanBodyBones.LeftLowerArm); sel = an.GetBoneTransform(HumanBodyBones.LeftHand); gu = an.GetBoneTransform(HumanBodyBones.RightUpperArm); ga = an.GetBoneTransform(HumanBodyBones.RightLowerArm); bas = an.GetBoneTransform(HumanBodyBones.Head); }
         }
-        public void Goster(bool v) { if (kok.gameObject.activeSelf != v) kok.gameObject.SetActive(v); }
-        public void Sil() { if (kok) { if (Application.isPlaying) Object.Destroy(kok.gameObject); else Object.DestroyImmediate(kok.gameObject); } }
-        // web açıları (radyan, XYZ) -> Unity: y ve z ters
-        public void Don(Transform t, float x, float y = 0, float z = 0) { if (t) t.localRotation = dur[t] * Quaternion.AngleAxis(x * Mathf.Rad2Deg, Vector3.right) * Quaternion.AngleAxis(-y * Mathf.Rad2Deg, Vector3.up) * Quaternion.AngleAxis(-z * Mathf.Rad2Deg, Vector3.forward); }
+        public void Goster(bool v) { if (acik == v) return; acik = v; kok.gameObject.SetActive(v); } public bool Acik => acik;
+        public void Sil() { if (gr.IsValid()) gr.Destroy(); if (kok) { if (Application.isPlaying) Object.Destroy(kok.gameObject); else Object.DestroyImmediate(kok.gameObject); } }
         public void Yerlestir(Canli c, float ek = 0) { kok.localPosition = Zemin.Yer(c.x, c.y + ek, c.z); kok.localRotation = Quaternion.Euler(0, -c.rot * Mathf.Rad2Deg, 0); }
 
-        public class Vurus { public string tur; public float sure, t, an; public System.Action f; public bool yan; }
-        /// Kahraman duruşu: yürüme, vurma, yetenekler
-        public void Kahraman(string cls, float t, ref float run, ref float ph, float mv, Vurus v, float dt)
+        public class Vurus { public string tur; public float sure, t, an; public System.Action f; public bool yan; public int no; }
+        void Bas(int i, float oran, float agirlik) { kl[i].SetTime(Mathf.Clamp01(oran) * Klip[i].length * .999f); w[i] = agirlik; }
+        static float Yer(int i, float k, float an) { var a = An[i]; return k < an ? Mathf.Lerp(a.x, a.y, k / an) : Mathf.Lerp(a.y, a.z, (k - an) / (1 - an)); }
+        // kos: 0 duruyor, 1 koşuyor; ey: üstüne binen hareket, oran: klipteki yeri, ag: ağırlığı
+        void Insan(float dt, float kos, float hiz, int ey, float oran, float ag)
         {
-            run = Mathf.Lerp(run, mv, Mathf.Min(1, dt * 10)); ph += dt * 10.5f * Mathf.Max(.3f, run); float A = run, s = Mathf.Sin(ph), q = Mathf.Sin(t * 1.5f), c = Mathf.Cos(ph);
-            Don(solBacak, -s * .8f * A); Don(sagBacak, s * .8f * A); Don(solDiz, Mathf.Max(0, c) * 1.25f * A + .06f); Don(sagDiz, Mathf.Max(0, -c) * 1.25f * A + .06f);
-            float bx = .16f * A, rx = q * .02f + s * .22f * A, ry = 0, rz = 0, lx = -q * .015f - s * .18f * A, ly = 0, gy = 0, gz = 0; Don(bas, .06f * A + q * .015f, Mathf.Sin(t * .45f) * .16f * (1 - A)); Don(pelerin, (.42f + .07f * Mathf.Sin(ph * 1.9f)) * A + .03f * q, 0, .06f * s * A);
-            if (v != null)
-            {
-                float k = Mathf.Clamp01(v.t / v.sure), sw = k < v.an ? -Kural.Yumusak(0, v.an, k) * .75f : Mathf.Lerp(-.75f, 1.45f, Kural.Yumusak(v.an, v.an + .22f, k)) * (1 - Kural.Yumusak(.72f, 1, k));
-                if (v.tur == "firtina") { gy = -k * Mathf.PI * 6; rx = .9f; rz = -.7f; } else if (v.tur == "kalkan") { lx = -Mathf.Sin(k * Mathf.PI); ly = -Mathf.Sin(k * Mathf.PI) * .6f; gz = Mathf.Sin(k * Mathf.PI) * .5f; }
-                else if (cls == "avci") { lx = -1.05f * Mathf.Sin(Mathf.Min(1, k * 1.6f) * Mathf.PI / 2) * (1 - Kural.Yumusak(.8f, 1, k)); ly = -.35f; gy = -.2f; } else if (cls == "kam") { rx += sw * .35f; ry = -sw * .3f; lx = -.15f * Mathf.Sin(k * Mathf.PI); }
-                else { float f = v.tur == "slam" ? 1.35f : 1; rx = sw * f; rz = v.yan ? .35f * sw : -.2f * sw; gy = (v.yan ? -.35f : .35f) * sw * .8f; bx += Mathf.Max(0, sw) * .2f; }
-            }
-            Don(govde, bx); Don(sagKol, rx, ry, rz); Don(solKol, lx, ly); g.transform.localPosition = new(0, Mathf.Abs(c) * .07f * A, gz); g.transform.localRotation = Quaternion.Euler(0, -gy * Mathf.Rad2Deg, 0);
+            for (int i = 0; i < N; i++) w[i] = 0; th += dt * hiz; float yur = Mathf.Clamp01(kos * 2.2f), ko = Mathf.Clamp01(kos * 2.2f - 1.2f); ag = Mathf.Clamp01(ag); float a0 = (1 - ag) * (1 - yur), a1 = (1 - ag) * yur * (1 - ko), a2 = (1 - ag) * yur * ko;
+            if (a0 > 0) Bas(Dur, Mathf.Repeat(th / Klip[Dur].length, 1), a0); float f = Mathf.Repeat(th * 1.05f, 1); if (a1 > 0) Bas(Yuru, f, a1); if (a2 > 0) Bas(Kos, Mathf.Repeat(th * 1.45f, 1), a2); if (ag > 0) Bas(ey, oran, w[ey] + ag); Isle();
         }
-        /// Botun duruşu: gövde, iki bacak, sağ kol
+        void Isle() { for (int i = 0; i < w.Length; i++) mix.SetInputWeight(i, w[i]); gr.Evaluate(0); }
+        static void Cevir(Transform k, Transform uc, Vector3 yon, float ag) { k.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(uc.position - k.position, yon), ag) * k.rotation; }
+        // yay germe: sol kol ileri, sağ el çeneye
+        void Ger(float ag) { if (ag <= 0) return; var f = kok.forward; var r = kok.right; Cevir(su, sa, f + Vector3.up * .06f, ag); Cevir(sa, sel, f + Vector3.up * .06f, ag); Cevir(gu, ga, r * .85f - f * .1f + Vector3.up * .12f, ag); Cevir(ga, ga.GetChild(0), bas.position + f * .16f + r * .06f - Vector3.up * .1f - ga.position, ag); }
+
+        /// Kahraman: yürüme, vurma, yetenek, atılma, ölüm
+        public void Kahraman(string cls, float t, ref float run, ref float ph, float mv, Vurus v, float dt, float atil = 0, float olu = 0)
+        {
+            run = Mathf.Lerp(run, mv, Mathf.Min(1, dt * 10)); if (an == null) return; int ey = Dur; float o = 0, ag = 0, gy = 0, ger = 0;
+            if (olu > 0) { ey = Ol; o = olu / 1.1f; ag = Mathf.Clamp01(olu * 8); }
+            else if (atil > 0) { ey = Yuvarlan; o = Mathf.Lerp(.05f, .5f, atil); ag = 1; }
+            else if (v != null)
+            {
+                float k = Mathf.Clamp01(v.t / v.sure); ag = Kural.Yumusak(0, .1f, k) * (1 - Kural.Yumusak(.82f, 1, k)); if (v.tur == "firtina") { ey = V3; o = .42f; gy = -k * Mathf.PI * 8; } else { ey = v.tur is "slam" or "kalkan" ? Agir : cls == "kam" ? v.no == 0 ? Agir : V2 : v.no == 1 ? V1 : v.no == 2 ? V2 : V3; o = Yer(ey, k, Mathf.Max(.05f, v.an)); }
+                if (cls == "avci") { ger = ag; ag = 0; }
+            }
+            Insan(dt, run, 1, ey, o, ag); Ger(ger); g.transform.localRotation = Quaternion.Euler(0, gy * Mathf.Rad2Deg, 0);
+        }
+        // uzaktakiler ve kalabalık iki karede bir işlenir
+        bool Sira(ref float dt) { if (an == null || !acik) return false; bekle += dt; if (bekle < .03f) return false; dt = bekle; bekle = 0; return true; }
         public void Bot(Bot b, float dt)
         {
-            b.run = Mathf.Lerp(b.run, b.mv > 0 ? 1 : 0, Mathf.Min(1, dt * 9)); b.ph += dt * 10 * Mathf.Max(.2f, b.run); float s = Mathf.Sin(b.ph) * .75f * b.run, k = 1 - b.act / .4f, arm = b.act > 0 ? Mathf.Lerp(-.6f, 1.3f, Kural.Yumusak(.2f, .6f, k)) * (1 - Kural.Yumusak(.7f, 1, k)) : Mathf.Sin(b.ph) * .2f * b.run; if (b.cls.ad == "avci") arm *= -.3f;
-            Don(solBacak, -s); Don(sagBacak, s); Don(sagKol, arm); Don(govde, .12f * b.run); if (govde) govde.localPosition = new(0, Mathf.Abs(Mathf.Cos(b.ph)) * .06f * b.run, 0);
+            b.run = Mathf.Lerp(b.run, b.mv > 0 ? 1 : 0, Mathf.Min(1, dt * 9)); if (!Sira(ref dt)) return; float k = b.act > 0 ? 1 - b.act / .4f : 0, ag = b.act > 0 ? Kural.Yumusak(0, .15f, k) * (1 - Kural.Yumusak(.75f, 1, k)) : 0; bool av = b.cls.ad == "avci"; Insan(dt, b.run, .94f, V2, Yer(V2, k, .4f), av ? 0 : ag); if (av) Ger(ag);
         }
         public void Dusman(Mob e, float t, float dt)
         {
-            if (e.tur.spd > 0) e.ph += dt * (e.tur.ad == "yonga" ? 9 : 12) * Mathf.Max(.1f, e.mv); if (e.tur.ad == "konco") { float q = Mathf.Sin(e.ph * .6f) * .55f * e.mv, up = e.wind > 0 ? 1 - e.wind / .85f : 0, dn = e.act > 0 ? e.act / .3f : 0, n = Mathf.Sin(t * 1.1f) * .03f; Don(solBacak, q); Don(sagBacak, -q); Don(sagKol, n - up * 1.5f + dn * .8f); Don(solKol, n - up * 1.7f + dn * .7f); Don(govde, -up * .15f + dn * .25f, 0, e.stun > 0 ? Mathf.Sin(t * 9) * .06f : 0); Don(bas, n, Mathf.Sin(t * .5f) * .22f); return; }
-            float s = Mathf.Sin(e.ph) * .8f * e.mv; Don(a, s); Don(b, -s); if (!govde) return;
-            float y = e.tur.ad == "yonga" ? Mathf.Abs(Mathf.Cos(e.ph)) * .1f * e.mv : Mathf.Abs(Mathf.Sin(e.ph)) * .07f * e.mv; if (a) govde.localPosition = new(0, y, 0); e.egim = Mathf.Lerp(e.egim, (e.wind > 0 ? -.25f : 0) + (e.act > 0 ? .45f : 0), Mathf.Min(1, dt * 16)); Don(govde, e.egim, 0, e.stun > 0 ? Mathf.Sin(t * 14) * .1f : 0);
+            if (!Sira(ref dt)) return; if (kurt) { Kurt(e, dt); return; }
+            bool bas = e.tur.ad == "konco"; int ey = bas ? Agir : V1; float o = 0, ag = 0; if (e.olu) { ey = Ol; o = e.cik / 1.1f; ag = 1; } else if (e.stun > 0) { ey = Darbe; o = .5f + .2f * Mathf.Sin(t * 7); ag = .9f; } else if (e.dal > 0) { ey = Agir; o = .5f; ag = 1; } else if (e.wind > 0) { float k = 1 - e.wind / e.windT; o = Mathf.Lerp(An[ey].x, An[ey].y, k * k); ag = Mathf.Clamp01(k * 5); } else if (e.act > 0) { float k = 1 - e.act / .3f; o = Mathf.Lerp(An[ey].y, An[ey].z, k); ag = 1 - k * k; } else if (e.hitT > 0) { ey = Darbe; o = .4f; ag = .5f; }
+            Insan(dt, e.mv * (bas ? .5f : .55f), bas ? .75f : 1.1f, ey, o, ag);
         }
-        /// Kalabalık için hafif kopya: gövde, iki bacak ve sağ kol tek tek birleşir, metal de mat malzemeye iner
-        public static GameObject Hafiflet(GameObject parca, Material mat, Material koz)
+        // kurt klibi tek parça: 1-4 duruş, 5-12 koşu, 13-17 ısırık, 18-28 ölüm (saniyede 30 kare)
+        void Kurt(Mob e, float dt)
         {
-            var g = Object.Instantiate(parca); g.transform.position = Vector3.zero; g.transform.rotation = Quaternion.identity; var son = new GameObject(parca.name + "Hafif"); var adlar = new[] { "SolBacak", "SagBacak", "SagKol", "Govde" }; var yer = new Dictionary<string, Transform>(); foreach (var t in g.GetComponentsInChildren<Transform>(true)) foreach (var n in adlar) if (t.name == n && n != "Govde") yer[n] = t;
-            string Kim(Transform t) { for (; t; t = t.parent) if (t.name != "Govde" && yer.ContainsKey(t.name)) return t.name; return "Govde"; }
-            var top = new Dictionary<(string, bool), List<CombineInstance>>(); foreach (var r in g.GetComponentsInChildren<MeshRenderer>()) { var k = (Kim(r.transform), r.sharedMaterial == koz); var o = k.Item1 == "Govde" ? Matrix4x4.identity : Matrix4x4.Translate(-yer[k.Item1].position); if (!top.TryGetValue(k, out var l)) top[k] = l = new(); l.Add(new CombineInstance { mesh = r.GetComponent<MeshFilter>().sharedMesh, transform = o * r.transform.localToWorldMatrix }); }
-            foreach (var n in adlar) { var t = new GameObject(n).transform; t.SetParent(son.transform, false); if (n != "Govde") t.localPosition = yer[n].position; foreach (var e in new[] { false, true }) if (top.TryGetValue((n, e), out var l)) { var m = new Mesh { indexFormat = IndexFormat.UInt32 }; m.CombineMeshes(l.ToArray(), true, true); m.UploadMeshData(true); var p = new GameObject("parca"); p.transform.SetParent(t, false); p.AddComponent<MeshFilter>().sharedMesh = m; var r = p.AddComponent<MeshRenderer>(); r.sharedMaterial = e ? koz : mat; r.shadowCastingMode = e ? ShadowCastingMode.Off : ShadowCastingMode.On; } }
-            if (Application.isPlaying) Object.Destroy(g); else Object.DestroyImmediate(g); son.SetActive(false); return son;
+            void K(int i, float kare, float a) { kl[i].SetTime((kare - 1) / 30f); w[i] = a; } w[0] = w[1] = w[2] = 0; th += dt; if (e.olu) { K(0, Mathf.Lerp(18, 28, Mathf.Clamp01(e.cik / .8f)), 1); Isle(); return; } e.run = Mathf.Lerp(e.run, e.dal > 0 ? 1 : Mathf.Min(1, e.mv * 1.6f), Mathf.Min(1, dt * 9));
+            float kos = 5 + Mathf.Repeat(th * (e.mv > .6f || e.dal > 0 ? 15 : 8), 8), b = Mathf.Max(0, kos - 12), vur = e.wind > 0 ? 1 - e.wind / e.windT : e.act > 0 ? 1 : 0; if (vur > 0) { float kr = e.wind > 0 ? Mathf.Lerp(13, 14.6f, vur) : Mathf.Lerp(15, 17, 1 - e.act / .3f); K(0, kr, 1); } else { float d = Mathf.PingPong(th * 2.4f, 2.9f); K(0, 1 + d, 1 - e.run); K(1, Mathf.Min(12, kos), e.run * (1 - b)); K(2, 5, e.run * b); }
+            Isle();
         }
     }
 
     public class Canli { public float x, y, z, rot, hp, max, r = .4f, mv, ph, run; public bool olu; public string ad; public Model m; public Transform golge; }
-    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, stun, mark, hitT, born, act, wind, kx, kz, hx, hz, wx, wz, cik, egim; public bool gez, soruldu; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
+    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
     public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99; public Alan f; public Mob t; }
 }

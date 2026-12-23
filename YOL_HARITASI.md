@@ -13,7 +13,7 @@ Karakter kalıcıdır: ad, sınıf, seviye, silah ve görünüş hiçbir sezonda
 | Sınıf | 5 sınıf | Her ulusta 5 sınıf | Alp, Kam, Avcı, Ocaklı | Var |  |
 | Kalıcı seviye | Var | Var | Yeni diyarda aynı kahramanla devam | Var |  |
 | Stat ve yetenek puanı | Var | Var | Her seviyede puan, 3 yetenek dalı | Var | 1 |
-| Uzmanlık | Yetenek yolu, kitapla usta yetenek | 10. seviyede meslek, sonra ustalık | 20. seviyede yol, 60. seviyede ustalık | Kısmen | 1 |
+| Uzmanlık | Yetenek yolu, kitapla usta yetenek | 10. seviyede meslek, sonra ustalık | 8. seviyede yol, 60. seviyede ustalık | Kısmen | 1 |
 | Görevler | Ana, av, günlük, biyolog | Görev kişileri, günlük | Ana hikâye, av, günlük, Bilge Nine’nin derlemeleri | Kısmen | 2 |
 | Rütbe | Rütbe puanı | Ulusal Puan (NP) ile rütbe | Şan puanı ve unvan | Kısmen | 3 |
 | Balık ve maden | Var | Var | Dere balığı, köz madeni, ot toplama | Yok | 4 |

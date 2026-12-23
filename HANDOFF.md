@@ -52,9 +52,9 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Gerçek telefonda ilk ölçüm (23 Aralık, 1080x2340, deneme 1):** 45-57 fps.
 
-**Unity'de olanlar:** uygulama içi güncelleme, demirci (üç vuruş, +9, kor), Karakoncolos, iksirci, yerde görev izi, büyük harita, ana görevlerden sonra dönen av görevleri, yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt).
+**Unity'de olanlar:** uygulama içi güncelleme, demirci (üç vuruş, +9, kor), Karakoncolos, iksirci, yerde görev izi, büyük harita, ana görevlerden sonra dönen av görevleri, yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt). **Sürüm 3:** gerçekçi modeller (`Assets/KUT/Gercek`, hazırlayan betikler `araclar/gercek/`, kaynak ve lisans `KAYNAKLAR.md`), tepeden kamera, dokunarak hedef seçme (`Av.cs`), kırmızı uyarılı düşman saldırıları, sürü başı, eşya düşmesi, çanta ve 8 parça kuşam (`Esya.cs`, `Arayuz3.cs`), stat ve yetenek puanı, 8. seviyede yol ve üçüncü yetenek, demircide her parçaya + basma. Kahramanlar Humanoid iskelet kullanır, hareketleri `Model.cs` PlayableGraph ile elle ilerletir.
 
-**Unity'de henüz olmayanlar:** başka bölgeler, kuşam ve çanta, stat ve yetenek puanı, üçüncü yetenek, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
+**Unity'de henüz olmayanlar:** başka bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |
 | --- | --- |
