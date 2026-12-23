@@ -103,7 +103,7 @@ Bu maddeler KUT’u kopya olmaktan çıkarır ve tanıtım videolarının konusu
 | Oba adı | En çok emek verenin ya da kazanan klanın adını taşır | Var |
 | Tarafların amacı | Uyutanlar devi uyutmak, Uyandıranlar uyandırmak ister; sezonun sonu buna göre değişir | Yok |
 | Telefona göre savaş | 15-30 dakikalık savaşlar, tek elle oynanabilen saldırı | Yok |
-| Hep dolu obalar | Boş yerleri botlar tutar, gerçek oyuncu gelince bir bot ayrılır | Kuralı hazır, oyuna bağlanacak |
+| Hep dolu obalar | Boş yerleri botlar tutar, gerçek oyuncu gelince bir bot ayrılır | Denemede var |
 | Kendi dilinde açılma | Telefonun dilini tanır, çeviri yoksa İngilizce açılır | Var |
 
 ## Oynanış videolarından çıkanlar

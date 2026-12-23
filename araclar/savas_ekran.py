@@ -8,4 +8,4 @@ with sync_playwright() as p:
     pg.evaluate("()=>{kut.G.auto=true;for(let i=0;i<30*16;i++)kut.logic(1/30)}"); kare(pg,'w2','',20); pg.evaluate("()=>{kut.WAR.mark(kut.nearFoe());for(let i=0;i<60;i++)kut.logic(1/30)}"); kare(pg,'w3','',20)
     print(pg.evaluate("()=>{const A=kut.WAR.A;return [A.score,A.t,A.n,kut.P.hp,kut.P.max,A.army.map(f=>[f.name,Math.round(f.x),Math.round(f.z),Math.round(f.hp),f.dead].join(' '))]}"))
     pg.evaluate("()=>{for(let i=0;i<30*260&&kut.WAR.A&&kut.WAR.A.over<100;i++)kut.logic(1/30)}"); kare(pg,'w4','',5); print(pg.evaluate("()=>[kut.WAR.A?.score,kut.WAR.A?.t]")); pg.click('#s0'); kare(pg,'w5','',10); print(pg.evaluate("()=>[kut.G.phase,kut.P.glory,kut.P.won,kut.P.lost,kut.mobs.length,kut.bots.length]"))
-    im=[cv2.imread(fCIK+'/w{i}.png') for i in range(6)]; cv2.imwrite(CIK+'/W1.jpg',np.hstack(im[:3])); cv2.imwrite(CIK+'/W2.jpg',np.hstack(im[3:])); b.close()
+    im=[cv2.imread(f'{CIK}/w{i}.png') for i in range(6)]; cv2.imwrite(CIK+'/W1.jpg',np.hstack(im[:3])); cv2.imwrite(CIK+'/W2.jpg',np.hstack(im[3:])); b.close()
