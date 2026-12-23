@@ -70,7 +70,11 @@ export function alp() {
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) B.add(loft([[-.07, .125 - i * .008, .13], [-.01, .118 - i * .01, .122], [.05, .07, .075], [.07, .01, .01]], 9), i === 2 ? gold : steel, { p: [s * (.33 + (2 - i) * .035), 1.36 + i * .052, 0], r: [0, 0, -s * (.55 - i * .12)], k: 'm' });
   collar(B, 1.47, .17, .14, 30, .17, '#6d5038', '#a07c52', -.01);
   // pelerin
-  CP.add(tube([[0, 1.46, -.13, .2, .03], [0, 1.2, -.24, .29, .035], [0, .8, -.33, .36, .04], [0, .4, -.42, .43, .045], [0, .2, -.47, .46, .03]], 8), red, { j: .1, f: c => c.y < .3 ? gold : null });
+  // pelerin: pilili kumaş, altın bordür, sırtta koçboynuzu
+  const cl = (u, t) => { const w = lerp(.21, .5, t ** .8), e = u * u; return [u * w, 1.47 - 1.27 * t, -.135 - .3 * t - .05 * t * t + e * (.1 + .13 * t) + Math.sin(u * 14) * .032 * t] }, cg = [], cn = 18, cm = 7;
+  for (let j = 0; j < cm; j++) for (let i = 0; i < cn; i++) { const A = cl(i / cn * 2 - 1, j / cm), B1 = cl((i + 1) / cn * 2 - 1, j / cm), C = cl(i / cn * 2 - 1, (j + 1) / cm), D = cl((i + 1) / cn * 2 - 1, (j + 1) / cm); cg.push(...A, ...B1, ...C, ...B1, ...D, ...C) } for (let i = 0, n = cg.length; i < n; i += 9) cg.push(...cg.slice(i, i + 3), ...cg.slice(i + 6, i + 9), ...cg.slice(i + 3, i + 6)); // kumaşın iç yüzü
+  const cgeo = new T.BufferGeometry(); cgeo.setAttribute('position', new T.Float32BufferAttribute(cg, 3)); CP.add(cgeo, red, { j: .05, f: (c, n, i) => { const x = (i >> 1) % cn, y = ((i >> 1) / cn | 0) % cm; return y === cm - 1 ? gold : x === 0 || x === cn - 1 ? '#7a1f18' : Math.sin((x + .5) / cn * 28 - 14) > .55 ? '#8f261d' : null } });
+  const em = (pts, r) => CP.add(tube(pts.map(([u, t]) => { const p = cl(u, t); return [p[0], p[1], p[2] - .02, r, .008] }), 4), gold, { j: .05 }); for (const d of [-1, 1]) { em([[0, .62], [0, .36], [d * .16, .27], [d * .4, .27], [d * .5, .36], [d * .42, .45], [d * .26, .42], [d * .27, .36]], .021); em([[0, .6], [d * .2, .66], [d * .3, .74]], .018) } em([[0, .2], [0, .25]], .035);
   // baş
   head(H, 1.68, { skin, s: 1.1, jaw: 1.12, stern: 1.6, brow: '#231713' });
   for (const s of [-1, 1]) H.add(tube([[s * .008, 1.632, .15, .017, .014], [s * .05, 1.612, .14, .02, .014], [s * .088, 1.565, .11, .012, .01], [s * .098, 1.53, .1, .003]], 5), '#231713');
@@ -92,7 +96,7 @@ export function alp() {
   AR.add(plate([[.036, .08], [-.036, .08], [-.05, .4], [-.1, .75], [-.2, 1.08], [-.27, 1.2], [-.11, .99], [-.018, .74], [.024, .4]], .012, .007), '#dfe7ea', { ...sw, k: 'm', j: .04 });
   AR.add(ball(.032, 0), gold, { p: [-.527, 1.0, .285], k: 'm' });
   const cape = CP.joint(0, 1.46, -.12), b = B.joint(0, 1, 0), h = H.joint(0, 1.52, 0), l = AL.joint(.33, 1.38, 0), r = AR.joint(-.33, 1.38, 0);
-  return { j: { b, h, l, r, LG }, g: G(L.mesh(), LG.l, LG.r, b, h, l, r, cape), tick: t => { const q = Math.sin(t * 1.5); b.scale.set(1 + q * .006, 1 + q * .006, 1 + q * .012); l.position.y = 1.38 + q * .008; r.position.y = 1.38 + q * .008; l.rotation.x = q * .02; r.rotation.x = -q * .025; h.position.y = 1.52 + q * .008; h.rotation.y = Math.sin(t * .4) * .16; cape.rotation.x = .05 + Math.sin(t * 1.1) * .035; cape.rotation.z = Math.sin(t * .8) * .02 } };
+  return { j: { b, h, l, r, LG, cape }, g: G(L.mesh(), LG.l, LG.r, b, h, l, r, cape), tick: t => { const q = Math.sin(t * 1.5); b.scale.set(1 + q * .006, 1 + q * .006, 1 + q * .012); l.position.y = 1.38 + q * .008; r.position.y = 1.38 + q * .008; l.rotation.x = q * .02; r.rotation.x = -q * .025; h.position.y = 1.52 + q * .008; h.rotation.y = Math.sin(t * .4) * .16; cape.rotation.x = .05 + Math.sin(t * 1.1) * .035; cape.rotation.z = Math.sin(t * .8) * .02 } };
 }
 
 // ---- KAM: davulcu şaman ----

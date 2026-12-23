@@ -52,13 +52,17 @@ export const plate = (pts, depth, bevel = 0) => {
 };
 
 // ---- malzemeler: köşe renkli, kenar ışıklı ----
-export const U = { rim: { value: new T.Color('#ffd9a8') }, rimK: { value: .5 }, wake: { value: 0 }, time: { value: 0 }, cut: { value: 0 } };
-const rimmed = (m, glow) => {
+export const U = { rim: { value: new T.Color('#ffd9a8') }, rimK: { value: .5 }, wake: { value: 0 }, time: { value: 0 }, cut: { value: 0 }, wind: { value: 1 }, me: { value: new T.Vector3(0, 0, 0) }, sunDir: { value: new T.Vector3(-.6, .55, .5).normalize() }, sunCol: { value: new T.Color('#ffd29a') }, skyCol: { value: new T.Color('#9fc4c8') }, fogCol: { value: new T.Color('#edb48f') }, fogD: { value: .0088 }, noise: { value: null } };
+const rimmed = (m, glow, sway) => {
   m.onBeforeCompile = s => {
+    if (sway) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection=1.; vec3 normal=normalize(vNormal), nonPerturbedNormal=normal;');
+    if (sway) s.vertexShader = 'uniform float uTime,uWind;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float sy=max(0.,position.y-.8), ph=instanceMatrix[3][0]*.6+instanceMatrix[3][2]*.45; transformed.x+=sy*uWind*(.022*sin(uTime*1.25+ph)+.008*sin(uTime*3.1+ph*2.+position.y)); transformed.z+=sy*uWind*.016*sin(uTime*1.02+ph*1.3); }`);
+    s.uniforms.uWind = U.wind;
     Object.assign(s.uniforms, { uRim: U.rim, uRimK: U.rimK, uWake: U.wake, uTime: U.time, uCut: U.cut });
     s.fragmentShader = s.fragmentShader
       .replace('void main() {', `uniform vec3 uRim; uniform float uRimK,uWake,uTime,uCut; ${glow ? 'varying float vGlow;' : ''}\nvoid main() {
-        if(uCut>0.&&vViewPosition.z<uCut-1.9&&length(vViewPosition.xy/vViewPosition.z)<.2&&(mod(gl_FragCoord.x,3.)>=1.||mod(gl_FragCoord.y,3.)>=1.)) discard; // kamera ile oyuncu arasındakini seyrelt`)
+        if(uCut>0.&&vViewPosition.z<uCut-1.9&&length(vViewPosition.xy/vViewPosition.z)<${sway ? '9.' : '.27'}&&(mod(gl_FragCoord.x,3.)>=1.||mod(gl_FragCoord.y,3.)>=1.)) discard; // kamera ile oyuncu arasındakini seyrelt`)
       .replace('#include <opaque_fragment>', `float rm=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
         outgoingLight+=uRim*rm*uRimK*(.35+.65*clamp(normal.y+.35,0.,1.));
         ${glow ? 'outgoingLight+=vec3(2.6,.55,.08)*vGlow*uWake*(.75+.25*sin(uTime*2.));' : ''}
@@ -68,11 +72,12 @@ const rimmed = (m, glow) => {
   return m;
 };
 export const mat = {
-  d: rimmed(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })),
-  m: rimmed(new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 30, specular: '#5d5a55' })),
-  g: new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), // zemin: kenar ışığı yok
+  d: rimmed(new T.MeshLambertMaterial({ vertexColors: true })), // tek yüz: arka yüzler boşuna boyanmaz
+  m: rimmed(new T.MeshPhongMaterial({ vertexColors: true, shininess: 30, specular: '#5d5a55' })),
+  g: new T.MeshLambertMaterial({ vertexColors: true }), // taş meydan: kenar ışığı yok
+  tree: rimmed(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), false, true),
   e: new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }),
-  rock: rimmed(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true),
+  rock: rimmed(new T.MeshLambertMaterial({ vertexColors: true }), true),
 };
 
 // ---- parça: üçgenleri malzemeye göre toplar ----
@@ -80,11 +85,11 @@ const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S = V(1, 1
 export class Part {
   constructor() { this.b = {} }
   // k: d mat, m metal, e ışıyan · j: yüz başına ton oynaması · top: üst renk · f: yüz rengi işlevi
-  add(g, col, { p = [0, 0, 0], r = [0, 0, 0], s = 1, k = 'd', j = .07, top, f } = {}) {
+  add(g, col, { p = [0, 0, 0], r = [0, 0, 0], s = 1, k = 'd', j = .07, top, f, nc } = {}) {
     if (g.index) g = g.toNonIndexed();
     s = Array.isArray(s) ? s : [s, s, s];
     M.compose(V(...p), Q.setFromEuler(E.set(...r)), S.set(...s));
-    const o = this.b[k] ??= { p: [], c: [] }, q = g.attributes.position, A = new T.Color(col), B = top && new T.Color(top), out = new T.Color(), flip = s[0] * s[1] * s[2] < 0;
+    const o = this.b[k] ??= { p: [], c: [], n: [] }, i0 = o.p.length, q = g.attributes.position, A = new T.Color(col), B = top && new T.Color(top), out = new T.Color(), flip = s[0] * s[1] * s[2] < 0;
     let lo = 1e9, hi = -1e9;
     if (B) for (let i = 0; i < q.count; i++) { const y = a.fromBufferAttribute(q, i).applyMatrix4(M).y; lo = Math.min(lo, y); hi = Math.max(hi, y) }
     for (let i = 0; i < q.count; i += 3) {
@@ -98,11 +103,13 @@ export class Part {
       o.p.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
       for (let v = 0; v < 3; v++) o.c.push(out.r, out.g, out.b);
     }
+    if (nc) o.n.push([i0, o.p.length, nc]); // yaprak öbeği: ışığı küre gibi alır
     return this;
   }
   geo(k = 'd') {
     const o = this.b[k], g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(o.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.c, 3)); g.computeVertexNormals();
+    for (const [i, e, q] of o.n) { const n = g.attributes.normal.array; for (let k = i; k < e; k += 3) { a.set(o.p[k] - q[0], o.p[k + 1] - q[1], o.p[k + 2] - q[2]).normalize(); n[k] = a.x; n[k + 1] = a.y; n[k + 2] = a.z } }
     return g;
   }
   mesh(shadow = true) {
@@ -131,3 +138,13 @@ export const glowTex = (() => {
   return new T.CanvasTexture(c);
 })();
 export const glow = (col, size, o = 1) => { const s = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: col, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: o, fog: false })); s.scale.setScalar(size); return s };
+
+// tekrar eden gürültü dokusu: R geniş leke, G orta, B ince tanecik, A damar
+export function noiseTex(N = 256) {
+  const d = new Uint8Array(N * N * 4), G = [], h = (x, y, s) => { let v = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s, 1442695040); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967295 }, n = (u, v, f, s) => { const x = u * f, y = v * f, a = Math.floor(x), b = Math.floor(y), p = x - a, q = y - b, i = p * p * (3 - 2 * p), j = q * q * (3 - 2 * q), w = k => (k % f + f) % f; return lerp(lerp(h(w(a), w(b), s), h(w(a + 1), w(b), s), i), lerp(h(w(a), w(b + 1), s), h(w(a + 1), w(b + 1), s), i), j) };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N, i = (y * N + x) * 4; d[i] = 255 * (n(u, v, 6, 1) * .55 + n(u, v, 13, 2) * .3 + n(u, v, 29, 3) * .15); d[i + 1] = 255 * (n(u, v, 17, 4) * .5 + n(u, v, 37, 5) * .32 + n(u, v, 71, 6) * .18); d[i + 2] = 255 * (n(u, v, 64, 7) * .45 + n(u, v, 128, 8) * .55); d[i + 3] = 255 * (1 - Math.abs(n(u, v, 11, 9) * .7 + n(u, v, 23, 10) * .3 - .5) * 2) }
+  const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return t;
+}
+
+// yaprak kümesi: küre yüzeyine serpilmiş küçük yapraklar
+export const leaves = (r, n, w, sy = .85) => { const p = [], N = V(0, 0, 0), u = V(0, 0, 0), k = V(0, 0, 0); for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), t = i * 2.39996; N.set(Math.cos(t) * q, y, Math.sin(t) * q); u.set(R(-1, 1), R(-1, 1), R(-1, 1)).cross(N).normalize(); k.copy(N).cross(u).addScaledVector(N, R(-.5, .5)).normalize(); const d = r * R(.72, 1.06), s = w * R(.75, 1.3), c = [N.x * d, N.y * d * sy, N.z * d], a = (e, f, g = 0) => p.push(c[0] + u.x * e * s + k.x * f * s + N.x * g * s, c[1] + u.y * e * s + k.y * f * s + N.y * g * s, c[2] + u.z * e * s + k.z * f * s + N.z * g * s); a(-1, 0); a(0, -.62, .2); a(1, 0); a(-1, 0); a(1, 0); a(0, .62, .2) } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); return g };

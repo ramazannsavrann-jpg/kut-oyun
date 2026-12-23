@@ -23,6 +23,10 @@ Uyuyan bir devin sırtına kurulmuş obada geçen, telefon ve bilgisayar için �
 
 ![Dört sınıf](gorseller/dort-sinif.jpg)
 
+Web denemesinden görüntü:
+
+![Web denemesi](gorseller/web-deneme.jpg)
+
 ## Durum
 
 - [x] Karakter ve dünya çizimi (`web-cizim`)

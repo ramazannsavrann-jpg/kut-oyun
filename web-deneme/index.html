@@ -23,12 +23,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#5d8d96,#f2b783 62%,#8b7a45)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .over{pointer-events:none}
+.kose{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 52%,#2a1a2400 62%,#2a1a2466 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#bas{position:fixed;inset:auto 0 0;background:var(--pan);padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
+#bas{position:fixed;inset:auto 0 0;background:#33202bfa;padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
 #bas::before,.sheet::before{content:"";display:block;height:12px;margin:0 -16px 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='12'%3E%3Cpath fill='%23b3372b' d='M0 0h42v12H0z'/%3E%3Cpath fill='%231f8a86' d='M0 12 10.500 2 21 12z'/%3E%3Cpath fill='%23e0a63c' d='M31.500 1l5 5-5 5-5-5z'/%3E%3C/svg%3E")}
 #logo{position:fixed;inset:0 0 auto;padding:12px 16px 40px;background:linear-gradient(#2a1a24b0,#2a1a2400);pointer-events:none;text-shadow:0 1px 8px #2a1a24}
 #logo h1{font-size:46px;font-weight:800}#logo p{margin:2px 0 0;max-width:24ch;line-height:1.25}
@@ -57,7 +58,7 @@ input{background:#241620;border:2px solid #5b434f;border-radius:4px;min-height:4
 .xp{height:5px;margin-top:3px}.xp i{background:#e0a63c}
 .para{text-align:right;line-height:1.25}.para b{font-size:18px}.para button{pointer-events:auto;background:#46303c;border-radius:4px;padding:0 13px;margin-left:10px;vertical-align:top}
 .uy{grid-column:1/-1;display:flex;align-items:center;gap:8px}.uy .cub{flex:1;max-width:none;height:7px}.uy i{background:linear-gradient(90deg,#8a4fa0,#ff7a1c)}
-#gorev{position:absolute;left:12px;top:104px;max-width:min(300px,70vw);background:#33202bd9;padding:7px 12px;border-left:0;border-radius:4px}#gorev b{color:var(--gold)}
+#gorev{position:absolute;left:12px;top:100px;max-width:min(300px,74vw);background:#33202bb8;padding:3px 10px;font-size:15px;border-left:0;border-radius:4px}#gorev b{color:var(--gold)}
 #log{position:absolute;left:12px;bottom:calc(208px + env(safe-area-inset-bottom,0px));width:min(330px,60vw);font-size:14px;line-height:1.25;text-shadow:0 1px 3px #1b0f17,0 0 6px #1b0f17}
 #log p{margin:3px 0 0;animation:sol 11s forwards}#log b{color:#9fe0d8}#log .good{color:#ffe08a}#log .warn{color:#ffb08e}#log .npc b{color:#ffcf6a}#log .sys{color:#d9cdd2}
 @keyframes sol{0%,85%{opacity:1}100%{opacity:0}}
@@ -96,7 +97,7 @@ input{background:#241620;border:2px solid #5b434f;border-radius:4px;min-height:4
 <style>
 .sheet{position:fixed;inset:auto 0 0;background:#33202bfa;padding:0 16px max(16px,env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto}
 .sheet h2{font-size:32px;font-weight:700}.sheet p{margin:6px 0 10px}
-.oran{display:flex;align-items:baseline;gap:10px;margin:8px 0}.oran b{font:800 52px/1 Grenze,serif;color:var(--gold)}
+.oran{display:flex;align-items:baseline;gap:10px;margin:8px 0}.oran b{flex:none;font:800 52px/1 Grenze,serif;color:var(--gold)}
 .sat{display:flex;gap:8px;margin-top:10px}.sat .btn{flex:1}
 #rit{position:relative;height:190px;margin:8px 0;display:grid;place-items:center;background:#241620;border-radius:4px;overflow:hidden;width:100%}
 #rit i{position:absolute;width:76px;height:76px;border-radius:50%;border:6px solid #ff8a26}#rit u{position:absolute;width:76px;height:76px;border-radius:50%;background:#ffb14a30;border:3px dashed #f6e9d2}#rit b{position:relative;font-size:24px;text-decoration:none}
@@ -112,7 +113,7 @@ ol{list-style:none;margin:10px 0;padding:0}ol li{display:grid;grid-template-colu
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), get = k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } };
 const TX = { alp: 'Kılıç ve kalkan. Kalabalığa dalar, en dayanıklı başlangıç. Kalkan Darbesi iter ve sersemletir, Kılıç Fırtınası çevresini biçer.', kam: 'Davul ve ruhlar. Uzaktan vurur, kendini iyileştirir. Ruh Sürüsü hedefleri kovalar, Şifa Davulu can verir.', avci: 'Yay ve doğan. En uzun menzil, en hızlı atış. Doğan Dalışı hedefi işaretler, Ok Yağmuru alanı döver.', ocakli: 'Örs çekici. Yavaş ama en ağır vuran. Örs Vuruşu yeri sarsar, Tavlama silahı kızdırıp hasarı artırır.' };
 const IC = { vur: 'M5 19l4-4M6 14l4 4M9 14 19 4h1v1L10 15', kac: 'M4 7h8M4 12h11M4 17h8M15 6l6 6-6 6', alp1: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 7v9', alp2: 'M20 12a8 8 0 1 1-3-6M20 3v5h-5M12 8v4l3 2', kam1: 'M4 13c3-6 6 2 9-3s5-3 7-5M5 19c3-3 6 0 9-3M4 7h2', kam2: 'M12 4a8 8 0 1 0 .01 0M12 8v8M8 12h8', avci1: 'M2 8c4-1 7 1 10 5 3-4 6-6 10-5-3 2-5 5-6 8l-4 4-4-4C7 13 5 10 2 8z', avci2: 'M6 3v12M3.500 12 6 15l2.500-3M13 6v14M10.500 17l2.500 3 2.500-3M20 3v10M17.500 10l2.500 3 2.500-3', ocakli1: 'M4 5h11v6H4zM15 8h3M9.500 11v6M4 21h12', ocakli2: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z' }, svg = k => `<u></u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><s></s>`;
-let g, S, CLS, CH, cls = get('kut1-tercih')?.cls || 'alp', mute = false;
+let gor = 0, g, S, CLS, CH, cls = get('kut1-tercih')?.cls || 'alp', mute = false;
 
 const flash = (el, html) => { el.innerHTML = html; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go') };
 const ui = {
@@ -137,16 +138,17 @@ function ritim() { const d = $('dem'); d.innerHTML = `<h2>Üç vuruş</h2><p>Hal
 
 const secim = () => { $('cls').innerHTML = Object.entries(CLS).map(([k, v]) => `<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k === cls}">${v.ad}</button>`).join(''); $('anlat').textContent = TX[cls]; g.pickClass(cls) };
 const enter = (name, old) => { S.audio.init(); $('bas').hidden = $('logo').hidden = true; $('hud').hidden = false; $('hud').style.visibility = ''; $('log').innerHTML = ''; $('kon').hidden = true; for (const [i, k] of [['vur', 'vur'], ['kac', 'kac'], ['s1', cls + 1], ['s2', cls + 2]]) $(i).innerHTML = svg(k); $('s1').ariaLabel = CLS[cls].s1[0]; $('s2').ariaLabel = CLS[cls].s2[0]; put('kut1-tercih', { name, cls }); g.begin(name, cls, old) };
+const GOR = [[-1, 'otomatik'], [1, 'akıcı'], [2, 'dengeli'], [4, 'en güzel']];
 const home = () => { $('son').hidden = $('mn').hidden = $('hud').hidden = true; $('bas').hidden = $('logo').hidden = false; g.G.pause = false; g.back(); const p = get('kut1-son'), t = get('kut1-tercih'), o = get('kut1'); $('onceki').textContent = p ? `Önceki dünyanın obası: ${p.hero}` : 'Devin sırtında ilk gece'; if (t?.name) $('ad').value = t.name; $('devam').hidden = !(o && Date.now() - o.at < 864e5); if (o) $('devam').textContent = `${o.name} ile devam et (seviye ${o.lvl}, +${o.plus})`; secim() };
 $('cls').onclick = e => { const c = e.target.dataset?.c; if (c) { cls = c; secim() } };
 $('gir').onsubmit = e => { e.preventDefault(); $('ad').blur(); enter($('ad').value.trim().replace(/\s+/g, ' ') || 'Yolcu', null) };
 $('devam').onclick = () => { const o = get('kut1'); cls = o.cls; enter(o.name, o) };
 $('sf').onsubmit = e => { e.preventDefault(); g.answer($('cevap').value) };
 $('kon').onclick = () => g.forge.open();
-$('menu').onclick = () => { g.G.pause = true; const m = $('mn'); m.hidden = false; m.innerHTML = `<h2>Mola</h2><p>Sol yarıda sürükle: yürü. Sağ yarıda sürükle: kamerayı çevir. Kırmızı tuşa basılı tut: en yakın düşmana git ve vur.</p><div class="sat"><button class="btn alt" id="m1">${S.audio.on ? 'Sesi kapat' : 'Sesi aç'}</button><button class="btn alt" id="m2">Son geceyi başlat</button></div><div class="sat"><button class="btn alt" id="m3">Karakter seçimine dön</button><button class="btn" id="m4">Oyuna dön</button></div>`; $('m1').onclick = () => { $('m1').textContent = S.audio.toggle() ? 'Sesi kapat' : 'Sesi aç' }; const c = () => { m.hidden = true; g.G.pause = false }; $('m2').disabled = g.G.phase !== 'oyun'; $('m2').onclick = () => { c(); g.wakeUp() }; $('m3').onclick = () => { g.save(); home() }; $('m4').onclick = c };
+$('menu').onclick = () => { g.G.pause = true; const m = $('mn'); m.hidden = false; m.innerHTML = `<h2>Mola</h2><p>Sol yarıda sürükle: yürü. Sağ yarıda sürükle: kamerayı çevir. Kırmızı tuşa basılı tut: en yakın düşmana git ve vur.</p><div class="sat"><button class="btn alt" id="m1">${S.audio.on ? 'Sesi kapat' : 'Sesi aç'}</button><button class="btn alt" id="m2">Son geceyi başlat</button></div><div class="sat"><button class="btn alt" id="m5"></button><button class="btn alt" id="m6"></button></div><p id="mk" style="color:var(--dim);font-size:15px"></p><div class="sat"><button class="btn alt" id="m3">Karakter seçimine dön</button><button class="btn" id="m4">Oyuna dön</button></div>`; $('m1').onclick = () => { $('m1').textContent = S.audio.toggle() ? 'Sesi kapat' : 'Sesi aç' }; const c = () => { m.hidden = true; g.G.pause = false }; const yz = () => { const q = g.quality(); $('m5').textContent = 'Görüntü: ' + GOR[gor][1]; $('m6').textContent = 'Kamera: ' + (g.G.follow ? 'yürürken döner' : 'sabit'); $('mk').textContent = `Bu telefonda saniyede ${Math.round(1000 / q.ms)} kare, görüntü düzeyi ${q.i + 1}/5, netlik ${q.dpr.toFixed(1)}.` }; yz(); $('m5').onclick = () => { gor = (gor + 1) % GOR.length; g.quality(GOR[gor][0]); put('kut1-ayar', { gor, follow: g.G.follow }); yz() }; $('m6').onclick = () => { g.G.follow = !g.G.follow; put('kut1-ayar', { gor, follow: g.G.follow }); yz() }; $('m2').disabled = g.G.phase !== 'oyun'; $('m2').onclick = () => { c(); g.wakeUp() }; $('m3').onclick = () => { g.save(); home() }; $('m4').onclick = c };
 
 try {
-  const m = await import('./game.js'); S = await import('./sfx.js'); CLS = m.CLS; await new Promise(r => setTimeout(r, 30)); g = m.create(ui, $('stage')); window.kut = g; const G = g.G;
+  const m = await import('./game.js'); S = await import('./sfx.js'); CLS = m.CLS; await new Promise(r => setTimeout(r, 30)); g = m.create(ui, $('stage')); window.kut = g; const G = g.G; { const a = get('kut1-ayar'); if (a) { gor = a.gor % GOR.length || 0; G.follow = !!a.follow } g.quality(GOR[gor][0]) }
   // yürüme çubuğu
   const J = $('joy'), k0 = $('top0'), k1 = $('top1'); let jid = null, ox = 0, oy = 0; const jset = (x, y) => { k0.style.left = x - 58 + 'px'; k0.style.bottom = innerHeight - y - 58 + 'px'; k1.style.left = x - 27 + 'px'; k1.style.bottom = innerHeight - y - 27 + 'px' }, jend = () => { jid = null; G.joy = [0, 0]; for (const e of [k0, k1]) e.removeAttribute('style') };
   J.onpointerdown = e => { if (jid !== null) return; jid = e.pointerId; J.setPointerCapture(jid); ox = Math.max(62, e.clientX); oy = Math.min(innerHeight - 62, e.clientY); jset(ox, oy); J.onpointermove(e) }; J.onpointermove = e => { if (e.pointerId !== jid) return; let x = e.clientX - ox, y = e.clientY - oy; const l = Math.hypot(x, y), m = Math.min(1, l / 48); if (l) { x = x / l * m; y = y / l * m } G.joy = [x, -y]; k1.style.transform = `translate(${x * 44}px,${y * 44}px)` }; J.onpointerup = J.onpointercancel = e => { if (e.pointerId === jid) { k1.style.transform = ''; jend() } };

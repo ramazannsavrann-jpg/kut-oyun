@@ -7,7 +7,7 @@ def route(r):
     if 'three@' in u: return r.fulfill(path=f'{buras}/node_modules/three/build/'+u.split('/')[-1],content_type='text/javascript')
     if u.startswith('http://kut.local/'):
         p=u.split('kut.local/')[1].split('#')[0] or 'index.html'
-        return r.fulfill(path=f'{root}/web-deneme/{p}',content_type='text/html' if p.endswith('html') else 'text/javascript')
+        return r.fulfill(path=f"{os.environ.get('KOK') or root+'/web-deneme'}/{p}",content_type='text/html' if p.endswith('html') else 'text/javascript')
     return r.abort()
 def open_(p,w=412,h=860):
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
