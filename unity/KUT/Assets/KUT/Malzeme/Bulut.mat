@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bulut
-  m_Shader: {fileID: 4800000, guid: e4d631236ac07c14e8c7abe71c2e70ff, type: 3}
+  m_Shader: {fileID: 4800000, guid: b579b26475d0a0db3809e76d5bca2b33, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,11 +24,10 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats:
-    - _Guc: 1
-    - _Isima: 1
-    - _Kenar: 0
-    - _Metal: 0
-    m_Colors: []
+    m_Floats: []
+    m_Colors:
+    - _Boy: {r: 0, g: 0, b: 0, a: 0}
+    - _Gece: {r: 0.2901961, g: 0.10980392, b: 0.15686275, a: 1}
+    - _Gun: {r: 1, g: 0.8901961, b: 0.76862746, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

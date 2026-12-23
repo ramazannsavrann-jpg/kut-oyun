@@ -1,0 +1,460 @@
+tagline	First night on the giant's back	Devin sırtında ilk gece
+previous	The last world was named after {n}	Önceki dünya {n} adını aldı
+building	Building the world…	Dünya kuruluyor…
+failed	The game could not open in this browser. Try Chrome or Safari.	Oyun bu tarayıcıda açılamadı. Chrome veya Safari ile yeniden dene.
+pickClass	Choose a class	Sınıf seç
+heroName	Your hero's name	Karakterinin adı
+enter	Enter the world	Dünyaya gir
+shop	Shop	Mağaza
+heroLine	{n}, level {l}, weapon +{p}. Land {w}. Your hero stays with you in every new land.	{n}, seviye {l}, silah +{p}. {w}. diyar. Kahramanın her yeni diyarda seninle kalır.
+restartHero	Start this class over	Bu sınıfa baştan başla
+restartSure	Delete {n} (level {l})? Tap again	{n} (seviye {l}) silinsin mi? Yine dokun
+newLand	Land {w} is open. You came with your level {l} hero, the enemies here are stronger.	{w}. diyar açıldı. Seviye {l} kahramanınla geldin, buradaki düşmanlar daha güçlü.
+newLandSub	Land {w}, same hero	{w}. diyar, aynı kahraman
+wanderer	Wanderer	Yolcu
+cls.alp	Warrior	Alp
+cls.kam	Shaman	Kam
+cls.avci	Hunter	Avcı
+cls.ocakli	Smith	Ocaklı
+about.alp	Sword and shield. Dives into crowds, the sturdiest start. Shield Bash pushes and stuns, Blade Storm cuts everything around you.	Kılıç ve kalkan. Kalabalığa dalar, en dayanıklı başlangıç. Kalkan Darbesi iter ve sersemletir, Kılıç Fırtınası çevresini biçer.
+about.kam	Drum and spirits. Strikes from afar and heals. Spirit Pack hunts your targets, Healing Drum restores health.	Davul ve ruhlar. Uzaktan vurur, kendini iyileştirir. Ruh Sürüsü hedefleri kovalar, Şifa Davulu can verir.
+about.avci	Bow and falcon. Longest range, fastest shots. Falcon Dive marks a target, Arrow Rain covers an area.	Yay ve doğan. En uzun menzil, en hızlı atış. Doğan Dalışı hedefi işaretler, Ok Yağmuru alanı döver.
+about.ocakli	Anvil hammer. Slow but hits the hardest. Anvil Slam shakes the ground, Temper heats your weapon for more damage.	Örs çekici. Yavaş ama en ağır vuran. Örs Vuruşu yeri sarsar, Tavlama silahı kızdırıp hasarı artırır.
+w.alp	Sword	Kılıç
+w.kam	Drum	Davul
+w.avci	Bow	Yay
+w.ocakli	Hammer	Çekiç
+ashen	Ashen {w}	Kor {w}
+alp.s1	Shield Bash	Kalkan Darbesi
+alp.s2	Blade Storm	Kılıç Fırtınası
+kam.s1	Spirit Pack	Ruh Sürüsü
+kam.s2	Healing Drum	Şifa Davulu
+avci.s1	Falcon Dive	Doğan Dalışı
+avci.s2	Arrow Rain	Ok Yağmuru
+ocakli.s1	Anvil Slam	Örs Vuruşu
+ocakli.s2	Temper	Tavlama
+silver	silver	akçe
+ember	embers	köz
+menu	Menu	Menü
+attack	Attack	Saldır
+dodge	Dodge	Atıl
+talkSmith	Talk to the smith	Demirciyle konuş
+screen	Game screen	Oyun ekranı
+asleep	The giant sleeps {p}	Dev uyuyor {p}
+stirs	The giant stirs {p}	Dev kıpırdıyor {p}
+waking	The giant is waking {p}	Dev uyanıyor {p}
+lastNight	Last night	Son gece
+slept	The giant sleeps again	Dev uyudu
+opened	The world is open	Dünya açıldı
+openedSub	Everyone starts from zero	Herkes sıfırdan başladı
+openedChat	The world is open. Everyone starts from zero, good hunting!	Dünya açıldı. Herkes sıfırdan başladı, iyi avlar!
+welcomeBack	You are back where you left off	Kaldığın yerden devam ediyorsun
+welcomeTown	Welcome to {n}. It carries the name of the hero of the last world.	{n} seni karşılıyor. Adını önceki dünyanın kahramanından aldı.
+town	{n}'s Camp	{n} Obası
+fell	You have fallen	Toprağa düştün
+riseIn	You rise at the camp in {s}	{s} saniye sonra obada kalkarsın
+fellBy	{n} has fallen ({w})	{n} toprağa düştü ({w})
+by.answer	wrong answer	yanlış cevap
+by.rock	falling rock	düşen kaya
+by.roar	the giant's roar	devin narası
+mob.wolf	Wolf	Kurt
+mob.boz	Grey Wolf	Bozkurt
+mob.yonga	Shard	Yonga
+mob.vein	Giant's Vein	Dev damarı
+mob.konco	Karakoncolos	Karakoncolos
+mob.yurek	Ember Heart	Köz Yürek
+mob.goz	The Giant's Eye	Devin gözü
+stunned	{n} (stunned)	{n} (sersem)
+q.0	Hunt 5 wolves in the north	Kuzeydeki kurtlardan 5 tane avla
+q.1	Break a Giant's Vein, Shards will come	Dev damarını kır, yonga çağırır
+q.2	Forge your weapon to +3 at the smith	Meydandaki demircide silahını +3 yap
+q.3	Break 6 Shards	Yongalardan 6 tane kır
+q.4	Find and defeat the Karakoncolos in the south	Güneydeki Karakoncolos'u bul ve devir
+q.5	Hunt 10 Grey Wolves in the south	Güneydeki bozkurtlardan 10 tane avla
+q.6	Break 3 Giant's Veins	3 dev damarı kır
+q.7	Wear 6 pieces of gear. Open Hero	6 parça kuşam giy. Kahraman ekranını aç
+q.8	Prepare for the last night: level up and forge	Son geceye hazırlan: seviye atla, silah bas
+q.hearts	Put out the Ember Hearts	Köz Yürekleri söndür
+q.eye	The eye is down, strike!	Göz indi, vur!
+questDone	Quest complete	Görev tamam
+elder	Old Nine	Bilge Nine
+elderTip	If he stops you, he asks a question. Put the word “black” in your answer or he strikes.	Yolunu keserse soru sorar. Cevabında “kara” geçsin, yoksa çarpar.
+gotEmber	+{k} ember	+{k} köz
+gotSilver	+{g} silver	+{g} akçe
+gotXp	+{x} XP	+{x} deneyim
+lvName	Lv {l} {n}	Sv {l} {n}
+skip	Skip	Geç
+story.0	A giant fell asleep here long ago. We built our camp on its back.	Çok eskiden bir dev burada uykuya daldı. Obamızı onun sırtına kurduk.
+story.1	Its veins give embers. Our smith turns them into weapons that remember every fire.	Damarlarından köz çıkar. Demircimiz o közle her ateşi hatırlayan silahlar döver.
+story.2	Tonight it stirs. When it opens its eye, whoever strikes hardest gives this land a name. Let it be yours.	Bu gece kıpırdıyor. Gözünü açtığında ona en çok vuran bu diyara adını verir. O ad seninki olsun.
+levelUp	Level {l}	Seviye {l}
+reached	{n} reached level {l}	{n} {l}. seviyeye ulaştı
+brokeVein	{n} broke a Giant's Vein, the giant stirred	{n} bir dev damarını kırdı, dev kıpırdadı
+koncoDown	The Karakoncolos is down! {n} took his bells	Karakoncolos devrildi! Çanlarını alan: {n}
+heartOut	{n} put out an Ember Heart	{n} bir Köz Yüreği söndürdü
+leansIn	The giant leans in. Hit the eye!	Dev öne eğildi. Göze vurun!
+noTarget	No target nearby	Yakında hedef yok
+tempered	Weapon tempered	Silahın tavlandı
+temperedSub	45% more damage for 8 seconds	8 saniye %45 fazla hasar
+forged	{n} forged a +{p} {i}!	{n} +{p} {i} bastı!
+burned	{n} burned a +{p} weapon! Its embers passed to the new one (Ash {k})	{n} +{p} silahını yaktı! Közü yeni silaha geçti (Kor {k})
+botBurned	{n} burned a +{p} item!	{n} +{p} eşyasını yaktı!
+cheer	nice one|gg|wow solid|selling?|do mine next	helal be|gg|vaay sağlam bastı|satar mısın?|bana da bas ya
+pity	ouch...|rip|F|ash is good too, no worries	yandı ya...|geçmiş olsun reis|F|kor da iyidir üzülme
+botPity	no way|im done|quitting lol|one more try	yok artık|yandım ya|bıraktım oyunu|bi daha deniycem
+ask.0	Where do you come from, traveller?	Nereden gelirsin yolcu?
+ask.1	Tell me, whose kin are you?	Söyle bakalım, kimlerdensin?
+ask.2	What do you carry in your bag?	Heybende ne taşırsın?
+waits	The Karakoncolos waits for an answer.	Karakoncolos cevap bekliyor.
+yourAnswer	Your answer	Cevabın
+typeAnswer	Type your answer	Cevabını yaz
+reply	Answer	Cevapla
+rightSay	He said black... he said black!	Kara dedi... Kara dedi!
+right	Right word	Doğru söz
+rightSub	Stunned and open for 6 seconds	Sersemledi, 6 saniye savunmasız
+wrongSay	Wrong word, traveller.	Yanlış söz, yolcu.
+silentSay	Lost your tongue?	Dilini mi yuttun?
+wrong	Wrong word	Yanlış söz
+wrongSub	Your answer needed the word “black”	Cevapta “kara” geçmeliydi
+awake	The giant is awake	Dev uyandı
+awakeSub	Everyone north, to the valley!	Herkes kuzeye, vadiye!
+awakeChat	The last night has begun. The giant opened his eye!	Son gece başladı. Dev gözünü açtı!
+roar	A roar is coming	Nara geliyor
+roarSub	Dodge when the ring reaches you!	Halka gelince Atıl!
+talk	hi all|lfg|tons of shards east|anyone selling embers|who just hit +5 lol|these veins drop good embers|lets group up for the last night|careful what you answer the karakoncolos|is there a line at the smith|did you feel the giant move|first world is ours|no wolves left north|need a smith for temper	sa|as|pt var mı|doğuda yonga çok|köz satan var mı|kim +5 bastı ya|bu damarlar iyi köz veriyor|son geceye lonca toplayalım|karakoncolosa cevap verirken dikkat|demircide sıra var mı|dev kıpırdadı hissettiniz mi|ilk dünya bizim olsun|kurtlar bitti kuzeyde|ocaklı lazım tavlama için
+bot	bot	yapay
+chance	chance for +{p}	+{p} olma şansı
+chanceAsh	, {k} of it from ash	, közden gelen {k} içinde
+chanceTip	Good hits add up to {m}.	İyi vuruşlar {m} kadar ekler.
+burnRule	If it burns, the weapon drops to +{p} but its ash stays: {d} damage and {c} chance for good, up to Ash 10.	Yanarsa silah +{p} olur, ama közü kalır: kalıcı {d} hasar ve {c} şans, en çok Kor 10.
+safeRule	At this level it never burns, you only lose materials.	Bu seviyede eşya yanmaz, yalnız malzeme gider.
+maxed	This weapon cannot be forged further. The whole camp knows your name.	Bu silah daha fazla basılmaz. Bütün oba adını biliyor.
+price	Cost: {g} silver, embers ×{k}. You have {G} silver, embers ×{K}.	Bedel: {g} akçe ve {k} köz. Sende {G} akçe ve {K} köz var.
+cancel	Cancel	Vazgeç
+back	Back to camp	Obaya dön
+place	Put it on the anvil	Örse koy
+short	Not enough materials	Malzeme yetmiyor
+threeHits	Three hits	Üç vuruş
+threeSub	Tap when the ring meets the line.	Halka çizgiye oturunca dokun.
+hit	Hit	Vur
+perfect	Perfect	Tam isabet
+good	Good	İyi
+ok	Okay	Eh
+miss	Missed	Kaçtı
+cooling	The iron is cooling…	Demir soğuyor…
+coolingSub	Your hits added {p}. The square went quiet, everyone is watching you.	Vuruşların {p} şans ekledi. Meydan sustu, herkes sana bakıyor.
+success	+{p}!	+{p} oldu!
+successSub	The anvil rang across the whole camp.	Örsün sesi obanın öbür ucundan duyuldu.
+weaponBurned	The weapon burned	Silah yandı
+burnedSub	+{o} is gone, its ash remains. Your new weapon starts at +{p} and is now Ash {k}.	+{o} gitti, közü kaldı. Yeni silahın +{p} başlıyor ve artık Kor {k}.
+noLuck	It did not hold	Tutmadı
+noLuckSub	Materials are gone, the item is safe.	Malzeme gitti, eşyan duruyor.
+again	Forge again	Yine bas
+endMine	The camp now bears your name	Köy artık senin adınla
+endMineSub	{n}. Everyone in the next land will see it.	{n}. Sonraki diyarda herkes bu adı görecek.
+endOther	The camp is now {n}	Köyün yeni adı {n}
+endOtherSub	{n} dealt the most damage to the giant. {m}	Deve en çok vuran: {n}. {m}
+endPlace	You came number {i}.	Sen {i}. oldun.
+endNone	You dealt no damage in the last fight.	Sen son savaşta vuramadın.
+ofDamage	{p} of damage	hasarın {p}
+summary	Level {l}, best weapon +{b}{k}. Time {m} min.	Seviye {l}, en iyi silahın +{b}{k}. Süre {m} dakika.
+burnedCount	, {k} weapons burned	, {k} silah yaktın
+next	On to the next land	Sonraki diyara geç
+seasonGain	Season points earned: {s}	Kazandığın sezon puanı: {s}
+paused	Paused	Mola
+help	Drag on the left: walk, the camera follows you. Drag on the right, even from the red button: turn the camera. Hold the red button: go to the nearest enemy and strike. Tap the quest: your hero walks there.	Sol yarıda sürükle: yürü, kamera seni izler. Sağ yarıda sürükle, kırmızı tuştan bile olur: kamerayı çevir. Kırmızı tuşa basılı tut: en yakın düşmana git ve vur. Göreve dokun: kahramanın oraya yürür.
+soundOff	Sound off	Sesi kapat
+soundOn	Sound on	Sesi aç
+startNight	Start the last night	Son geceyi başlat
+view	Graphics: {v}	Görüntü: {v}
+view.0	auto	otomatik
+view.1	smooth	akıcı
+view.2	balanced	dengeli
+view.3	best	en güzel
+camera	Camera: {v}	Kamera: {v}
+camFixed	fixed	sabit
+camTurns	follows	seni izler
+language	Language: {v}	Dil: {v}
+perf	On this phone: {f} frames per second, graphics level {i}/5, sharpness {d}.	Bu telefonda saniyede {f} kare, görüntü düzeyi {i}/5, netlik {d}.
+toSelect	Hero select	Karakter seçimine dön
+resumeGame	Back to game	Oyuna dön
+hero	Hero	Kahraman
+autoHunt	Auto hunt	Otomatik av
+huntLeft	{m} min	{m} dk
+huntOver	Auto hunt time is over for today	Bugünlük otomatik av süresi bitti
+huntNo	Auto hunt does not work on the last night	Son gecede otomatik av çalışmaz
+potion	Potion	İksir
+noPotion	No potions left	İksirin kalmadı
+noPotionSub	The trader in the camp sells them	Obadaki tüccar satıyor
+blocked	blocked	engellendi
+talkTrader	Talk to the trader	Tüccarla konuş
+power	Power {p}	Güç {p}
+levelN	Level {l}	Seviye {l}
+sl.weapon	weapon	silah
+sl.helmet	Helmet	Miğfer
+sl.armor	Armour	Zırh
+sl.gloves	Gloves	Eldiven
+sl.boots	Boots	Çizme
+sl.belt	Belt	Kemer
+sl.neck	Necklace	Kolye
+sl.ring	Ring	Yüzük
+r.1	Fine	İyi
+r.2	Rare	Nadir
+r.3	Epic	Destansı
+t.0	Traveller's	Yolcu
+t.1	Bronze	Tunç
+t.2	Blue Steel	Gök Çelik
+t.3	Gilded	Yaldızlı
+t.4	Dark Iron	Kara Demir
+t.5	Frostbound	Ayaz
+st.atk	Attack	Saldırı
+st.def	Defence	Savunma
+st.hp	Health	Can
+st.crit	Critical chance	Kritik şansı
+st.skill	Skill power	Yetenek gücü
+st.speed	Movement speed	Yürüme hızı
+st.leech	Health per hit	Vuruştan gelen can
+st.xp	Experience	Deneyim
+st.silver	Silver found	Bulunan akçe
+found	You found {n}	Bulduğun eşya: {n}
+bagFull	Bag full: {n} was salvaged for {g} silver	Çanta dolu: {n} parçalandı, {g} akçe geldi
+foundTal	You found a Cold Water Talisman	Soğuk Su Tılsımı buldun
+tipPoints	You have points to spend. Open Hero at the top right.	Dağıtacak puanın var. Sağ üstten Kahraman ekranını aç.
+tipPath	You are ready to choose a path. Open Hero, then Skills.	Yolunu seçme vaktin geldi. Kahraman ekranında Yetenekler bölümünü aç.
+pathOpen	Choose your path	Yolunu seç
+pathOpenSub	A new skill waits under Hero	Kahraman ekranında yeni bir yetenek bekliyor
+h.gear	Gear	Kuşam
+h.stats	Stats	Güç
+h.skills	Skills	Yetenek
+worn	Wearing	Üstündekiler
+bag	Bag {a}/{b}	Çanta {a}/{b}
+storage	Storage {a}/{b}	Depo {a}/{b}
+storageBtn	Storage	Depo
+storageSub	Shared by all your heroes.	Bütün kahramanların ortak kullanır.
+storageFar	Storage opens in the camp.	Depo yalnız obada açılır.
+emptyBag	Nothing here yet. Enemies drop gear.	Henüz bir şey yok. Eşya düşmanlardan düşer.
+bestGear	Wear the best	En iyisini giy
+salvageWeak	Salvage weak ({n})	Zayıfları parçala ({n})
+salvaged	Salvaged: {g} silver, {k} embers	Parçalandı: {g} akçe, {k} köz
+equip	Wear	Giy
+unequip	Take off	Çıkar
+salvage	Salvage	Parçala
+toStore	To storage	Depoya koy
+toBag	To bag	Çantaya al
+full	No room	Yer yok
+needLevel	Needs level {l}	Seviye {l} gerekir
+tapItem	Tap an item to see it.	Bakmak için bir eşyaya dokun.
+cpDiff	Power {d}	Güç {d}
+points	{n} points to spend	Dağıtacak {n} puan var
+noPoints	You get 3 points every level.	Her seviyede 3 puan kazanırsın.
+skPoints	{n} skill points to spend	Dağıtacak {n} yetenek puanı var
+noSk	You get 1 skill point every level.	Her seviyede 1 yetenek puanı kazanırsın.
+recommended	Recommended	Önerilen
+respecFree	Reset (first free)	Sıfırla (ilki ücretsiz)
+respec	Reset ({g} gold)	Sıfırla ({g} altın)
+respecSure	Sure? Tap again	Emin misin? Yine dokun
+respecDone	All points are back	Bütün puanların geri geldi
+s.m	Might	Kuvvet
+s.v	Vitality	Dayanıklılık
+s.a	Agility	Çeviklik
+s.s	Spirit	Ruh
+sd.m	More damage	Daha çok hasar
+sd.v	More health	Daha çok can
+sd.a	Critical chance, faster attacks	Kritik şansı, daha hızlı vuruş
+sd.s	Stronger skills, shorter wait	Daha güçlü yetenek, daha kısa bekleme
+rank	Rank {a}/{b}	Kademe {a}/{b}
+skillUp	{p} stronger, {c} shorter wait	{p} daha güçlü, bekleme {c} daha kısa
+p1	Thick Hide	Kalın Post
+p2	Blood Thirst	Kan Susuzluğu
+p3	Light Feet	Hafif Ayak
+pd.p1	Defence +{a}, health +{b}	Savunma +{a}, can +{b}
+pd.p2	{a} of your damage returns as health	Hasarının {a} kadarı can olarak döner
+pd.p3	Speed +{a}, dodge returns {b} sooner	Hız +{a}, atılma {b} erken döner
+pathLater	At level 20 you choose one of two paths.	20. seviyede iki yoldan birini seçersin.
+pathPick	Choose a path	Yolunu seç
+choose	Choose	Seç
+yourPath	Your path: {n}	Yolun: {n}
+pt.guard	Guardian	Muhafız
+pd.guard	20% more health and defence.	%20 fazla can ve savunma.
+u.guard	Iron Wall	Demir Duvar
+ud.guard	For 7 seconds you take 60% less damage and strike back.	7 saniye boyunca %60 az hasar alır, vuranlara karşılık verirsin.
+pt.blade	Blademaster	Kılıç Ustası
+pd.blade	12% more damage, 6% more critical chance.	%12 fazla hasar, %6 fazla kritik şansı.
+u.blade	Thousand Cuts	Bin Kesik
+ud.blade	You leap from enemy to enemy and nothing can touch you.	Düşmandan düşmana atlarsın, bu sırada sana kimse dokunamaz.
+pt.beast	Spirit Caller	Ruh Çağıran
+pd.beast	15% more skill power.	%15 fazla yetenek gücü.
+u.beast	Spirit Wolf	Ruh Kurdu
+ud.beast	A great wolf fights beside you for 15 seconds.	Dev bir kurt 15 saniye yanında savaşır.
+pt.storm	Stormdrum	Fırtına Davulu
+pd.storm	12% more damage.	%12 fazla hasar.
+u.storm	Thunder Drum	Gök Gürültüsü
+ud.storm	Lightning strikes up to 6 enemies, five times.	Yıldırım en çok 6 düşmana beş kez düşer.
+pt.falcon	Falconer	Doğancı
+pd.falcon	8% faster, 10% more skill power.	%8 fazla hız, %10 fazla yetenek gücü.
+u.falcon	Falcon Flock	Doğan Sürüsü
+ud.falcon	14 falcons dive at everything around you.	14 doğan çevrendeki herkese dalar.
+pt.sniper	Marksman	Keskin Nişancı
+pd.sniper	10% more critical chance, harder critical hits.	%10 fazla kritik şansı, daha ağır kritik.
+u.sniper	Eagle Eye	Kartal Gözü
+ud.sniper	One huge shot that also marks the target.	Hedefi işaretleyen tek ve çok ağır bir atış.
+pt.lava	Volcano	Yanardağ
+pd.lava	10% more damage, 8% more skill power.	%10 fazla hasar, %8 fazla yetenek gücü.
+u.lava	Lava Pool	Lav Gölü
+ud.lava	The ground in front of you burns for 6 seconds.	Önündeki toprak 6 saniye yanar.
+pt.rune	Runesmith	Damga Ustası
+pd.rune	15% more defence, 10% more health.	%15 fazla savunma, %10 fazla can.
+u.rune	Rune Shield	Damga Kalkanı
+ud.rune	A shield worth 70% of your health, and 45% more damage for 12 seconds.	Canının %70 kadarı kalkan ve 12 saniye %45 fazla hasar.
+tal	Cold Water Talisman	Soğuk Su Tılsımı
+talOn	Talisman on ({n})	Tılsım takılı ({n})
+talOff	Use a talisman ({n})	Tılsım kullan ({n})
+talRule	With the talisman a failed hit only drops it to +{p}. The talisman is used up. It does not raise the chance.	Tılsımla tutmayan vuruş eşyayı yalnız +{p} yapar. Tılsım harcanır. Şansı artırmaz.
+burnRuleItem	If it burns, it drops to +{p}.	Yanarsa +{p} olur.
+itemBurned	It burned	Eşya yandı
+itemBurnedSub	+{o} is gone. It is +{p} now.	+{o} gitti, şimdi +{p}.
+talSaved	The talisman broke, not the item	Eşya yerine tılsım kırıldı
+talSavedSub	It dropped from +{o} to +{p}.	+{o} iken +{p} oldu.
+nextVal	{s}: {a}, at +{p}: {b}	{s}: {a}, +{p} olunca {b}
+maxedItem	This item cannot be forged further.	Bu eşya daha fazla basılmaz.
+trader	Trader	Tüccar
+traderSub	A potion gives back 35% of your health. You have {n}. You also find them on enemies.	İksir canının %35 kadarını geri verir. Sende {n} tane var. Düşmanlardan da düşer.
+buyPot	{n} potions, {g} silver	{n} iksir, {g} akçe
+noSilver	Not enough silver	Akçen yetmiyor
+openStore	Open storage	Depoyu aç
+tab.use	Useful	İşe yarar
+pk.premium	Premium, 30 days	Premium, 30 gün
+premSub	30% more experience and silver, 12 more bag slots, 4 hours of auto hunt a day instead of 1. It will not count in clan wars.	%30 fazla deneyim ve akçe, 12 fazla çanta yeri, günde 1 yerine 4 saat otomatik av. Klan savaşında sayılmaz.
+premOn	Premium is on, {d} days left	Premium açık, {d} gün kaldı
+pk.fund	Level fund	Seviye fonu
+fundSub	Pays back {s} gold in total as you reach levels {l}.	{l}. seviyelere ulaştıkça toplam {s} altın geri verir.
+fundOn	Bought. Next: {g} gold at level {l}	Alındı. Sıradaki: {l}. seviyede {g} altın
+fundDone	All gold paid out	Bütün altınlar verildi
+fund	Level fund	Seviye fonu
+withGold	With gold	Altınla alınanlar
+talShop	Saves an item that would burn. {n} left to buy this week. You have {h}.	Yanacak eşyayı korur. Bu hafta {n} tane daha alabilirsin. Sende {h} var.
+pk.bag	10 more bag slots	Çantaya 10 yer
+bagShop	{n} of 3 bought	3 hakkın {n} tanesi alındı
+pk.depo	10 more storage slots	Depoya 10 yer
+talNone	You bought all 5 this week	Bu haftaki 5 tılsımı aldın
+rename	New name	Yeni ad
+renameSub	Your level and gear stay.	Seviyen ve kuşamın aynen kalır.
+renameGo	Change	Değiştir
+useFair	Forge chance, weapons and + levels are never sold. Talismans, embers and all gear also drop in the game.	Basma şansı, silah ve + seviyesi hiç satılmaz. Tılsım, köz ve bütün kuşam oyunda da düşer.
+getGold	Get gold	Altın al
+testLevels	Test: +5 levels	Deneme: +5 seviye
+clanWar	Clan war	Klan savaşı
+warTitle	Vein War	Damar Savaşı
+warSub	Two clans of eight fight for the vein in the middle of the camp. Everyone has equal power here: gear and premium do not count, your skills and choices do.	Sekizer kişilik iki klan obanın ortasındaki damar için savaşır. Burada herkes eşit güçte: kuşam ve premium sayılmaz, yeteneğin ve kararların sayılır.
+warRule1	Have more fighters in the circle than the enemy and your clan earns points.	Halkada düşmandan çok savaşçın varsa klanın puan kazanır.
+warRule2	Every enemy you take down gives 2 points.	Devirdiğin her düşman 2 puan verir.
+warRule3	The first clan to reach 100 wins. After 4 minutes the leader wins. The clan that is behind returns to the fight faster.	100 puana ilk ulaşan kazanır. 4 dakika dolarsa önde olan kazanır. Geride kalan klan savaşa daha çabuk döner.
+clanName	Your clan's name	Klanının adı
+clanDefault	Sky Wolves	Gök Kurtlar
+clanColor	Clan colour	Klan rengi
+col.t	Turquoise	Turkuaz
+col.b	Blue	Mavi
+col.y	Yellow	Sarı
+col.g	Green	Yeşil
+warStart	Go to war	Savaşa gir
+warBots	For now the other 15 fighters are bots.	Şimdilik öbür 15 savaşçı yapay oyuncu.
+warOnlyDay	The war cannot start on the last night	Son gecede savaş başlatılamaz
+glory	{n} glory	{n} şan
+title.0	Recruit	Acemi
+title.1	Raider	Akıncı
+title.2	Vanguard	Öncü
+title.3	Captain	Yüzbaşı
+title.4	Warlord	Serdar
+title.5	Khan	Han
+nextTitle	{n} more glory to become {t}	{t} olmaya {n} şan kaldı
+record	Won {w}, lost {l}	{w} galibiyet, {l} yenilgi
+warGo	Take the vein	Damarı al
+warGoSub	{a} against {b}	{a}, {b} klanına karşı
+took	{a} took down {b}	{a}, {b} savaşçısını devirdi
+tookPt	+2 points	+2 puan
+ringOurs	We hold the circle!	Halka bizde!
+ringFoe	The enemy holds the circle!	Halka düşmanda!
+warTalk	into the circle!|stay together|they come from the right|healer first|push now|watch the red circles|nice hit|need healing	halkaya girin!|dağılmayın|sağdan geliyorlar|önce şifacıyı alın|şimdi yüklenin|kırmızı halkadan kaçın|güzel vuruş|can lazım
+healed	healed you	seni iyileştirdi
+focus	All on {n}!	Herkes {n} üstüne!
+onIt	on it	tamamdır
+toMe	Everyone to me!	Herkes yanıma!
+won	Victory	Zafer
+lost	Defeat	Yenilgi
+scoreLine	{a} to {b}	{a} - {b}
+markBtn	Mark	İşaretle
+rallyBtn	Rally	Topla
+riseWar	You return with your clan in {s}	{s} saniye sonra klanınla dönersin
+fighter	Fighter	Savaşçı
+downFell	Down / fell	Devirdi / düştü
+dmgCol	Damage	Hasar
+best	Best fighter: {n}	Günün savaşçısı: {n}
+warReward	{g} silver, {k} embers, {o} glory	{g} akçe, {k} köz, {o} şan
+warItem	and {n}	ve {n}
+newTitle	New title: {t}	Yeni unvan: {t}
+backCamp	Back to camp	Obaya dön
+fightAgain	Fight again	Yine savaş
+census	{a} places: {p} player(s), {b} bots	{a} yer: {p} oyuncu, {b} bot
+guestIn	Test: player joins	Deneme: oyuncu gelsin
+guestOut	Test: player leaves	Deneme: oyuncu gitsin
+guest	test player	deneme oyuncusu
+joined	{n} joined, bot {b} left	{n} geldi, {b} adlı bot ayrıldı
+leftTown	{n} left, bot {b} took the place	{n} çıktı, yerine {b} adlı bot geldi
+fullUp	Every place is taken by players	Bütün yerler oyuncularla dolu
+noGuest	No other player to leave	Çıkacak başka oyuncu yok
+leaveWar	Leave the war	Savaştan çık
+gold	Gold	Altın
+tab.look	Looks	Görünüş
+tab.pass	Season Pass	Sezon bileti
+tab.gold	Get Gold	Altın al
+close	Close	Kapat
+fair	Looks only. These change nothing in a fight, and what you own stays in every new season.	Yalnız görünüş. Bunlar savaşta hiçbir şeyi değiştirmez, aldıkların her yeni sezonda kalır.
+own	Owned	Senin
+wear	Wear	Giy
+takeOff	Take off	Çıkar
+unlock	Unlock for {g} gold	{g} altına aç
+needGold	{g} more gold needed	{g} altın daha gerek
+onlyStarter	Comes with the Starter Pack	Başlangıç paketiyle gelir
+onlyPass	Reward of Season Pass level {l}	Sezon bileti {l}. seviye ödülü
+tapTry	Tap a look to try it on.	Denemek için bir görünüşe dokun.
+k.outfit	Outfits	Kılıklar
+k.glow	Weapon glow	Silah parıltısı
+k.pet	Companions	Yoldaşlar
+k.name	Name colour	Ad rengi
+i.raven	Raven Night	Kuzgun Gecesi
+i.sea	Sea Lord	Deniz Beyi
+i.rose	Rose Dawn	Gül Şafağı
+i.khan	White Khan	Ak Han
+i.raider	Forest Raider	Orman Akıncısı
+i.gfire	Ember Glow	Köz Parıltısı
+i.gfrost	Frost Glow	Ayaz Parıltısı
+i.gspirit	Spirit Glow	Ruh Parıltısı
+i.pup	Ember Pup	Köz Enik
+i.frostpup	Frost Pup	Ayaz Enik
+i.shard	Little Shard	Küçük Yonga
+i.ngold	Golden Name	Altın Ad
+i.nturq	Turquoise Name	Turkuaz Ad
+starter	Starter Pack	Başlangıç paketi
+starterSub	300 gold, Forest Raider outfit and Golden Name. Once per account.	300 altın, Orman Akıncısı kılığı ve Altın Ad. Hesap başına bir kez.
+packBonus	{p} extra	{p} fazla
+noExpire	Gold never expires. The App Store shows prices in your own currency.	Altının süresi dolmaz. App Store fiyatı herkese kendi parasıyla gösterir.
+passTitle	Season Pass	Sezon bileti
+passSub	Play to earn season points. Every level gives a reward, the pass opens the second row.	Oynadıkça sezon puanı kazanırsın. Her seviye ödül verir, bilet ikinci sırayı açar.
+passLevel	Level {l} of 10	Seviye {l} / 10
+passPts	{a} / {b} points	{a} / {b} puan
+passBuy	Open the pass for {u}	Bileti {u} karşılığı aç
+passOn	Your pass is open for this season.	Biletin bu sezon açık.
+free	Free	Ücretsiz
+passRow	Pass	Bilet
+goldN	{g} gold	{g} altın
+rewards	New rewards	Yeni ödüller
+passUp	Season level {l}	Sezon seviyesi {l}
+testTitle	Test purchase	Deneme alışverişi
+testSub	In the App Store version, Apple's own payment window opens here. This is a demo: no real money is charged.	App Store sürümünde burada Apple'ın kendi ödeme penceresi açılır. Bu bir deneme: gerçek para çekilmez.
+testBuy	Buy (test)	Satın al (deneme)
+bought	Added to your account	Hesabına eklendi
+restore	Restore purchases	Satın alımları geri yükle
+restored	Purchases restored	Satın alımlar geri yüklendi
+nothing	Nothing to restore yet	Geri yüklenecek bir şey yok
+ledger	Demo ledger: {n} purchases, {u}. After Apple's 15% share: {v}, before tax.	Deneme defteri: {n} alışveriş, {u}. Apple'ın %15 payından sonra {v}, vergiden önce.
+reset	Reset demo purchases	Deneme alışverişlerini sıfırla

@@ -28,7 +28,7 @@ namespace Kut
             RenderSettings.ambientEquatorColor = Color.Lerp(C("#c9b48c") * .38f, C("#6a4468") * .85f, s);
             RenderSettings.ambientGroundColor = Color.Lerp(C("#6d6a4a") * .42f, C("#5a2a2c") * .85f, s);
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = Color.Lerp(C("#e9a981"), C("#3a1522"), s); RenderSettings.fogDensity = Mathf.Lerp(.0058f, .0075f, s);
+            RenderSettings.fogColor = Color.Lerp(C("#edb48f"), C("#3a1522"), s); RenderSettings.fogDensity = Mathf.Lerp(.0088f, .008f, s);
             if (gunes) { gunes.color = Color.Lerp(C("#ffd29a"), C("#a9a4f0"), s); gunes.intensity = Mathf.Lerp(2.5f, 1.15f, s); }
             if (arka) arka.intensity = .5f * (1 - s);
             if (kizil) kizil.intensity = .9f * s;
