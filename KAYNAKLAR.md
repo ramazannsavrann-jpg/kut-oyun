@@ -9,8 +9,11 @@ Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
 | Kam | Rigged, textured mage | thecubber | CC-BY-SA 3.0 | https://opengameart.org/content/rigged-textured-mage |
 | Avcı | Rigged, textured elven archer | thecubber | CC-BY-SA 3.0 | https://opengameart.org/content/rigged-textured-elven-archer |
 | Karakoncolos | Troll Mauler | piacenti | CC-BY 3.0 | https://opengameart.org/content/troll-mauler |
-| Yonga | lava golem | gavlig | CC0 | https://opengameart.org/content/lava-golem |
-| Kurt | Wolf monsters animated | Danimal | CC-BY-SA 3.0 | https://opengameart.org/content/wolf-monsters-animated |
+| Yonga, Buzul | lava golem | gavlig | CC0 | https://opengameart.org/content/lava-golem |
+| Kurt, Bozkurt, Ak Kurt | Wolf monsters animated | Danimal | CC-BY-SA 3.0 | https://opengameart.org/content/wolf-monsters-animated |
+| Demir Boğa | Charging Minotaur | Danimal | CC-BY 3.0 | https://opengameart.org/content/charging-minotaur |
+| Obur | Night Demon | nubux | CC-BY 3.0 | https://opengameart.org/content/night-demon |
+| Arçura | Forest Monster | CDmir (Čestmír Dammer) | CC0 | https://opengameart.org/content/forest-monster |
 | Dövüş hareketleri | Humanoid SoulsLike Animations | Gres | CC0 | https://opengameart.org/content/humanoid-soulslike-animations |
 | Zemin, kaya, ağaç, eşya | Poly Haven | Poly Haven | CC0 | https://polyhaven.com |
 

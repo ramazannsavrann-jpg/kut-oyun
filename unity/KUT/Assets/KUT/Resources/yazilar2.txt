@@ -35,3 +35,50 @@ chief.wolf	Wolf Chief	Kurt Başı
 chief.boz	Grey Wolf Chief	Bozkurt Başı
 chief.yonga	Shard Chief	Yonga Başı
 chiefUp	{n} has appeared	{n} ortaya çıktı
+land.0	The Camp	Oba
+land.0s	The smith's fire is burning	Demircinin ateşi yanıyor
+land.1	Giant's Shoulder	Devin Omzu
+land.1s	Snow, ice and hungrier things	Kar, buz ve daha aç yaratıklar
+place.gate	Road Stone	Yol Taşı
+place.ak	White Wolves	Ak Kurtlar
+place.obur	Oburs	Oburlar
+place.buz	Ice Shards	Buzullar
+place.arcura	Archuras	Arçuralar
+place.boga	Iron Bull	Demir Boğa
+place.lake	Frozen Lake	Donmuş Göl
+mob.ak	White Wolf	Ak Kurt
+mob.obur	Obur	Obur
+mob.buz	Ice Shard	Buzul
+mob.arcura	Archura	Arçura
+mob.boga	Iron Bull	Demir Boğa
+chief.ak	White Wolf Chief	Ak Kurt Başı
+chief.obur	Obur Chief	Obur Başı
+chief.buz	Ice Shard Chief	Buzul Başı
+chief.arcura	Old Archura	Koca Arçura
+o.gec	Take the Road Stone to Giant's Shoulder	Yol Taşı'ndan Devin Omzu'na geç
+o.ak	Hunt 14 White Wolves	14 ak kurt avla
+o.obur	Slay 14 Oburs. Leave the red circle!	14 obur devir. Kırmızı daireden kaç!
+o.buz	Break 12 Ice Shards. They burst when they fall!	12 buzul kır. Kırılınca patlar, uzaklaş!
+o.sef	Find and defeat the White Wolf Chief	Ak Kurt Başı'nı bul ve devir
+o.arcura	Defeat 8 Archuras	8 arçura devir
+o.boga	Defeat the Iron Bull. Make it hit the stones!	Demir Boğa'yı devir. Taşlara çarptır!
+hunt.ak	Hunt: 15 White Wolves	Av: 15 ak kurt
+hunt.obur	Hunt: 15 Oburs	Av: 15 obur
+hunt.buz	Hunt: 12 Ice Shards	Av: 12 buzul
+hunt.arcura	Hunt: 8 Archuras	Av: 8 arçura
+hunt.vein	Hunt: 3 Giant's Veins	Av: 3 dev damarı
+hunt.boga	Hunt: the Iron Bull	Av: Demir Boğa
+bogaDown	{n} brought down the Iron Bull	{n}, Demir Boğa'yı devirdi
+rage	{n} is enraged	{n} öfkelendi
+rageSub	It charges more often. Use the stones!	Daha sık saldırır. Taşların arkasına geç!
+crash	CRASHED!	TAŞA ÇARPTI!
+frozen	Slowed	Yavaşladın
+justInTime	JUST IN TIME!	TAM ZAMANINDA!
+land.0g	Back to the Camp	Obaya dön
+land.1g	Go to Giant's Shoulder	Devin Omzu'na geç
+goBusy	Not while fighting	Dövüşürken geçilmez
+gateShut	Finish the camp quests first	Önce obanın görevlerini bitir
+nextAuto	Next target: automatic	Sıradaki hedef: kendiliğinden
+nextMe	Next target: I choose	Sıradaki hedef: ben seçerim
+vibOn	Vibration: on	Titreşim: açık
+vibOff	Vibration: off	Titreşim: kapalı

@@ -4,9 +4,11 @@ namespace Kut
 {
     /// Sınıflar, düşmanlar, görevler: web denemesindeki game.js ile aynı sayılar.
     public class Sinif { public string ad, model; public float hp, atk, menzil, hiz, s1, s2; public int yakin; public float boy = 1; }
-    public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1; public Vector2Int akce; }
+    public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1; public Vector2Int akce; public string oz, klip; public bool bas, tas; }
     public class Alan { public string tur; public float x, z, r; public int n, lv; [NonSerialized] public int olen; }
-    public class Gorev { public string yazi; public string[] tur; public int n; public bool demirci, av; public Func<Vector3?> yer; }
+    public class Gorev { public string yazi; public string[] tur; public int n; public bool demirci, av, gec; public int diyar; public Func<Vector3?> yer; }
+    /// Bir harita: avlar, damarlar, oba yerleri, büyük düşman
+    public class Diyar { public string ad; public Alan[] alanlar; public Vector2[] damarlar; public Vector2 ors, durak, sifaci, kapi, dogus, basYer; public string bas; public int basLv, basDon; public float ka; public (string k, float x, float z, string renk)[] yerler; }
 
     public static class Kural
     {
@@ -20,16 +22,31 @@ namespace Kut
         };
         public static readonly Dictionary<string, Tur> Turler = new()
         {
-            ["wolf"] = new() { ad = "wolf", model = "Kurt", hp = 30, dmg = 6, spd = 5, r = .7f, xp = 14, akce = new(9, 16), koz = .3f, h = 1.5f },
-            ["boz"] = new() { ad = "boz", model = "Bozkurt", hp = 46, dmg = 9, spd = 5.6f, r = .75f, xp = 26, akce = new(16, 28), koz = .45f, h = 1.7f, boy = 1.18f },
-            ["yonga"] = new() { ad = "yonga", model = "Yonga", hp = 52, dmg = 8, spd = 3.4f, r = .75f, xp = 21, akce = new(12, 22), koz = .5f, h = 1.8f },
-            ["konco"] = new() { ad = "konco", model = "Karakoncolos", hp = 1250, dmg = 24, spd = 3.6f, r = 1.3f, xp = 240, akce = new(200, 260), koz = 1, h = 3.1f },
-            ["vein"] = new() { ad = "vein", model = "DevDamari", hp = 420, dmg = 0, spd = 0, r = 1.2f, xp = 34, akce = new(20, 30), koz = 1, h = 3 },
+            ["wolf"] = new() { ad = "wolf", oz = "atla", model = "Kurt", hp = 30, dmg = 6, spd = 5, r = .7f, xp = 14, akce = new(9, 16), koz = .3f, h = 1.5f },
+            ["boz"] = new() { ad = "boz", oz = "atla", model = "Bozkurt", hp = 46, dmg = 9, spd = 5.6f, r = .75f, xp = 26, akce = new(16, 28), koz = .45f, h = 1.7f, boy = 1.18f },
+            ["yonga"] = new() { ad = "yonga", oz = "yuvar", tas = true, model = "Yonga", hp = 52, dmg = 8, spd = 3.4f, r = .75f, xp = 21, akce = new(12, 22), koz = .5f, h = 1.8f },
+            ["konco"] = new() { ad = "konco", bas = true, model = "Karakoncolos", hp = 1250, dmg = 24, spd = 3.6f, r = 1.3f, xp = 240, akce = new(200, 260), koz = 1, h = 3.1f },
+            ["vein"] = new() { ad = "vein", tas = true, model = "DevDamari", hp = 420, dmg = 0, spd = 0, r = 1.2f, xp = 34, akce = new(20, 30), koz = 1, h = 3 },
+            // Devin Omzu
+            ["ak"] = new() { ad = "ak", oz = "atla", model = "AkKurt", hp = 64, dmg = 8, spd = 5.8f, r = .78f, xp = 34, akce = new(20, 34), koz = .4f, h = 1.7f, boy = 1.22f },
+            ["obur"] = new() { ad = "obur", oz = "ayaz", model = "Obur", hp = 60, dmg = 8, spd = 4.2f, r = .6f, xp = 38, akce = new(22, 38), koz = .45f, h = 2 },
+            ["buz"] = new() { ad = "buz", oz = "yuvar", tas = true, model = "Buzul", hp = 80, dmg = 8, spd = 3.5f, r = .8f, xp = 42, akce = new(24, 40), koz = .55f, h = 1.95f, boy = 1.1f },
+            ["arcura"] = new() { ad = "arcura", oz = "ez", klip = "agir", model = "Arcura", hp = 150, dmg = 11, spd = 3.1f, r = .9f, xp = 80, akce = new(48, 70), koz = .8f, h = 2.7f, boy = .76f },
+            ["boga"] = new() { ad = "boga", oz = "tos", klip = "agir", bas = true, model = "DemirBoga", hp = 5000, dmg = 12.5f, spd = 4, r = 1.25f, xp = 900, akce = new(500, 650), koz = 1, h = 3.2f },
         };
-        public static readonly Alan[] Alanlar = { new() { tur = "wolf", x = 0, z = -29, r = 8.5f, n = 9, lv = 1 }, new() { tur = "yonga", x = -29, z = 13, r = 10, n = 8, lv = 3 }, new() { tur = "yonga", x = 30, z = 17, r = 10, n = 8, lv = 4 }, new() { tur = "boz", x = 2, z = 31, r = 9.5f, n = 8, lv = 5 } };
-        public static readonly Vector2[] Damarlar = { new(-8, -28), new(9, -30), new(-35, 8), new(-23, 20), new(35, 11), new(25, 24), new(13, 35) };
+        public static readonly Diyar[] Diyarlar =
+        {
+            new() { ad = "land.0", bas = "konco", basLv = 6, basDon = 240, basYer = new(-3, 41), ors = new(6.9f, -3.5f), durak = new(6.75f, -2.35f), sifaci = new(-7.2f, 1.2f), kapi = new(-4.5f, 9), dogus = new(0, 3),
+                alanlar = new Alan[] { new() { tur = "wolf", x = 0, z = -29, r = 8.5f, n = 9, lv = 1 }, new() { tur = "yonga", x = -29, z = 13, r = 10, n = 8, lv = 3 }, new() { tur = "yonga", x = 30, z = 17, r = 10, n = 8, lv = 4 }, new() { tur = "boz", x = 2, z = 31, r = 9.5f, n = 8, lv = 5 } },
+                damarlar = new Vector2[] { new(-8, -28), new(9, -30), new(-35, 8), new(-23, 20), new(35, 11), new(25, 24), new(13, 35) },
+                yerler = new[] { ("place.giant", 0f, -43f, "#b8a6c0"), ("place.wolf", 0, -29, "#ff4a38"), ("place.yonga", -29, 13, "#ff4a38"), ("place.yonga", 30, 17, "#ff4a38"), ("place.boz", 6, 30, "#ff4a38"), ("place.konco", -4, 41, "#ff4a38"), ("place.camp", 0, 4, "#fff4e0"), ("place.smith", 9, -4, "#ffd76a"), ("place.healer", -10, 0, "#6ff5e2"), ("place.gate", -4.5f, 9, "#b272f5") } },
+            new() { ad = "land.1", bas = "boga", basLv = 12, basDon = 300, basYer = new(17, -33), ors = new(3.3f, 29.5f), durak = new(2.6f, 28.3f), sifaci = new(-3.5f, 29.8f), kapi = new(0, 41.4f), dogus = new(0, 35),
+                alanlar = new Alan[] { new() { tur = "ak", x = -24, z = 21, r = 8.5f, n = 8, lv = 7 }, new() { tur = "ak", x = 23, z = 23, r = 8, n = 6, lv = 8 }, new() { tur = "obur", x = -28, z = -6, r = 9, n = 8, lv = 9 }, new() { tur = "buz", x = 27, z = -3, r = 9, n = 7, lv = 10 }, new() { tur = "arcura", x = -15, z = -28, r = 9, n = 5, lv = 11 } },
+                damarlar = new Vector2[] { new(-10, 17), new(34, 12), new(-38, 7), new(-34, -20), new(32, -15), new(1, -17), new(-27, -34) },
+                yerler = new[] { ("place.ak", -24f, 21f, "#ff4a38"), ("place.ak", 23, 23, "#ff4a38"), ("place.obur", -28, -6, "#ff4a38"), ("place.buz", 27, -3, "#ff4a38"), ("place.arcura", -15, -28, "#ff4a38"), ("place.boga", 17, -33, "#ff4a38"), ("place.lake", 0, 4, "#8fd8ff"), ("place.camp", 0, 31, "#fff4e0"), ("place.gate", 0, 41, "#b272f5") } },
+        };
+        public static Diyar D => Diyarlar[Zemin.No]; public static Vector2 Ors => D.ors; public static Vector2 Durak => D.durak; public static Vector2 Sifaci => D.sifaci;
         public static readonly string[,] Botlar = { { "Borte", "alp" }, { "Tomris07", "avci" }, { "IronFist", "ocakli" }, { "Moonveil", "kam" }, { "Kursad34", "alp" }, { "Mistral", "avci" }, { "QuietArrow", "avci" }, { "SkyWolf", "ocakli" }, { "Asena", "kam" }, { "SaltyCoffee", "alp" }, { "Yamtar", "ocakli" }, { "NovaBlade", "kam" } };
-        public static readonly Vector2 Ors = new(6.9f, -3.5f), Durak = new(6.75f, -2.35f), Sifaci = new(-7.2f, 1.2f), In = new(-3, 41);
         public static readonly int[] Sans = { 95, 90, 80, 70, 60, 50, 40, 30, 20 };
         static readonly int[] Kademe = { 1, 5, 10, 16, 23, 31 };
         public static int KademeOf(int lv) { int t = 0; for (int i = 0; i < Kademe.Length; i++) if (lv >= Kademe[i]) t = i; return t; }
@@ -56,10 +73,11 @@ namespace Kut
     /// Yerin yüksekliği ve engeller. Konumlar web denemesindeki gibidir, çizerken x ters çevrilir.
     public static class Zemin
     {
-        public static int N; public static float C, X0, Z0; public static float[] H; public static Vector3[] Engel; public static readonly List<Vector3> Buyuk = new();
-        public static void Yukle()
+        public static int No, N; public static float C, X0, Z0; public static float[] H; public static Vector3[] Engel; public static readonly List<Vector3> Buyuk = new();
+        static int yuklu = -1;
+        public static void Yukle(int no)
         {
-            if (H != null) return; var b = Resources.Load<TextAsset>("zemin").bytes; var f = new float[b.Length / 4]; Buffer.BlockCopy(b, 0, f, 0, b.Length); N = (int)f[0]; C = f[1]; X0 = f[2]; Z0 = f[3]; int m = (int)f[4]; H = new float[N * N]; Array.Copy(f, 5, H, 0, H.Length); Engel = new Vector3[m]; Buyuk.Clear();
+            No = no; if (yuklu == no) return; yuklu = no; var b = Resources.Load<TextAsset>(no > 0 ? "zemin2" : "zemin").bytes; var f = new float[b.Length / 4]; Buffer.BlockCopy(b, 0, f, 0, b.Length); N = (int)f[0]; C = f[1]; X0 = f[2]; Z0 = f[3]; int m = (int)f[4]; if (no == 0) { Array.Resize(ref f, f.Length + 6); int e = f.Length - 6; m += 2; f[e] = -6.4f; f[e + 1] = 9; f[e + 2] = .8f; f[e + 3] = -2.6f; f[e + 4] = 9; f[e + 5] = .8f; } H = new float[N * N]; Array.Copy(f, 5, H, 0, H.Length); Engel = new Vector3[m]; Buyuk.Clear();
             for (int i = 0; i < m; i++) { int k = 5 + N * N + i * 3; Engel[i] = new(f[k], f[k + 1], f[k + 2]); if (f[k + 2] > 1) Buyuk.Add(Engel[i]); }
         }
         public static float Toprak(float x, float z)
@@ -70,9 +88,15 @@ namespace Kut
         // toprak, taş meydan ve köprü
         public static float Yuk(float x, float z)
         {
-            float h = Mathf.Max(Toprak(x, z), Mathf.Sqrt(x * x + (z - 2) * (z - 2)) < 4.5f ? .24f : 0), u = (z + 17.95f) / 3.9f; if (Mathf.Abs(x + .5f) < 1.55f && Mathf.Abs(u) < 1) h = Mathf.Max(h, .1f + .5f * (1 - u * u)); return h;
+            if (No > 0) return Toprak(x, z); float h = Mathf.Max(Toprak(x, z), Mathf.Sqrt(x * x + (z - 2) * (z - 2)) < 4.5f ? .24f : 0), u = (z + 17.95f) / 3.9f; if (Mathf.Abs(x + .5f) < 1.55f && Mathf.Abs(u) < 1) h = Mathf.Max(h, .1f + .5f * (1 - u * u)); return h;
         }
         public static Vector3 Yer(float x, float y, float z) => new(-x, y, z);
+        /// Yerdeki daireyi yamaca yatırır: çizim yeri ve dönüşü, tümseklerin altında kalmayacak kadar yukarıda
+        public static (Vector3 p, Quaternion q) Yatir(float x, float z, float r, float ek)
+        {
+            float y = Yuk(x, z), gx = (Yuk(x + r, z) - Yuk(x - r, z)) / (2 * r), gz = (Yuk(x, z + r) - Yuk(x, z - r)) / (2 * r), o = 0; for (int i = 0; i < 16; i++) { float a = i * .785f, u = i < 8 ? r : r * .55f, dx = Mathf.Cos(a) * u, dz = Mathf.Sin(a) * u; o = Mathf.Max(o, Yuk(x + dx, z + dz) - y - gx * dx - gz * dz); }
+            return (Yer(x, y + ek + Mathf.Min(o, .7f), z), Quaternion.FromToRotation(Vector3.up, new Vector3(gx, 1, -gz)));
+        }
         // çimen için: yükseklik ve eğim
         public static Texture2D YerDokusu()
         {

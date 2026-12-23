@@ -1,6 +1,6 @@
 # KUT devir notu
 
-Bu notu okuyan Claude: işe buradan devam et. Son güncelleme 23 Aralık 2026. Kullanıcıyla Türkçe konuş, işi kendin yap, ondan yalnız onay iste.
+Bu notu okuyan Claude: işe buradan devam et. Son güncelleme 24 Aralık 2026. Kullanıcıyla Türkçe konuş, işi kendin yap, ondan yalnız onay iste.
 
 ## Oyun ne
 
@@ -54,7 +54,9 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Unity'de olanlar:** uygulama içi güncelleme, demirci (üç vuruş, +9, kor), Karakoncolos, iksirci, yerde görev izi, büyük harita, ana görevlerden sonra dönen av görevleri, yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt). **Sürüm 3:** gerçekçi modeller (`Assets/KUT/Gercek`, hazırlayan betikler `araclar/gercek/`, kaynak ve lisans `KAYNAKLAR.md`), tepeden kamera, dokunarak hedef seçme (`Av.cs`), kırmızı uyarılı düşman saldırıları, sürü başı, eşya düşmesi, çanta ve 8 parça kuşam (`Esya.cs`, `Arayuz3.cs`), stat ve yetenek puanı, 8. seviyede yol ve üçüncü yetenek, demircide her parçaya + basma. Kahramanlar Humanoid iskelet kullanır, hareketleri `Model.cs` PlayableGraph ile elle ilerletir.
 
-**Unity'de henüz olmayanlar:** başka bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
+**Sürüm 4 (0.1.4):** ikinci harita **Devin Omzu**. Haritalar `Kural.Diyarlar` içinde, etkin olan `Kural.D` / `Zemin.No`; geçiş `Oyun.Gec` (`Av.cs`), yol taşı ya da büyük haritadaki tuşla, yedi oba görevi bitince açılır. Yükseklik, engel, küçük harita ve dizilim `araclar/gercek/omuz.py` ile üretilir (`zemin2.bytes`, `zemin2.png`, `aktarim/omuz.json`), sahneye `GercekKur.OmuzYap` koyar. Yeni düşman modelleri `araclar/gercek/kit2.py`. Düşman özel saldırısı `Tur.oz`: atla, yuvar, ayaz (daire, yavaşlatır), ez (önüne vurur), tos (boğa, taşa çarpınca sersemler). Oynanış: son anda kaçma ödülü (`TamZamaninda`), dolmak üzere olan yeteneğin sıraya alınması, koşunca saldırının sürmesi, hedef değiştirme tuşu, menüde "sıradaki hedef" ve titreşim. Yedi yeni görev, altı av görevi. Sınama: `OyunKur.Dene -kisim 2` (`-poz 1` yalnız görüntü).
+
+**Unity'de henüz olmayanlar:** üçüncü ve sonraki bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |
 | --- | --- |
