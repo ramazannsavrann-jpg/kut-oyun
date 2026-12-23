@@ -34,7 +34,7 @@ namespace Kut
             if (diyar > 0)
             {
                 // karlı yamaç: soğuk, sisli, güneş alçak
-                RenderSettings.ambientSkyColor = Color.Lerp(C("#b9cfe8") * .62f, C("#5a5a9a") * .9f, s); RenderSettings.ambientEquatorColor = Color.Lerp(C("#a9bccf") * .5f, C("#5a4a7a") * .8f, s); RenderSettings.ambientGroundColor = Color.Lerp(C("#93a7bd") * .42f, C("#4a3a5a") * .8f, s); RenderSettings.fogColor = Color.Lerp(C("#b4c4d4"), C("#3a2a48"), s); RenderSettings.fogDensity = .0155f; Shader.SetGlobalColor(Kenar, C("#9fb4cc").linear); if (gunes) { gunes.color = Color.Lerp(C("#fff0e0"), C("#a9a4f0"), s); gunes.intensity = Mathf.Lerp(2.3f, 1, s); }
+                RenderSettings.ambientSkyColor = Color.Lerp(C("#b9cfe8") * .62f, C("#5a5a9a") * .9f, s); RenderSettings.ambientEquatorColor = Color.Lerp(C("#a9bccf") * .5f, C("#5a4a7a") * .8f, s); RenderSettings.ambientGroundColor = Color.Lerp(C("#93a7bd") * .42f, C("#4a3a5a") * .8f, s); RenderSettings.fogColor = Color.Lerp(C("#b4c4d4"), C("#3a2a48"), s); RenderSettings.fogDensity = .0155f; Shader.SetGlobalColor(Kenar, C("#9fb4cc").linear); if (gunes) { gunes.color = Color.Lerp(C("#fff0e0"), C("#c9c6ff"), s); gunes.intensity = Mathf.Lerp(2.3f, 1.5f, s); }
             }
             if (arka) arka.intensity = .5f * (1 - s);
             if (kizil) kizil.intensity = .9f * s;

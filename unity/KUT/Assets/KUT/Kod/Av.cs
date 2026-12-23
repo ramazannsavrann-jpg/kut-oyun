@@ -16,13 +16,20 @@ namespace Kut
         // ---- hedef ----
         bool Gecerli(Mob m, float r) => m != null && !m.olu && U(m, P) - m.r < r && !(m.tur.ad == "konco" && !m.soruldu);
         public void Sec(Mob m) { P.kilit = m; P.savas = true; P.bekleyen = 0; git = false; ui.Ses("tik"); ui.Gorevi(); }
-        /// Kırmızı tuş: seçili hedefe saldırır, yoksa en yakındakini seçer. Hedef ölünce kendiliğinden başkasına geçmez.
-        public void VurBas() { if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; var m = Gecerli(P.kilit, 22) ? P.kilit : dusman.Where(q => Gecerli(q, 15)).OrderBy(q => U(q, P) - q.r + (q.hedef == P ? -4 : 0)).FirstOrDefault(); if (m == null) { Bosa(); return; } if (P.kilit != m || !P.savas) Sec(m); }
+        /// Yakında size saldıran en yakın yaratık
+        Mob Saldiran(float r) => dusman.Where(q => q.hedef == P && q.tur.ad != "vein" && Gecerli(q, r)).OrderBy(q => U(q, P) - q.r).FirstOrDefault();
+        /// Kırmızı tuş: seçili hedefe vurur. Hedef uzakta ya da taşsa ve dibinizde saldıran varsa ona döner. Taş yalnız dokununca, görev isteyince ya da başka yaratık yokken seçilir.
+        public void VurBas()
+        {
+            if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; bool tas = P.kilit != null && P.kilit.tur.ad == "vein"; Mob m = Gecerli(P.kilit, 22) ? P.kilit : null, s = Saldiran(5); if (m != null && s != null && s != m && (tas || U(m, P) - m.r > 6)) m = s; if (m != null && tas && m == P.kilit && !P.savas && !Simdiki.tur.Contains("vein")) m = null;
+            if (m == null) { bool ist = Simdiki.tur.Contains("vein"); m = s ?? dusman.Where(q => Gecerli(q, 15) && (ist || q.tur.ad != "vein")).OrderBy(q => U(q, P) - q.r).FirstOrDefault() ?? dusman.Where(q => Gecerli(q, 7)).OrderBy(q => U(q, P)).FirstOrDefault(); }
+            if (m == null) { Bosa(); return; } if (P.kilit != m || !P.savas) Sec(m);
+        }
         void Bosa() { if (P.cdA > 0) return; P.cdA = P.cls.hiz; Hareket("vur", P.cls.hiz * .95f, .38f, () => ui.Ses("savur")); }
         /// Ekrana dokununca: parmağın altındaki düşmanı seçer. v: 0..1 ekran yeri
         public bool Dokun(Vector2 v)
         {
-            if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel || ors) return false; Mob en = null; float ed = .075f; foreach (var m in dusman) { if (!Gecerli(m, 30)) continue; for (float h = .2f; h <= 1; h += .4f) { var q = kamera.WorldToViewportPoint(Zemin.Yer(m.x, m.y + m.tur.h * m.boy * h, m.z)); if (q.z < 0) continue; float d = new Vector2(q.x - v.x, (q.y - v.y) / kamera.aspect).magnitude - m.r * m.boy * .02f; if (d < ed) { ed = d; en = m; } } }
+            if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel || ors) return false; Mob en = null; float ed = .075f; foreach (var m in dusman) { if (!Gecerli(m, 30)) continue; for (float h = .2f; h <= 1; h += .4f) { var q = kamera.WorldToViewportPoint(Zemin.Yer(m.x, m.y + m.tur.h * m.boy * h, m.z)); if (q.z < 0) continue; float d = new Vector2(q.x - v.x, (q.y - v.y) / kamera.aspect).magnitude - m.r * m.boy * .02f + (m.tur.ad == "vein" ? .035f : 0); if (d < ed) { ed = d; en = m; } } }
             if (en == null) return false; Sec(en); return true;
         }
         void Savas(float dt)
@@ -45,7 +52,7 @@ namespace Kut
                 Adim(e, e.dx * dt, e.dz * dt, Zemin.Buyuk, true); float q0 = 1 - e.dal / e.dalT; e.zip = kurt ? Mathf.Sin(Mathf.Clamp01(q0) * Mathf.PI) * 1.15f : 0; if (!e.vurdu && U(e, P) < e.r * e.boy + (kurt ? .85f : .7f) && (!kurt || q0 > .62f)) { e.vurdu = true; Yaralan(e.dmg * (tos ? 1.9f : 1.5f), e.ad, e); } else if (!e.vurdu && (!kurt || q0 > .62f) && Kacti(e.x, e.z, e.r * e.boy + .9f)) { e.vurdu = true; TamZamaninda(); } if (!kurt && UnityEngine.Random.value < .6f) fx.Sac(e.x, e.y + .2f, e.z, 1, Zemin.No > 0 ? "#e8f2ff" : "#ff9a3a", 2, 2, .4f); if (e.dal <= 0) { e.zip = 0; e.cd = R(1, 1.6f); if (kurt) fx.Sac(e.x, e.y + .1f, e.z, 5, Zemin.No > 0 ? "#f0f6ff" : "#cbb894", 2, 1.4f, .35f); } return true;
             }
             if (e.ozel) { e.wind -= dt; if (e.wind <= 0) { e.ozel = false; e.wind = 0; e.vurdu = false; if (k is "ayaz" or "ez") { e.act = .3f; e.cd = R(.9f, 1.4f); } else e.dalT = e.dal = kurt ? .38f : tos ? .95f : .8f; } return true; }
-            if (e.hedef != P || P.olu || e.cd2 > 0 || ozelT > 0 || e.wind > 0 || panel) return false; float d = U(e, P); if (d < (k == "ez" ? 0 : k == "ayaz" ? 1.6f : 2.4f) || d > (kurt ? 6 : k == "ez" ? 3.6f : k == "ayaz" ? 9 : tos ? 13 : 8)) return false;
+            if (e.hedef != P || P.olu || e.cd2 > 0 || e.kovT > 1.4f && !tos || ozelT > 0 || e.wind > 0 || panel) return false; float d = U(e, P); if (d < (k == "ez" ? 0 : k == "ayaz" ? 1.6f : 2.4f) || d > (kurt ? 6 : k == "ez" ? 3.6f : k == "ayaz" ? 9 : tos ? 13 : 8)) return false;
             ozelT = 1.1f; e.cd2 = tos ? e.ofke ? R(3, 4.5f) : R(5, 7) : R(5, 10); e.ozel = true; e.wind = e.windT = kurt ? .6f : k == "ayaz" ? .7f : k == "ez" ? 1 : tos ? e.ofke ? .8f : 1.05f : .85f; float a = Mathf.Atan2(P.x - e.x, P.z - e.z); e.rot = a;
             if (kurt) { e.dx = (P.x - e.x) / .38f; e.dz = (P.z - e.z) / .38f; Uyari(P.x, P.z, 1.35f * e.boy, .98f); } else if (k == "ayaz") { Patla(P.x, P.z, 2, 1.05f, e.dmg * 1.3f, e.ad, true, e); fx.Isik(e.x, e.z, "#8fd8ff"); } else if (k == "ez") Patla(e.x + Mathf.Sin(a) * 1.7f, e.z + Mathf.Cos(a) * 1.7f, 3, 1, e.dmg * 1.6f, e.ad, false, e);
             else { float v = tos ? 17 : 11.5f; e.dx = Mathf.Sin(a) * v; e.dz = Mathf.Cos(a) * v; Serit(e.x, e.z, a, tos ? 16.5f : 9.5f, (tos ? 2.7f : 1.7f) * e.boy, e.windT + (tos ? .7f : .65f)); } return true;
@@ -65,7 +72,7 @@ namespace Kut
         void Siradaki(Mob olen) { var m = dusman.Where(q => q != olen && Gecerli(q, 9) && q.hedef == P && q.tur.ad != "vein").OrderBy(q => U(q, P)).FirstOrDefault(); if (m == null && otoSira) m = dusman.Where(q => q != olen && Gecerli(q, 9) && q.tur == olen.tur).OrderBy(q => U(q, P)).FirstOrDefault(); P.savas = otoSira && m != null && P.savas; P.kilit = m; }
         [NonSerialized] public bool otoSira;
         /// Hedef değiştirme tuşu: çevredekileri yakından uzağa dolaşır
-        public void HedefDegis() { if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; var l = dusman.Where(q => Gecerli(q, 13)).OrderBy(q => U(q, P)).ToList(); if (l.Count == 0) { ui.Bildir(Dil.Al("noTarget"), ""); return; } int i = l.IndexOf(P.kilit); Sec(l[(i + 1) % l.Count]); }
+        public void HedefDegis() { if (P == null || P.olu || evre != Evre.Oyun || konusan != null || panel) return; var l = dusman.Where(q => Gecerli(q, 13)).OrderBy(q => U(q, P) + (q.tur.ad == "vein" ? 50 : q.hedef == P ? -20 : 0)).ToList(); if (l.Count == 0) { ui.Bildir(Dil.Al("noTarget"), ""); return; } int i = l.IndexOf(P.kilit); Sec(l[(i + 1) % l.Count]); }
 
         // ---- diyarlar ----
         public readonly List<Bot> satici = new(); public bool KapiAcik => P != null && (gorev >= 7 || Zemin.No > 0); public bool KapiYakin => Yakinda(Kural.D.kapi, 3); public bool GecebilirMi => KapiAcik && evre == Evre.Oyun && !P.olu && !ors && konusan == null && P.sakin > 3;

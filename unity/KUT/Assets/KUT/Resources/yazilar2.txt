@@ -82,3 +82,6 @@ nextAuto	Next target: automatic	Sıradaki hedef: kendiliğinden
 nextMe	Next target: I choose	Sıradaki hedef: ben seçerim
 vibOn	Vibration: on	Titreşim: açık
 vibOff	Vibration: off	Titreşim: kapalı
+cam.0	Camera: from above	Kamera: tepeden
+cam.1	Camera: behind you	Kamera: arkadan
+cam.2	Camera: low and close	Kamera: alçak ve yakın
