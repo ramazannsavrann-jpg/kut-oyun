@@ -56,7 +56,7 @@ namespace Kut
         public const int EnSv = 80;
         /// Deneyim yaratıkla aranızdaki farka bağlıdır: güçlüsü fazla, sizden çok zayıfı neredeyse hiç vermez
         public static float DenPay(int sen, int o) => o >= sen ? 1 + .04f * Mathf.Min(8, o - sen) : Mathf.Clamp(1 - .14f * (sen - o - 2), .05f, 1);
-        public static int Gerek(int l) => Mathf.RoundToInt(68 * Mathf.Pow(l, 1.7f));
+        public static int Gerek(int l) => Mathf.RoundToInt(68 * Mathf.Pow(l, 1.7f) * (1 + l * l / 144f));
         public static float Sar(float a) => Mathf.Atan2(Mathf.Sin(a), Mathf.Cos(a));
         public static float Yumusak(float a, float b, float v) { float t = Mathf.Clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
         public static float R(float a, float b) => UnityEngine.Random.Range(a, b);
