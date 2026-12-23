@@ -68,6 +68,31 @@ Ayar yerleri: `war.js` içinde `skill: R(.88, 1.12) * (team ? 1.02 + .035 * titl
 
 Kullanıcının karar vereceği iki konu var: iki tarafın adı (öneri: Uyutanlar ve Uyandıranlar) ve aylık sunucu bütçesi.
 
+## Bot kuralı ve sunucu için ölçümler (ayrı sohbette yapıldı)
+
+Bunlar benzetim ve kaba ölçüm, gerçek oyuncu ya da gerçek sunucuyla denenmedi.
+
+- **Av bölgesi sayısı az olmalı.** Bölge başına 20 kişilik yer varsayıldı. Yüzde, bir oyuncunun avda başka gerçek oyuncu olmadan geçirdiği süredir (`python3 dus_kurali.py`, 20 tekrar):
+
+| Günlük oyuncu | 2 av bölgesi | 6 av bölgesi |
+| --- | --- | --- |
+| 75 | %43 | %69 |
+| 220 | %14 | %42 |
+| 730 | %1 | %11 |
+
+- **Av bölgesinde yer sayısı sabit kalamaz.** `seats.js` dolunca yeni oyuncuyu almaz. Oba ve savaş için doğru, ama av bölgesinde yer dolunca bölgenin ikinci kopyası açılmalı. Benzetimde bir bölge 39 kişiye çıktı.
+- **Bot göz önünde birden kaybolmasın.** Av bölgesinde işini bitirsin, kampa yürüsün, orada ayrılsın. Benzetimde 90 saniyede en çok bir bot ayrıldı, 60 saniyede en çok bir bot döndü.
+- **Botların sınırı (öneri):** sıralamaya girmez, ödül almaz, eşya satmaz. Çevrimiçi sayısı yalnız gerçek oyuncuyu gösterir.
+- **Hikâye adı (öneri):** botlar uyuyan devin düşleri olabilir. Adın yanındaki "bot" yazısının yerine geçmez.
+- **Sunucu yükü:** 200 gerçek oyuncu ve 300 yaratık bir çekirdeğin %1'inden azını kullandı, kişi başı veri 4-15 KB/sn çıktı (`node sunucu_yuku.mjs`). Ağ kitaplığı, şifreleme ve veritabanı dahil değil; gerçek yük belirgin biçimde yüksek olur.
+
+Düzeltilecek iki şey:
+
+- `README.md` herkesin altı haftada bir sıfırdan başladığını söylüyor. Sistem listesinde ise karakter, seviye ve silah kalıcı, yalnız toprak ve klan sıralaması sıfırlanıyor. Kullanıcıya sorup README'yi düzelt.
+- `shop.js` içindeki seviye fonu son ödülünü 40. seviyede veriyor. İlk sürümün seviye tavanı 40'ın altında kalırsa bu ürün satılmamalı.
+
+İlk sürüm planı, sunucu gideri ve gelir hesabı bu açık depoda yok. Kullanıcıda "KUT ilk surum plani" adlı dosya var, gerekince ondan iste.
+
 ## Dosyalar (`web-deneme`)
 
 | Dosya | İş |
@@ -94,6 +119,8 @@ Playwright (Python) ve Chrome gerekir. `three` paketi `araclar` içinde `npm i t
 | `cizim_yuku.py` | Oba ve savaşın çizim yükü |
 | `denge.py` | Baştan sona birkaç dünya oynatır |
 | `islev.py` | 14 işlev denetimi |
+| `dus_kurali.py` | Av bölgelerinde bot sayısını ve yalnız kalma süresini benzetir |
+| `sunucu_yuku.mjs` | Dünyanın kaba işlemci ve veri yükünü ölçer |
 | `koltuk.mjs` | Yer kuralını 80.000 giriş çıkışla sınar (son sonuç: hata 0) |
 
 Sayfada `window.kut` oyunun içini verir. `kut.logic(dt)` ilerletir, `kut.draw(dt)` çizer, `window.__hold = true` döngüyü durdurur.
