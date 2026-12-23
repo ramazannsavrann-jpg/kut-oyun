@@ -29,6 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Kar: 0
     - _Kes: 0.4
     m_Colors:
     - _Gun: {r: 0.78, g: 0.92, b: 0.72, a: 1}

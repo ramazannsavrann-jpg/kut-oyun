@@ -56,7 +56,7 @@ namespace Kut
         public void Dusman(Mob e, float t, float dt)
         {
             if (!Sira(ref dt)) return; if (kurt) { Kurt(e, dt); return; }
-            bool bas = e.tur.ad == "konco"; int ey = bas ? Agir : V1; float o = 0, ag = 0; if (e.olu) { ey = Ol; o = e.cik / 1.1f; ag = 1; } else if (e.stun > 0) { ey = Darbe; o = .5f + .2f * Mathf.Sin(t * 7); ag = .9f; } else if (e.dal > 0) { ey = Agir; o = .5f; ag = 1; } else if (e.wind > 0) { float k = 1 - e.wind / e.windT; o = Mathf.Lerp(An[ey].x, An[ey].y, k * k); ag = Mathf.Clamp01(k * 5); } else if (e.act > 0) { float k = 1 - e.act / .3f; o = Mathf.Lerp(An[ey].y, An[ey].z, k); ag = 1 - k * k; } else if (e.hitT > 0) { ey = Darbe; o = .4f; ag = .5f; }
+            bool bas = e.tur.bas || e.tur.klip == "agir"; int ey = bas ? Agir : V1; float o = 0, ag = 0; if (e.olu) { ey = Ol; o = e.cik / 1.1f; ag = 1; } else if (e.stun > 0) { ey = Darbe; o = .5f + .2f * Mathf.Sin(t * 7); ag = .9f; } else if (e.dal > 0) { ey = Agir; o = .5f; ag = 1; } else if (e.wind > 0) { float k = 1 - e.wind / e.windT; o = Mathf.Lerp(An[ey].x, An[ey].y, k * k); ag = Mathf.Clamp01(k * 5); } else if (e.act > 0) { float k = 1 - e.act / .3f; o = Mathf.Lerp(An[ey].y, An[ey].z, k); ag = 1 - k * k; } else if (e.hitT > 0) { ey = Darbe; o = .4f; ag = .5f; }
             Insan(dt, e.mv * (bas ? .5f : .55f), bas ? .75f : 1.1f, ey, o, ag);
         }
         // kurt klibi tek parça: 1-4 duruş, 5-12 koşu, 13-17 ısırık, 18-28 ölüm (saniyede 30 kare)
@@ -69,6 +69,6 @@ namespace Kut
     }
 
     public class Canli { public float x, y, z, rot, hp, max, r = .4f, mv, ph, run; public bool olu; public string ad; public Model m; public Transform golge; }
-    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
+    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu, ofke; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
     public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99; public Alan f; public Mob t; }
 }
