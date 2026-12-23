@@ -42,7 +42,8 @@ namespace Kut
         }
         public void Dusman(Mob e, float t, float dt)
         {
-            if (e.tur.spd > 0) e.ph += dt * (e.tur.ad == "yonga" ? 9 : 12) * Mathf.Max(.1f, e.mv); float s = Mathf.Sin(e.ph) * .8f * e.mv; Don(a, s); Don(b, -s); if (!govde) return;
+            if (e.tur.spd > 0) e.ph += dt * (e.tur.ad == "yonga" ? 9 : 12) * Mathf.Max(.1f, e.mv); if (e.tur.ad == "konco") { float q = Mathf.Sin(e.ph * .6f) * .55f * e.mv, up = e.wind > 0 ? 1 - e.wind / .85f : 0, dn = e.act > 0 ? e.act / .3f : 0, n = Mathf.Sin(t * 1.1f) * .03f; Don(solBacak, q); Don(sagBacak, -q); Don(sagKol, n - up * 1.5f + dn * .8f); Don(solKol, n - up * 1.7f + dn * .7f); Don(govde, -up * .15f + dn * .25f, 0, e.stun > 0 ? Mathf.Sin(t * 9) * .06f : 0); Don(bas, n, Mathf.Sin(t * .5f) * .22f); return; }
+            float s = Mathf.Sin(e.ph) * .8f * e.mv; Don(a, s); Don(b, -s); if (!govde) return;
             float y = e.tur.ad == "yonga" ? Mathf.Abs(Mathf.Cos(e.ph)) * .1f * e.mv : Mathf.Abs(Mathf.Sin(e.ph)) * .07f * e.mv; if (a) govde.localPosition = new(0, y, 0); e.egim = Mathf.Lerp(e.egim, (e.wind > 0 ? -.25f : 0) + (e.act > 0 ? .45f : 0), Mathf.Min(1, dt * 16)); Don(govde, e.egim, 0, e.stun > 0 ? Mathf.Sin(t * 14) * .1f : 0);
         }
         /// Kalabalık için hafif kopya: gövde, iki bacak ve sağ kol tek tek birleşir, metal de mat malzemeye iner
@@ -57,6 +58,6 @@ namespace Kut
     }
 
     public class Canli { public float x, y, z, rot, hp, max, r = .4f, mv, ph, run; public bool olu; public string ad; public Model m; public Transform golge; }
-    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, stun, mark, hitT, born, act, wind, kx, kz, hx, hz, wx, wz, cik, egim; public bool gez; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
+    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, cd, stun, mark, hitT, born, act, wind, kx, kz, hx, hz, wx, wz, cik, egim; public bool gez, soruldu; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); }
     public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99; public Alan f; public Mob t; }
 }

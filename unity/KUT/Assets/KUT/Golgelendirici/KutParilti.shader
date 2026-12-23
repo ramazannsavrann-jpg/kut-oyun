@@ -1,9 +1,9 @@
 Shader "KUT/Parilti"
 {
-    Properties { _Gun("", Color) = (1,1,1,1) _Gece("", Color) = (1,1,1,1) _Boy("", Vector) = (20,.86,0,0) }
+    Properties { _Gun("", Color) = (1,1,1,1) _Gece("", Color) = (1,1,1,1) _Boy("", Vector) = (20,.86,0,0) [HideInInspector] _Son("", Float) = 1 }
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent+50" "RenderType"="Transparent" } Cull Off ZWrite Off Blend SrcAlpha One
+        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent+50" "RenderType"="Transparent" } Cull Off ZWrite Off Blend SrcAlpha [_Son]
         Pass
         {
             HLSLPROGRAM

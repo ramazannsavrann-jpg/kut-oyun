@@ -9,21 +9,22 @@ namespace Kut
         static Vector2 Bos(Alan f) { for (int i = 0; i < 20; i++) { float a = R(0, 6.28f), d = Mathf.Sqrt(R(0, 1)) * f.r, x = f.x + Mathf.Cos(a) * d, z = f.z + Mathf.Sin(a) * d; if (Mathf.Abs(x) < 45 && Mathf.Abs(z) < 45 && !Zemin.Engel.Any(s => Mathf.Sqrt((x - s.x) * (x - s.x) + (z - s.y) * (z - s.y)) < s.z + .9f)) return new(x, z); } return new(f.x, f.z); }
         Mob Dogur(string k, float x, float z, int lv, Alan f)
         {
-            var t = Kural.Turler[k]; float L = k == "vein" ? 1.2f : 1 + (lv - 1) * .42f; var e = new Mob { tur = t, ad = Dil.Al("mob." + k), alan = f, lv = lv, hp = t.hp * L, max = t.hp * L, r = t.r, dmg = t.dmg * (1.45f + (lv - 1) * .27f), rot = R(0, 6.28f), hx = x, hz = z, cd = R(0, 1), ph = R(0, 9), m = new Model(Al(t.model), canlilar) }; Koy(e, x, z); e.golge = fx.Golge(t.r * 1.05f, e.m.kok); dusman.Add(e); return e;
+            var t = Kural.Turler[k]; float L = k is "vein" or "konco" ? 1.2f : 1 + (lv - 1) * .42f; var e = new Mob { tur = t, ad = Dil.Al("mob." + k), alan = f, lv = lv, hp = t.hp * L, max = t.hp * L, r = t.r, dmg = t.dmg * (1.45f + (lv - 1) * .27f), rot = R(0, 6.28f), hx = x, hz = z, cd = R(0, 1), ph = R(0, 9), m = new Model(Al(t.model), canlilar) }; Koy(e, x, z); e.golge = fx.Golge(t.r * 1.05f, e.m.kok); dusman.Add(e); return e;
         }
         void DusmanAkli(Mob e, float dt)
         {
             e.cd -= dt; e.stun -= dt; e.mark -= dt; e.hitT = Mathf.Max(0, e.hitT - dt); e.born = Mathf.Min(1, e.born + dt * 2.2f); e.act = Mathf.Max(0, e.act - dt); if (e.kx != 0 || e.kz != 0) { Adim(e, e.kx * dt, e.kz * dt, Zemin.Buyuk, true); float s = 1 - Mathf.Min(1, dt * 7); e.kx *= s; e.kz *= s; } e.mv = 0; if (e.tur.spd == 0 || e.stun > 0) return;
+            bool bas = e.tur.ad == "konco"; if (bas && !e.soruldu) { e.rot += Kural.Sar(Mathf.Atan2(P.x - e.x, P.z - e.z) - e.rot) * dt * 2; if (U(e, P) < 6.5f && !P.olu && konusan == null) Sor(e); return; } if (konusan != null) return;
             if (e.hedef != null && (e.hedef.olu || (e.x - e.hx) * (e.x - e.hx) + (e.z - e.hz) * (e.z - e.hz) > 400)) e.hedef = null; if (e.hedef == null && !P.olu && U(e, P) < (e.lv > 2 ? 6.5f : 4.2f)) e.hedef = P;
-            if (e.wind > 0) { e.wind -= dt; if (e.wind <= 0) { e.act = .3f; if (e.hedef == P && U(e, P) < e.r + 1.7f) Yaralan(e.dmg, e.ad); } return; }
-            if (e.hedef != null) { float d = U(e, e.hedef), a = Mathf.Atan2(e.hedef.x - e.x, e.hedef.z - e.z); e.rot += Kural.Sar(a - e.rot) * Mathf.Min(1, dt * 7); if (d > e.r + .85f) { e.mv = 1; Adim(e, Mathf.Sin(a) * e.tur.spd * dt, Mathf.Cos(a) * e.tur.spd * dt, Zemin.Buyuk, true); } else if (e.cd < 0) { e.cd = R(1.3f, 1.9f); e.wind = .42f; } }
+            if (e.wind > 0) { e.wind -= dt; if (e.wind <= 0) { e.act = .3f; if (bas) { float bx = e.x + Mathf.Sin(e.rot) * 1.6f, bz = e.z + Mathf.Cos(e.rot) * 1.6f; ui.Ses("yer"); fx.Halka(bx, bz, 3.8f, "#c9d6ff"); if (Mathf.Sqrt((P.x - bx) * (P.x - bx) + (P.z - bz) * (P.z - bz)) < 3.7f) Yaralan(e.dmg, e.ad); } else if (e.hedef == P && U(e, P) < e.r + 1.7f) Yaralan(e.dmg, e.ad); } return; }
+            if (e.hedef != null) { float d = U(e, e.hedef), a = Mathf.Atan2(e.hedef.x - e.x, e.hedef.z - e.z); e.rot += Kural.Sar(a - e.rot) * Mathf.Min(1, dt * 7); if (d > e.r + (bas ? 1.7f : .85f)) { e.mv = 1; Adim(e, Mathf.Sin(a) * e.tur.spd * dt, Mathf.Cos(a) * e.tur.spd * dt, Zemin.Buyuk, true); } else if (e.cd < 0) { e.cd = bas ? 2.1f : R(1.3f, 1.9f); e.wind = bas ? .85f : .42f; if (bas) fx.Halka(e.x + Mathf.Sin(e.rot) * 1.6f, e.z + Mathf.Cos(e.rot) * 1.6f, 3.6f, "#ff3a1a", .85f); } }
             else { if (e.cd < 0) { e.cd = R(2, 5); e.wx = e.hx + R(-3, 3); e.wz = e.hz + R(-3, 3); e.gez = true; } if (e.gez) { float dx = e.wx - e.x, dz = e.wz - e.z; if (dx * dx + dz * dz > .16f) { e.rot += Kural.Sar(Mathf.Atan2(dx, dz) - e.rot) * dt * 4; e.mv = .4f; Adim(e, Mathf.Sin(e.rot) * 1.4f * dt, Mathf.Cos(e.rot) * 1.4f * dt, Zemin.Buyuk, true); } } }
             foreach (var o in dusman) if (o != e && !o.olu && Mathf.Abs(o.x - e.x) < 1.6f) { float dx = e.x - o.x, dz = e.z - o.z, d = Mathf.Sqrt(dx * dx + dz * dz); if (d < (e.r + o.r) * .8f && d > .01f) { e.x += dx / d * dt * 2.5f; e.z += dz / d * dt * 2.5f; } }
         }
         void BotAkli(Bot b, float dt)
         {
             b.cd -= dt; b.act = Mathf.Max(0, b.act - dt); Canli hedef = null; float gx = 0, gz = 0, pay = .5f; bool var = false; if (b.oldurme >= b.amac) { b.oldurme = 0; b.amac = UnityEngine.Random.Range(5, 10); b.t = null; var l = Kural.Alanlar.Where(f => f.lv <= b.lv + 2).ToList(); b.f = l[UnityEngine.Random.Range(0, l.Count)]; }
-            if (b.t == null || b.t.olu) { float en = 1e9f; b.t = null; foreach (var m in dusman) { if (m.olu || Mathf.Abs(m.x - b.f.x) > b.f.r + 5 || Mathf.Abs(m.z - b.f.z) > b.f.r + 5 || m.tur.ad == "vein" && UnityEngine.Random.value > .25f) continue; float d = U(m, b) + R(0, 5); if (d < en) { en = d; b.t = m; } } }
+            if (b.t == null || b.t.olu) { float en = 1e9f; b.t = null; foreach (var m in dusman) { if (m.olu || m.tur.ad == "konco" || Mathf.Abs(m.x - b.f.x) > b.f.r + 5 || Mathf.Abs(m.z - b.f.z) > b.f.r + 5 || m.tur.ad == "vein" && UnityEngine.Random.value > .25f) continue; float d = U(m, b) + R(0, 5); if (d < en) { en = d; b.t = m; } } }
             if (b.t != null) { hedef = b.t; gx = b.t.x; gz = b.t.z; pay = b.t.r + (b.cls.yakin > 0 ? 1.5f : 7) + b.i % 3 * .3f; var = true; } else if (Mathf.Abs(b.x - b.f.x) + Mathf.Abs(b.z - b.f.z) > 4) { gx = b.f.x + b.ox * 2; gz = b.f.z + b.oz * 2; var = true; }
             b.mv = 0; if (var)
             {
@@ -44,7 +45,7 @@ namespace Kut
             float h = 6.4f * dt, q = Mathf.Atan2(gx - P.x, gz - P.z); P.mv = 1; P.rot += Kural.Sar(q - P.rot) * Mathf.Min(1, dt * 12); float ox = P.x, oz = P.z; Adim(P, Mathf.Sin(q) * h, Mathf.Cos(q) * h, Zemin.Engel); if (Mathf.Sqrt((P.x - ox) * (P.x - ox) + (P.z - oz) * (P.z - oz)) < h * .47f) { yanS += dt; float s = Mathf.Sin(yanS * .7f) > 0 ? 1 : -1; Adim(P, Mathf.Cos(q) * h * s, -Mathf.Sin(q) * h * s, Zemin.Engel); } return false;
         }
         // sınama için kendi kendine oynar
-        float otoT; void OtoOyna(float dt) { var m = Nisan(9); if (m != null) { if (U(m, P) - m.r > P.cls.menzil - .3f) Yuru(dt, m.x, m.z, m.r + P.cls.menzil - .4f); else { Saldir(); if ((otoT -= dt) < 0) { otoT = 1.3f; Yetenek(UnityEngine.Random.Range(1, 3)); } } if (P.hp < P.max * .45f) Ic(); return; } var y = Simdiki?.yer() ?? new Vector3(2, 0, 31); if (P.hp > P.max * .5f) Yuru(dt, y.x, y.z, 3); }
+        float otoT; void OtoOyna(float dt) { if (konusan != null) { Cevapla("kara"); return; } if (ors) return; if (Simdiki.demirci && U(P, new Canli { x = Kural.Durak.x, z = Kural.Durak.y }) < 3.3f) { for (int i = 0; i < 60 && Simdiki.demirci && OrsOde(); i++) OrsSonuc(6); if (Simdiki.demirci) P.akce += 200; return; } var m = Nisan(9); if (m != null && !(m.tur.ad == "konco" && !m.soruldu)) { if (U(m, P) - m.r > P.cls.menzil - .3f) Yuru(dt, m.x, m.z, m.r + P.cls.menzil - .4f); else { Saldir(); if ((otoT -= dt) < 0) { otoT = 1.3f; Yetenek(UnityEngine.Random.Range(1, 3)); } } if (P.hp < P.max * .45f) Ic(); return; } var y = Simdiki?.yer() ?? new Vector3(2, 0, 31); if (P.hp > P.max * .5f) Yuru(dt, y.x, y.z, 3); }
 
         // ---- mantık ----
         void Ilerle(float dt)
@@ -54,10 +55,11 @@ namespace Kut
             uyku = Mathf.Min(100, uyku + dt * .02f); if ((kayitT += dt) > 8) { kayitT = 0; Kaydet(); }
             P.cdA -= dt; P.cd1 -= dt; P.cd2 -= dt; P.cdD -= dt; P.cdP -= dt; P.inv -= dt; P.guc -= dt; P.sakin += dt;
             if (P.olu) { if ((P.dusT -= dt) <= 0) { P.olu = false; P.hp = P.max; Koy(P, 0, 4); P.inv = 2; ui.Oldu(false); fx.Isik(P.x, P.z, "#ffd76a"); } }
+            else if (ors || konusan != null) { P.mv = 0; P.sakin += dt; if (oto) OtoOyna(dt); }
             else
             {
                 if (P.sakin > 4 && P.hp < P.max) P.hp = Mathf.Min(P.max, P.hp + P.max * .045f * dt); var y = Yon(); float x = y.x, z = y.y, l = Mathf.Min(1, y.magnitude); P.mv = 0;
-                if (oto) OtoOyna(dt); else if (git) { var q = l > .15f || basili ? null : Simdiki?.yer(); if (q == null || Yuru(dt, q.Value.x, q.Value.z, 2.6f)) { git = false; ui.Gorevi(); } }
+                if (oto) OtoOyna(dt); else if (git) { var q = l > .15f || basili ? null : Simdiki?.yer(); if (q == null || Yuru(dt, q.Value.x, q.Value.z, Simdiki.demirci ? 1.1f : 2.6f)) { git = false; ui.Gorevi(); } }
                 if (P.atil > 0) { P.atil -= dt; Adim(P, P.dx * 21 * dt, P.dz * 21 * dt, Zemin.Engel); }
                 else
                 {
@@ -77,9 +79,9 @@ namespace Kut
         void Ciz(float dt)
         {
             float t = evre == Evre.Secim ? gecen += dt : gecen; dunya.uyanis = Mathf.Lerp(dunya.uyanis, Kural.Yumusak(45, 100, uyku) * .45f, dt); bool dikey = kamera.aspect < 1; float tx, ty, tz, ta = ka, tp = kp, td = kd * (dikey ? 1.06f : 1), hiz = 9; kamera.fieldOfView = dikey ? 56 : 44;
-            if (evre == Evre.Secim) { tx = 0; ty = dikey ? .82f : 1.2f; tz = 2.6f; ta = .18f + Mathf.Sin(t * .25f) * .1f; tp = .03f; td = dikey ? 4.9f : 4.2f; hiz = 4; } else if (evre == Evre.Basliyor) { tx = 0; ty = 3; tz = 0; ta = 0; tp = .16f; td = 13; hiz = 2.5f; } else { tx = P.x; ty = P.y + (dikey ? 2 : 1.6f); tz = P.z; }
-            float k = 1 - Mathf.Exp(-dt * hiz), kk = evre == Evre.Oyun ? 1 - Mathf.Exp(-dt * 14) : k; bak = new(Mathf.Lerp(bak.x, tx, kk), Mathf.Lerp(bak.y, ty, k), Mathf.Lerp(bak.z, tz, kk)); bakA += Kural.Sar(ta - bakA) * kk; bakP = Mathf.Lerp(bakP, tp, k); bakD = Mathf.Lerp(bakD, td, k); sars = Mathf.Max(0, sars - dt * 1.6f); float s = Mathf.Min(.5f, sars) * .13f, cp = Mathf.Cos(bakP), cx = bak.x + Mathf.Sin(bakA) * cp * bakD + Mathf.Sin(t * 34) * s, cz = bak.z + Mathf.Cos(bakA) * cp * bakD, cy = Mathf.Max(bak.y + Mathf.Sin(bakP) * bakD + Mathf.Sin(t * 41) * s, Zemin.Yuk(cx, cz) + .5f); kamera.transform.position = Zemin.Yer(cx, cy, cz); kamera.transform.LookAt(Zemin.Yer(bak.x, bak.y, bak.z));
-            Shader.SetGlobalFloat("_KutKes", evre == Evre.Oyun ? bakD : 0); var orta = Zemin.Yer(bak.x - Mathf.Sin(bakA) * 4, 0, bak.z - Mathf.Cos(bakA) * 4); Shader.SetGlobalVector("_KutOrta", new Vector4(orta.x, orta.z)); Shader.SetGlobalVector("_KutBen", P != null ? Zemin.Yer(P.x, P.y, P.z) : new Vector3(0, -9, 0));
+            if (evre == Evre.Secim) { tx = 0; ty = dikey ? .82f : 1.2f; tz = 2.6f; ta = .18f + Mathf.Sin(t * .25f) * .1f; tp = .03f; td = dikey ? 4.9f : 4.2f; hiz = 4; } else if (evre == Evre.Basliyor) { tx = 0; ty = 3; tz = 0; ta = 0; tp = .16f; td = 13; hiz = 2.5f; } else if (ors) { tx = Kural.Ors.x; ty = dikey ? .35f : 1; tz = Kural.Ors.y + .6f; ta = .95f; tp = .2f; td = 6; hiz = 4; } else { tx = P.x; ty = P.y + (dikey ? 2 : 1.6f); tz = P.z; }
+            float k = 1 - Mathf.Exp(-dt * hiz), kk = evre == Evre.Oyun && !ors ? 1 - Mathf.Exp(-dt * 14) : k; bak = new(Mathf.Lerp(bak.x, tx, kk), Mathf.Lerp(bak.y, ty, k), Mathf.Lerp(bak.z, tz, kk)); bakA += Kural.Sar(ta - bakA) * kk; bakP = Mathf.Lerp(bakP, tp, k); bakD = Mathf.Lerp(bakD, td, k); sars = Mathf.Max(0, sars - dt * 1.6f); float s = Mathf.Min(.5f, sars) * .13f, cp = Mathf.Cos(bakP), cx = bak.x + Mathf.Sin(bakA) * cp * bakD + Mathf.Sin(t * 34) * s, cz = bak.z + Mathf.Cos(bakA) * cp * bakD, cy = Mathf.Max(bak.y + Mathf.Sin(bakP) * bakD + Mathf.Sin(t * 41) * s, Zemin.Yuk(cx, cz) + .5f); kamera.transform.position = Zemin.Yer(cx, cy, cz); kamera.transform.LookAt(Zemin.Yer(bak.x, bak.y, bak.z));
+            Shader.SetGlobalFloat("_KutKes", evre == Evre.Oyun && !ors ? bakD : 0); var orta = Zemin.Yer(bak.x - Mathf.Sin(bakA) * 4, 0, bak.z - Mathf.Cos(bakA) * 4); Shader.SetGlobalVector("_KutOrta", new Vector4(orta.x, orta.z)); Shader.SetGlobalVector("_KutBen", P != null ? Zemin.Yer(P.x, P.y, P.z) : new Vector3(0, -9, 0));
             foreach (var (ad, m) in tam) m.Goster(ad == (P?.cls.ad ?? secili)); var ben = Tam(P?.cls.ad ?? secili);
             if (P == null) { ben.Goster(true); vitrin.y = .24f; vitrin.z = 2.6f; vitrin.rot = .1f; ben.Yerlestir(vitrin); ben.Kahraman(secili, t, ref vitrin.run, ref vitrin.ph, 0, null, dt); } else { ben.Yerlestir(P, P.olu ? .25f : 0); ben.kok.localRotation *= Quaternion.Euler(P.olu ? -90 * Kural.Yumusak(0, .4f, 4 - P.dusT) : 0, 0, 0); ben.Kahraman(P.cls.ad, t, ref P.run, ref P.ph, P.mv, P.vur, dt); ben.Goster(!(P.inv > .5f && Mathf.Sin(t * 30) > .5f)); }
             foreach (var b in bot) { b.m.Yerlestir(b); b.m.Bot(b, dt); }
@@ -87,7 +89,7 @@ namespace Kut
             {
                 float o = e.tur.boy * (e.olu ? e.tur.spd > 0 ? 1 - Kural.Yumusak(1.9f, 2.4f, e.cik) : 1 - Kural.Yumusak(0, .45f, e.cik) : Kural.Yumusak(0, 1, e.born)); e.m.Yerlestir(e); if (e.tur.spd == 0) e.m.kok.localRotation = Quaternion.Euler(0, e.ph * 57.3f, 0); if (e.olu && e.tur.spd > 0) { float f = Kural.Yumusak(0, .3f, e.cik); e.m.kok.localRotation *= Quaternion.Euler(0, 0, 86 * f); e.m.kok.localPosition += Vector3.up * f * e.r * .45f; e.golge.gameObject.SetActive(false); } e.m.kok.localScale = new Vector3(o, o * (1 + e.hitT * 1.2f), o); e.m.Dusman(e, t, dt);
             }
-            fx.Ilerle(dt, kamera); ui.Ciz(dt);
+            IzCiz(t); fx.Ilerle(dt, kamera); ui.Ciz(dt);
         }
         readonly Canli vitrin = new();
     }
