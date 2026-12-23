@@ -23,6 +23,30 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _A:
+        m_Texture: {fileID: 2800000, guid: d88252e68792a4c61bdb5848915f2547, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _AN:
+        m_Texture: {fileID: 2800000, guid: e5ad47331a4384e0cae6f87a9fdb6944, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _B:
+        m_Texture: {fileID: 2800000, guid: 63cb512742a6285b2a1f2afc88189860, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BN:
+        m_Texture: {fileID: 2800000, guid: 36972a9d93bf7df708e3427adae6bede, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _D:
+        m_Texture: {fileID: 2800000, guid: f398ab9e69262616fbf9d3841c954442, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DN:
+        m_Texture: {fileID: 2800000, guid: 70fda8912787e8b6b92daefc6b01669c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Renk:
         m_Texture: {fileID: 2800000, guid: 65facc7e31484d193bbba5261a2cabc3, type: 3}
         m_Scale: {x: 1, y: 1}

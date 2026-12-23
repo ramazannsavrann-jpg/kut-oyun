@@ -16,7 +16,7 @@ Shader "KUT/Gok"
             half4 f(A i) : SV_Target
             {
                 float3 n = normalize(i.d); n.x = -n.x; float y = saturate(n.y);
-                float3 d = lerp(float3(1,.78,.5), float3(.98,.62,.42), smoothstep(0,.1,y)); d = lerp(d, float3(.42,.7,.72), smoothstep(.06,.3,y)); d = lerp(d, float3(.1,.4,.52), smoothstep(.28,.9,y));
+                float3 d = lerp(float3(.44,.5,.54), float3(.36,.46,.58), smoothstep(0,.2,y)); d = lerp(d, float3(.13,.24,.44), smoothstep(.15,.9,y));
                 float s = dot(n, normalize(float3(-.62,.34,-.75))); d += float3(1,.75,.4) * (smoothstep(.9975,.9985,s) * 5 + pow(max(s,0),24) * .4);
                 float3 k = lerp(float3(.62,.13,.07), float3(.2,.05,.13), smoothstep(0,.22,y)); k = lerp(k, float3(.035,.03,.1), smoothstep(.15,.62,y));
                 float2 q = float2(atan2(n.x,-n.z) * 60, n.y * 70), c = floor(q); float r = h(c); k += step(.965,r) * smoothstep(.22,0,length(frac(q)-.5)) * (.5 + .5 * sin(_Time.y * 2 + r * 90)) * smoothstep(.12,.4,y) * 2;

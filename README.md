@@ -45,7 +45,8 @@ Web denemesinden görüntü:
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
 - [x] Yürüme, kamera, dövüş, düşmanlar, botlar ve görevlerin Unity'ye taşınması
 - [x] Demirci, Karakoncolos, harita, görev izi ve uygulama içi güncelleme
-- [ ] Kuşam, son gece ve klan savaşının Unity'ye taşınması
+- [x] Gerçekçi modeller, çanta, kuşam, stat ve yetenekler
+- [ ] Son gece ve klan savaşının Unity'ye taşınması
 - [ ] Gerçek çok oyunculu sunucu
 
 Kaldığımız yer ve sıradaki işler: [HANDOFF.md](HANDOFF.md)
@@ -70,8 +71,8 @@ python3 -m http.server 8000
 
 Unity'de modelleri yeniden kurmak için üst menüden **KUT > Modelleri ve sahneyi kur** seçilir.
 
-Bütün modeller ve sesler koddan üretilir, hazır model kullanılmaz. Web sürümü çizim için [three.js](https://threejs.org) kütüphanesini (MIT) internetten yükler.
+Obanın yapıları ve sesler koddan üretilir. Karakterler, hareketler ve doğa dokuları hazır ücretsiz kaynaklardan gelir: [KAYNAKLAR.md](KAYNAKLAR.md). Web sürümü çizim için [three.js](https://threejs.org) kütüphanesini (MIT) internetten yükler.
 
 ## Haklar
 
-Kod, tasarım, karakterler ve görseller için tüm hakları saklıdır. İncelemek serbesttir; kopyalamak, yayımlamak veya ticari olarak kullanmak için izin gerekir. Unity şablon dosyaları kendi lisanslarına tabidir.
+`KAYNAKLAR.md` içinde sayılan modeller kendi lisanslarındadır. Bunlar dışındaki kod, tasarım ve görseller için tüm hakları saklıdır. İncelemek serbesttir; kopyalamak, yayımlamak veya ticari olarak kullanmak için izin gerekir. Unity şablon dosyaları kendi lisanslarına tabidir.

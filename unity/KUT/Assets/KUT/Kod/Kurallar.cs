@@ -5,7 +5,7 @@ namespace Kut
     /// Sınıflar, düşmanlar, görevler: web denemesindeki game.js ile aynı sayılar.
     public class Sinif { public string ad, model; public float hp, atk, menzil, hiz, s1, s2; public int yakin; public float boy = 1; }
     public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1; public Vector2Int akce; }
-    public class Alan { public string tur; public float x, z, r; public int n, lv; }
+    public class Alan { public string tur; public float x, z, r; public int n, lv; [NonSerialized] public int olen; }
     public class Gorev { public string yazi; public string[] tur; public int n; public bool demirci, av; public Func<Vector3?> yer; }
 
     public static class Kural
@@ -33,7 +33,7 @@ namespace Kut
         public static readonly int[] Sans = { 95, 90, 80, 70, 60, 50, 40, 30, 20 };
         static readonly int[] Kademe = { 1, 5, 10, 16, 23, 31 };
         public static int KademeOf(int lv) { int t = 0; for (int i = 0; i < Kademe.Length; i++) if (lv >= Kademe[i]) t = i; return t; }
-        public static int Gerek(int l) => Mathf.RoundToInt(52 * Mathf.Pow(l, 1.62f));
+        public static int Gerek(int l) => Mathf.RoundToInt(68 * Mathf.Pow(l, 1.7f));
         public static float Sar(float a) => Mathf.Atan2(Mathf.Sin(a), Mathf.Cos(a));
         public static float Yumusak(float a, float b, float v) { float t = Mathf.Clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
         public static float R(float a, float b) => UnityEngine.Random.Range(a, b);

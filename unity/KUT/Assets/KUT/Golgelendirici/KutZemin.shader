@@ -1,6 +1,6 @@
 Shader "KUT/Zemin"
 {
-    Properties { _Renk("Renk", 2D) = "white" {} _Metal("Metal parlaklığı", Range(0,1)) = 0 _Kenar("Kenar ışığı", Range(0,2)) = 0.5 _Isima("Çatlak ışıması", Range(0,1)) = 0 _Agac("Ağaç", Float) = 0 }
+    Properties { _Renk("Renk", 2D) = "white" {} _A("Çimen", 2D) = "white" {} [Normal] _AN("Çimen N", 2D) = "bump" {} _B("Toprak", 2D) = "white" {} [Normal] _BN("Toprak N", 2D) = "bump" {} _D("Kaya", 2D) = "white" {} [Normal] _DN("Kaya N", 2D) = "bump" {} _Metal("Metal parlaklığı", Range(0,1)) = 0 _Kenar("Kenar ışığı", Range(0,2)) = 0.5 _Isima("Çatlak ışıması", Range(0,1)) = 0 _Agac("Ağaç", Float) = 0 }
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
@@ -21,11 +21,17 @@ Shader "KUT/Zemin"
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
             #include "KutOrtak.hlsl"
-            TEXTURE2D(_Renk); SAMPLER(sampler_Renk); float4 _KutAlan;
+            TEXTURE2D(_Renk); SAMPLER(sampler_Renk); TEXTURE2D(_A); SAMPLER(sampler_A); TEXTURE2D(_AN); TEXTURE2D(_B); TEXTURE2D(_BN); TEXTURE2D(_D); TEXTURE2D(_DN); float4 _KutAlan;
             half4 yuz(Ara i, bool on : SV_IsFrontFace) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i); kes(i.w, i.pos);
-                float3 n = normalize(i.n) * (on || _Agac > .5 ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)), a = SAMPLE_TEXTURE2D(_Renk, sampler_Renk, (float2(-i.w.x, i.w.z) - _KutAlan.xy) * _KutAlan.zw).rgb; a *= .8 + .4 * SAMPLE_TEXTURE2D(_KutGurultu, sampler_KutGurultu, i.w.xz * .47).b;
+                float3 n = normalize(i.n) * (on ? 1 : -1), v = normalize(GetWorldSpaceViewDir(i.w)); float2 u = i.w.xz;
+                // eski boyama yalnız nerenin çimen nerenin toprak olduğunu söyler
+                half3 e = SAMPLE_TEXTURE2D(_Renk, sampler_Renk, (float2(-i.w.x, i.w.z) - _KutAlan.xy) * _KutAlan.zw).rgb; half yes = saturate((e.g - e.r * .86) * 9), sr = SAMPLE_TEXTURE2D(_KutGurultu, sampler_KutGurultu, u * .037).r;
+                half3 a0 = lerp(SAMPLE_TEXTURE2D(_A, sampler_A, u * .3).rgb, SAMPLE_TEXTURE2D(_A, sampler_A, u.yx * .083 + .37).rgb, .45) * half3(.62, .74, .5), b0 = SAMPLE_TEXTURE2D(_B, sampler_A, u * .34).rgb * half3(1.12, 1.08, 1.02), d0 = SAMPLE_TEXTURE2D(_D, sampler_A, u * .2).rgb * .8;
+                half tb = saturate((.5 - yes + (dot(b0, .33) - dot(a0, .33)) * 1.2 + (sr - .5) * .35) * 3 + .5), td = saturate((.8 - n.y + (dot(d0, .33) - .3) * .4) * 5);
+                half3 nt = lerp(lerp(UnpackNormal(SAMPLE_TEXTURE2D(_AN, sampler_A, u * .3)), UnpackNormal(SAMPLE_TEXTURE2D(_BN, sampler_A, u * .34)), tb), UnpackNormal(SAMPLE_TEXTURE2D(_DN, sampler_A, u * .2)), td); n = normalize(float3(n.x + nt.x, n.y, n.z + nt.y));
+                float3 a = lerp(lerp(a0, b0, tb), d0, td) * (.84 + .36 * sr);
                 float2 ekran = GetNormalizedScreenSpaceUV(i.pos); AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(ekran);
                 Light m = GetMainLight(TransformWorldToShadowCoord(i.w), i.w, half4(1,1,1,1));
                 half3 r = isik(m, n, v, a, _Metal) * ao.directAmbientOcclusion + SampleSH(n) * a * ao.indirectAmbientOcclusion;
@@ -39,7 +45,7 @@ Shader "KUT/Zemin"
                     r += isik(GetAdditionalLight(lightIndex, i.w, half4(1,1,1,1)), n, v, a, _Metal);
                 LIGHT_LOOP_END
                 #endif
-                float k = pow(1 - saturate(dot(n, v)), 3) * _Kenar * (.35 + .65 * saturate(n.y + .35));
+                float k = 0;
                 r += _KutKenarRenk.rgb * k + half3(5.2, 1.1, .16) * i.g.x * _Isima * _KutUyanis * (.75 + .25 * sin(_Time.y * 2));
                 return half4(MixFog(r, i.g.y), 1);
             }

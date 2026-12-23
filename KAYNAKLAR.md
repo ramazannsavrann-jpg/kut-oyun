@@ -1,0 +1,17 @@
+# Kullanılan hazır modeller
+
+Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
+
+| Oyunda | Asıl adı | Yapan | Lisans | Adres |
+|---|---|---|---|---|
+| Alp | Knight | piacenti | CC-BY 3.0 | https://opengameart.org/content/knight-2 |
+| Ocaklı | Dwarf - fixed | Beast | CC-BY 3.0 | https://opengameart.org/content/dwarf-fixed |
+| Kam | Rigged, textured mage | thecubber | CC-BY-SA 3.0 | https://opengameart.org/content/rigged-textured-mage |
+| Avcı | Rigged, textured elven archer | thecubber | CC-BY-SA 3.0 | https://opengameart.org/content/rigged-textured-elven-archer |
+| Karakoncolos | Troll Mauler | piacenti | CC-BY 3.0 | https://opengameart.org/content/troll-mauler |
+| Yonga | lava golem | gavlig | CC0 | https://opengameart.org/content/lava-golem |
+| Kurt | Wolf monsters animated | Danimal | CC-BY-SA 3.0 | https://opengameart.org/content/wolf-monsters-animated |
+| Dövüş hareketleri | Humanoid SoulsLike Animations | Gres | CC0 | https://opengameart.org/content/humanoid-soulslike-animations |
+| Zemin, kaya, ağaç, eşya | Poly Haven | Poly Haven | CC0 | https://polyhaven.com |
+
+Modeller telefon için sadeleştirildi, iskeletleri ortaklaştırıldı (`araclar/gercek/`). CC-BY-SA olanların değiştirilmiş hali aynı lisansla burada duruyor. Mağazaya çıkmadan önce CC-BY-SA modellerin durumu netleştirilmeli.
