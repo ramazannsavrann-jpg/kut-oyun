@@ -44,7 +44,8 @@ Web denemesinden görüntü:
 - [x] Telefonun dilinde açılma, ana dil İngilizce (`web-deneme/lang.js`)
 - [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
 - [x] Yürüme, kamera, dövüş, düşmanlar, botlar ve görevlerin Unity'ye taşınması
-- [ ] Demirci, kuşam, Karakoncolos, son gece ve klan savaşının Unity'ye taşınması
+- [x] Demirci, Karakoncolos, harita, görev izi ve uygulama içi güncelleme
+- [ ] Kuşam, son gece ve klan savaşının Unity'ye taşınması
 - [ ] Gerçek çok oyunculu sunucu
 
 Kaldığımız yer ve sıradaki işler: [HANDOFF.md](HANDOFF.md)

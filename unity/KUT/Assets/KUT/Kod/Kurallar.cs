@@ -6,7 +6,7 @@ namespace Kut
     public class Sinif { public string ad, model; public float hp, atk, menzil, hiz, s1, s2; public int yakin; public float boy = 1; }
     public class Tur { public string ad, model; public float hp, dmg, spd, r, xp, koz, h, boy = 1; public Vector2Int akce; }
     public class Alan { public string tur; public float x, z, r; public int n, lv; }
-    public class Gorev { public string yazi; public string[] tur; public int n; public Func<Vector3?> yer; }
+    public class Gorev { public string yazi; public string[] tur; public int n; public bool demirci, av; public Func<Vector3?> yer; }
 
     public static class Kural
     {
@@ -23,11 +23,14 @@ namespace Kut
             ["wolf"] = new() { ad = "wolf", model = "Kurt", hp = 30, dmg = 6, spd = 5, r = .7f, xp = 14, akce = new(9, 16), koz = .3f, h = 1.5f },
             ["boz"] = new() { ad = "boz", model = "Bozkurt", hp = 46, dmg = 9, spd = 5.6f, r = .75f, xp = 26, akce = new(16, 28), koz = .45f, h = 1.7f, boy = 1.18f },
             ["yonga"] = new() { ad = "yonga", model = "Yonga", hp = 52, dmg = 8, spd = 3.4f, r = .75f, xp = 21, akce = new(12, 22), koz = .5f, h = 1.8f },
+            ["konco"] = new() { ad = "konco", model = "Karakoncolos", hp = 1250, dmg = 24, spd = 3.6f, r = 1.3f, xp = 240, akce = new(200, 260), koz = 1, h = 3.1f },
             ["vein"] = new() { ad = "vein", model = "DevDamari", hp = 420, dmg = 0, spd = 0, r = 1.2f, xp = 34, akce = new(20, 30), koz = 1, h = 3 },
         };
         public static readonly Alan[] Alanlar = { new() { tur = "wolf", x = 0, z = -29, r = 8.5f, n = 9, lv = 1 }, new() { tur = "yonga", x = -29, z = 13, r = 10, n = 8, lv = 3 }, new() { tur = "yonga", x = 30, z = 17, r = 10, n = 8, lv = 4 }, new() { tur = "boz", x = 2, z = 31, r = 9.5f, n = 8, lv = 5 } };
         public static readonly Vector2[] Damarlar = { new(-8, -28), new(9, -30), new(-35, 8), new(-23, 20), new(35, 11), new(25, 24), new(13, 35) };
         public static readonly string[,] Botlar = { { "Borte", "alp" }, { "Tomris07", "avci" }, { "IronFist", "ocakli" }, { "Moonveil", "kam" }, { "Kursad34", "alp" }, { "Mistral", "avci" }, { "QuietArrow", "avci" }, { "SkyWolf", "ocakli" }, { "Asena", "kam" }, { "SaltyCoffee", "alp" }, { "Yamtar", "ocakli" }, { "NovaBlade", "kam" } };
+        public static readonly Vector2 Ors = new(6.9f, -3.5f), Durak = new(6.75f, -2.35f), Sifaci = new(-7.2f, 1.2f), In = new(-3, 41);
+        public static readonly int[] Sans = { 95, 90, 80, 70, 60, 50, 40, 30, 20 };
         static readonly int[] Kademe = { 1, 5, 10, 16, 23, 31 };
         public static int KademeOf(int lv) { int t = 0; for (int i = 0; i < Kademe.Length; i++) if (lv >= Kademe[i]) t = i; return t; }
         public static int Gerek(int l) => Mathf.RoundToInt(52 * Mathf.Pow(l, 1.62f));
@@ -43,7 +46,7 @@ namespace Kut
         static Dictionary<string, string[]> T; public static int Sec = -1;
         static void Yukle()
         {
-            if (T != null) return; T = new(); foreach (var s in Resources.Load<TextAsset>("yazilar").text.Split('\n')) { var p = s.TrimEnd('\r').Split('\t'); if (p.Length > 2) T[p[0]] = new[] { p[1], p[2] }; }
+            if (T != null) return; T = new(); foreach (var d in new[] { "yazilar", "yazilar2" }) foreach (var s in Resources.Load<TextAsset>(d).text.Split('\n')) { var p = s.TrimEnd('\r').Split('\t'); if (p.Length > 2) T[p[0]] = new[] { p[1], p[2] }; }
             if (Sec < 0) Sec = PlayerPrefs.GetInt("kut.dil", Application.systemLanguage == SystemLanguage.Turkish ? 1 : 0);
         }
         public static string Al(string k, params object[] v) { Yukle(); if (!T.TryGetValue(k, out var s)) return k; var o = s[Sec]; for (int i = 0; i + 1 < v.Length; i += 2) o = o.Replace("{" + v[i] + "}", v[i + 1].ToString()); return o; }

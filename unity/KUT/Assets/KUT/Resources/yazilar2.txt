@@ -1,0 +1,27 @@
+goTap	Tap: I will take you there	Dokun: seni götüreyim
+going	On the way… tap to stop	Gidiliyor… durmak için dokun
+contract.wolf	Hunt: 12 wolves	Av: 12 kurt
+contract.yonga	Hunt: 10 Shards	Av: 10 yonga
+contract.boz	Hunt: 12 Grey Wolves	Av: 12 bozkurt
+contract.vein	Hunt: 2 Giant's Veins	Av: 2 dev damarı
+place.camp	Camp	Oba
+place.smith	Smith	Demirci
+place.healer	Potions	İksirci
+place.wolf	Wolves	Kurtlar
+place.yonga	Shards	Yongalar
+place.boz	Grey Wolves	Bozkurtlar
+place.konco	Karakoncolos	Karakoncolos
+place.giant	The Giant	Dev
+mapTitle	Map	Harita
+mapQuest	The gold ring is your quest	Altın halka görev yerin
+close	Close	Kapat
+upNew	New version {v}	Yeni sürüm {v}
+upBtn	Update	Güncelle
+upDown	Downloading %{p}	İndiriliyor %{p}
+upReady	Install	Yükle
+upFail	Could not download, tap to retry	İndirilemedi, yeniden dene
+upSize	{m} MB. Your hero stays.	{m} MB. Kahramanın silinmez.
+ver	Version {v}, up to date	Sürüm {v}, güncel
+verNo	Version {v}	Sürüm {v}
+buy5	5 potions, {g} silver	5 iksir, {g} akçe
+next	Next: {q}	Sıradaki: {q}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="onbellek" path="guncel/" />
+    <external-cache-path name="disonbellek" path="guncel/" />
+</paths>

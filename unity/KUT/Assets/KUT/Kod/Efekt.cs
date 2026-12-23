@@ -6,14 +6,14 @@ namespace Kut
     public class Efekt
     {
         const int N = 360; struct Z { public Vector3 p, v; public float l, m; public Color c; }
-        readonly Z[] z = new Z[N]; int s; readonly Mesh ag; readonly Vector3[] P = new Vector3[N * 4]; readonly Color[] C = new Color[N * 4]; readonly Transform ust; readonly Material mat, golgeMat; readonly MaterialPropertyBlock mb = new(); static readonly int Gun = Shader.PropertyToID("_Gun");
+        readonly Z[] z = new Z[N]; int s; readonly Mesh ag; readonly Vector3[] P = new Vector3[N * 4]; readonly Color[] C = new Color[N * 4]; readonly Transform ust; readonly Material mat, golgeMat; Material izMat; readonly MaterialPropertyBlock mb = new(); static readonly int Gun = Shader.PropertyToID("_Gun");
         class Sekil { public GameObject g; public MeshRenderer r; public float t, d; public Action<Transform, float> f; public Func<float, float> a; public Color c; public Action son; }
         readonly List<Sekil> sk = new(); readonly Dictionary<string, Mesh> M = new(); readonly Dictionary<string, Stack<GameObject>> havuz = new();
         public Efekt(Transform ust, Material mat, Material golge)
         {
             this.ust = ust; this.mat = mat; golgeMat = golge; ag = new Mesh { name = "Kivilcim" }; ag.MarkDynamic(); var U = new Vector2[N * 4]; var T = new int[N * 6]; for (int i = 0; i < N; i++) { U[i * 4] = new(-1, -1); U[i * 4 + 1] = new(1, -1); U[i * 4 + 2] = new(1, 1); U[i * 4 + 3] = new(-1, 1); int k = i * 6, v = i * 4; T[k] = v; T[k + 1] = v + 1; T[k + 2] = v + 2; T[k + 3] = v; T[k + 4] = v + 2; T[k + 5] = v + 3; }
             ag.vertices = P; ag.uv = U; ag.colors = C; ag.triangles = T; ag.bounds = new Bounds(Vector3.zero, Vector3.one * 400); var g = new GameObject("Kivilcim"); g.transform.SetParent(ust, false); g.AddComponent<MeshFilter>().sharedMesh = ag; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = ShadowCastingMode.Off;
-            M["halka"] = Halka(.86f, 1, 40, 0, 6.2832f); M["disk"] = Halka(0, 1, 32, 0, 6.2832f); M["yay"] = Halka(.9f, 2.5f, 20, -1.15f, 2.3f); M["tur"] = Halka(1.1f, 3, 32, 0, 6.2832f); M["sutun"] = Sutun(); M["kure"] = Kure(); M["ok"] = Cubuk();
+            M["halka"] = Halka(.86f, 1, 40, 0, 6.2832f); M["disk"] = Halka(0, 1, 32, 0, 6.2832f); M["yay"] = Halka(.9f, 2.5f, 20, -1.15f, 2.3f); M["tur"] = Halka(1.1f, 3, 32, 0, 6.2832f); M["sutun"] = Sutun(); M["kure"] = Kure(); M["ok"] = Cubuk(); M["iz"] = Bitir(new() { new(0, 0, .9f), new(.85f, 0, -.1f), new(.85f, 0, -.65f), new(0, 0, .3f), new(-.85f, 0, -.65f), new(-.85f, 0, -.1f) }, new() { 0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5 });
         }
         static Mesh Bitir(List<Vector3> v, List<int> t) { var m = new Mesh(); m.SetVertices(v); m.SetTriangles(t, 0); var c = new Color[v.Count]; Array.Fill(c, Color.white); m.colors = c; m.uv = new Vector2[v.Count]; m.RecalculateBounds(); return m; }
         // yerde yatan halka dilimi; açı 0 ileri (+z) yönüdür
@@ -38,6 +38,7 @@ namespace Kut
             var sag = cam.transform.right; var yu = cam.transform.up; for (int i = 0; i < N; i++) { ref var o = ref z[i]; int k = i * 4; if (o.l <= 0) { P[k] = P[k + 1] = P[k + 2] = P[k + 3] = Vector3.zero; continue; } o.l -= dt; o.v.y -= 9 * dt; o.p += o.v * dt; float b = .13f * Mathf.Clamp01(o.l / o.m * 2), a = Mathf.Clamp01(o.l / o.m); var x = sag * b; var y = yu * b; P[k] = o.p - x - y; P[k + 1] = o.p + x - y; P[k + 2] = o.p + x + y; P[k + 3] = o.p - x + y; var c = o.c; c.a = a; C[k] = C[k + 1] = C[k + 2] = C[k + 3] = c; }
             ag.vertices = P; ag.colors = C; for (int i = sk.Count; i-- > 0;) { var k = sk[i]; k.t += dt; if (k.t >= k.d) { sk.RemoveAt(i); k.g.SetActive(false); if (!havuz.TryGetValue(k.g.name, out var h)) havuz[k.g.name] = h = new(); h.Push(k.g); k.son?.Invoke(); continue; } float q = k.t / k.d; k.f?.Invoke(k.g.transform, q); Boya(k, q); }
         }
+        public Transform IzOku() { var g = new GameObject("IzOku"); g.transform.SetParent(ust, false); g.AddComponent<MeshFilter>().sharedMesh = M["iz"]; var r = g.AddComponent<MeshRenderer>(); if (!izMat) { izMat = new Material(mat); izMat.SetFloat("_Son", 10); } r.sharedMaterial = izMat; r.shadowCastingMode = ShadowCastingMode.Off; mb.SetColor(Gun, new Color(1, .42f, .03f, .85f)); r.SetPropertyBlock(mb); g.SetActive(false); return g.transform; }
         public void Temizle() { for (int i = 0; i < N; i++) z[i].l = 0; foreach (var k in sk) { k.g.SetActive(false); if (!havuz.TryGetValue(k.g.name, out var h)) havuz[k.g.name] = h = new(); h.Push(k.g); } sk.Clear(); }
     }
 }

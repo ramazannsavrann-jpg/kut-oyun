@@ -50,9 +50,11 @@ Kahramanı "ortalama oyuncu" gibi oynayan yapay deneme ölçtü, gerçek oyuncu 
 
 Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yalnız mobil.** `web-deneme` kuralların kaynağı olarak kalır. Mac'e Unity kurulmayacak.
 
-**Unity'de olanlar:** yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt).
+**Gerçek telefonda ilk ölçüm (23 Aralık, 1080x2340, deneme 1):** 45-57 fps.
 
-**Unity'de henüz olmayanlar:** demirci ve basma, kuşam ve çanta, stat ve yetenek puanı, üçüncü yetenek, Karakoncolos, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
+**Unity'de olanlar:** uygulama içi güncelleme, demirci (üç vuruş, +9, kor), Karakoncolos, iksirci, yerde görev izi, büyük harita, ana görevlerden sonra dönen av görevleri, yenilenen harita (zemin dokusu, çimen, dere, dağlar), dört sınıf ve ikişer yetenek, atılma, iksir, kurt, bozkurt, yonga, dev damarı, 12 bot, 5 görev, göreve yürüme, takip kamerası, küçük harita, sesler, iki dil, kayıt, hız göstergesi (sol alt).
+
+**Unity'de henüz olmayanlar:** başka bölgeler, kuşam ve çanta, stat ve yetenek puanı, üçüncü yetenek, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |
 | --- | --- |
@@ -61,8 +63,11 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 | `araclar/unity.sh Aktar.Hepsi` | Sahneyi yeniden kurar (`Sahne/Oyun.unity`) |
 | `araclar/unity.sh OyunKur.Dene -cikti /tmp/kut` | Oyunu ekransız oynatır, görüntü alır |
 | `araclar/unity.sh OyunKur.Android` | APK çıkarır (`KUT_APK` yol, `KUT_NO` sürüm numarası) |
+| `araclar/yayinla.sh APK NO "tr not" "en not"` | APK'yı ve `surum.json` dosyasını `apk` dalına koyar, telefondaki oyun güncellemeyi görür |
 
-Konumlar kodda web yönündedir, çizerken x ters çevrilir (`Zemin.Yer`). Deneme sürümü hata ayıklama anahtarıyla imzalanır; anahtar değişirse telefondaki eski sürüm silinip yenisi kurulur.
+Konumlar kodda web yönündedir, çizerken x ters çevrilir (`Zemin.Yer`). **İmza anahtarı:** `~/.android/debug.keystore`. Güncellemenin eski sürümün üstüne kurulması için hep aynı anahtar gerekir (sertifika SHA-256 `66688033…1068`). Anahtar depoda yok, kullanıcıda `kut-deneme-anahtari.keystore` adıyla duruyor; yeni bir çalışma alanında ondan iste ve bu yola koy.
+
+Mağaza sürümünde `KUT_MAGAZA` tanımlanmalı ve `KutGuncelle.androidlib` çıkarılmalı: mağazalar kendi dışından güncellemeye izin vermez.
 
 ### 4. Sonra
 
