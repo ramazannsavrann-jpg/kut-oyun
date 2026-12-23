@@ -1,0 +1,20 @@
+from PIL import Image,ImageChops,ImageOps,ImageFilter; import os,glob
+os.makedirs('cikti/doku',exist_ok=True)
+def A(p,n,m='RGB'): return Image.open(p).convert(m).resize((n,n),Image.LANCZOS)
+def yaz(ad,ren,nor=None,met=None,puruz=None,ao=None,n=1024,mg=1,sg=1):
+    c=A(ren,n); 
+    if ao: c=ImageChops.multiply(c,ImageOps.autocontrast(A(ao,n,'L')).point(lambda v:90+v*165//255).convert('RGB'))
+    c.save(f'cikti/doku/{ad}_r.png')
+    if nor: A(nor,n).save(f'cikti/doku/{ad}_n.png')
+    M=A(met,n,'L').point(lambda v:min(255,int(v*mg))) if isinstance(met,str) else Image.new('L',(n,n),met or 0); S=(ImageOps.invert(A(puruz[1:],n,'L')) if puruz and puruz[0]=='-' else A(puruz,n,'L') if puruz else Image.new('L',(n,n),50)).point(lambda v:min(255,int(v*sg)))
+    Image.merge('RGBA',(M,M,M,S)).save(f'cikti/doku/{ad}_m.png')
+k='tex/knight/armor_default_'; yaz('alp',k+'color.png',k+'nmap.png',k+'metalness.png','-'+k+'rough.png')
+d='tex/dwarf/'; yaz('ocakli_zirh',d+'a_diff.png',d+'n002_2.png',d+'a_spec.png',d+'a_spec.png',d+'a_ao.png',mg=1.1,sg=.8); yaz('ocakli_beden',d+'b_diff.png',d+'b_normal.png',0,d+'b_spec.png',d+'b_ao.png',sg=.6); yaz('ocakli_bez',d+'c_diff.png',d+'c_normal.png',0,d+'c_spec.png',n=512,sg=.4); yaz('ocakli_deri',d+'leather_diffuse.png',d+'leather_normal.png',0,d+'leather_specular.png',d+'ao_leather.png',n=512,sg=.6)
+m='tex/mage/'; yaz('kam',m+'color.tga.png',m+'normal.tga.tga',0,m+'spec.tga.tga',sg=.6)
+e='tex/elf/'; yaz('avci',e+'low_all_diff.tga.tga',e+'low_all_normal.tga.tga',0,None,e+'all_ao.tga'); yaz('avci_bas',e+'low_head_color1.tga.tga',e+'low_head_normal_1k.tg.tga',0,e+'low_head_spec_1k.tga.tga',e+'low_head_ao_512px.tga.tga',n=512,sg=.5); yaz('avci_yay',e+'prop_dif.tga.tga',e+'prop_normal.tga.tga',0,e+'prop_spec.tga.tga',n=512,sg=.6); Image.open(e+'hair_diff_512px.tga.tga').convert('RGBA').save('cikti/doku/avci_sac_r.png')
+t='tex/troll/'; yaz('konco',t+'troll_baseTexBaked.png.png',t+'troll_normals.png.png',0,None,t+'troll_occlusion.png.png'); z=Image.open(t+'cloth uv.png.png').convert('RGBA').resize((512,512),Image.LANCZOS); yaz('konco_bez',t+'cloth uv.png.png',t+'cloth uv_NRM.png.png',0,None,n=512)
+z.save('cikti/doku/konco_bez_r.png')
+l='tex/lava/'; yaz('yonga',l+'diff.png',None,0,None); A(l+'golem_emit.png',1024).save('cikti/doku/yonga_i.png')
+h=sorted(glob.glob('cikti/doku/*_r.png'));W=Image.new('RGB',(260*7,260*((len(h)+6)//7)),'#a0a')
+for i,f in enumerate(h):W.paste(A(f,256),(i%7*260,i//7*260))
+W.save('dokular.jpg');print(h, Image.open(e+'hair_diff_512px.tga.tga').mode)
