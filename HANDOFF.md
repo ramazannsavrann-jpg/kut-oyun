@@ -24,41 +24,37 @@ Bütün sistemlerin listesi ve aşamalar: [YOL_HARITASI.md](YOL_HARITASI.md). Sa
 | --- | --- |
 | Kuşam, çanta, depo, güç ve yetenek puanı, uzmanlık, iksir, tılsım, otomatik av | Bitti, sınandı |
 | Mağaza (altın, premium, sezon, seviye fonu, kılık, yoldaş). Gerçek ödeme yok | Bitti |
-| 8'e 8 Damar Savaşı (`war.js`), skor, klan canları, işaret, toplanma, sonuç, şan ve unvan | Oynanıyor, **denge ayarı bitmedi** |
-| Botların yer tutma kuralı (`seats.js`) | Kural yazıldı ve sınandı, **oyuna bağlanmadı** |
+| 8'e 8 Damar Savaşı (`war.js`), skor, klan canları, işaret, toplanma, sonuç, şan ve unvan | Oynanıyor, denge ayarı yapıldı |
+| Botların yer tutma kuralı (`seats.js`) | Oba ve savaşa bağlandı, sınandı |
 | Unity projesi (`unity/KUT`) | Yalnız modeller ve köy sahnesi var |
 | Sunucu, hesap, gerçek oyuncular | Başlanmadı |
 
 ## Sıradaki işler
 
-### 1. `seats.js` dosyasını oyuna bağla
+### Biten: yerler, savaş dengesi, savaştan çıkma
 
-`seats(line)` yerleri tutar. `join(who, opt)`, `leave(id)`, `people(team)`, `bots(team)`, `short(team)` işlevleri var. Çizim içermez, sunucuda da aynı dosya kullanılacak.
+- **Yerler:** Oba 13, savaş 16 yerdir. İkisi de `seats.js` ile kurulur. Oyuncu gelince bir bot ayrılır, çıkınca yerine bot döner. Menüde "oyuncu gelsin" ve "oyuncu gitsin" deneme tuşları var; gelenler yapay deneme oyuncusudur, gerçek kişi değildir. Sınama: `python3 yerler.py`.
+- **Az oyunculu taraf:** Botları, eksik her oyuncu için %6 daha güçlü vurur (`war.js`, `force`).
+- **Savaştan çık:** Menüde, ödülsüz.
+- **Denge** (hedef %65-75 kazanma), her satır dört sınıfın toplamı:
 
-- **Oba:** `game.js` içindeki `begin()` 12 botu `NICK` listesinden kuruyor. Bunu 13 yerlik `seats([...])` ile kur (1 oyuncu, 12 bot). Oyuncu gelince bir bot ışıkla ayrılsın (`opt.rank` ile kahramana en uzak olan seçilsin), yeni kişi kapıdan girsin.
-- **Savaş:** `war.js` içindeki `start()` `LINE` ve `NAMES` ile iki klan kuruyor. Bunu `seats([takım0, takım1])` ile kur, kahraman takım 0'a girsin. Savaş sürerken gelen oyuncu bir botun yerini alsın ve kendi üssünden başlasın.
-- **Denge:** Az oyunculu tarafın botları biraz daha güçlü olsun, `short(team)` bunun sayısını verir.
-- **Deneme tuşu:** Menüye "oyuncu gelsin" ve "oyuncu gitsin" koy, kullanıcı kuralı gözüyle görebilsin. Üstüne "13 yer: 1 oyuncu, 12 bot" yazısı koy.
-- **Dürüstlük:** Botların adının yanında "bot" yazısı var. Kaldırma, kaldırmak isterse önce oyuncuyu yanıltma ve mağaza kuralı riskini anlat.
+| Denemede verilen seviye | Savaş | Kazanma | Ortalama süre |
+| --- | --- | --- | --- |
+| +1 | 48 | %73 | 150 sn |
+| +12 | 80 | %65 | 146 sn |
+| +24 | 80 | %69 | 140 sn |
 
-### 2. Savaşın dengesini bitir
+Kahramanı "ortalama oyuncu" gibi oynayan yapay deneme ölçtü, gerçek oyuncu değil. Ocaklı +24 seviyede zayıf kaldı (7/20). Ayar yerleri: `war.js` içinde `EDGE`, `game.js` içinde `WAR.A.M * .037` satırındaki sınıf çarpanları.
 
-`cd araclar && python3 savas.py alp,kam,avci,ocakli 20 auto 12`
+### Sıradaki: Unity'de telefon sürümü
 
-Hedef: ortalama oyuncu ilk savaşlarda yaklaşık %65-75 kazansın, savaş 2,5-3,5 dakika sürsün. Bugünkü ölçüm:
+Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yalnız mobil.** `web-deneme` kuralların kaynağı olarak kalır.
 
-| Durum | Kazanma | Süre |
-| --- | --- | --- |
-| 12 seviye sonrası, dört sınıf, 20'şer savaş | 17-20 / 20 | 118-140 sn |
-| 1 seviye sonrası, Alp ve Avcı, 12'şer savaş | 12 / 12 | 125-129 sn |
-| 24 seviye sonrası, dört sınıf, 12'şer savaş | 10-12 / 12 | 91-132 sn |
-| Kahraman hiç oynamazsa (önceki ayarda) | 0 / 14 | |
+1. **Harita eski.** `unity/aktarim` ve `Koy.unity`, doğa yenilenmeden önceki dünyadan alınmış. Zemin yükseklikleri ve ağaçlar bugünkü `world.js` ile tutmuyor. Önce yeni zemin, çimen, dere ve dağlar aktarılmalı.
+2. Yürüme, kamera, dokunmatik tuşlar, dövüş ve düşmanlar.
+3. Android derlemesi ve gerçek telefonda hız ölçümü.
 
-Ayar yerleri: `war.js` içinde `skill: R(.88, 1.12) * (team ? 1.02 + .035 * titleOf(...) : 1)` düşmanın gücü, `game.js` içinde `WAR.A.M * .037` kahramanın hasarı, `war.js` `tick` içinde `.42 + .07 * ...` çember puanı. Düşman gücüne kahramanın seviyesine göre küçük bir artış da ekle, çünkü yüksek seviyede savaş fazla kolay.
-
-### 3. Savaştan çıkma
-
-`leaveWar` yazısı iki dilde hazır ama tuşu yok. Menüye savaş sırasında "Savaştan çık" ekle (`warLeave()`, ödülsüz). Şimdilik yalnız kahraman seçimine dönülebiliyor, o yol çalışıyor. Çıkınca `G.cam.d` 7.6'ya dönmeli.
+Unity 6000.3.31f1 Linux'ta ekransız çalışıyor: `xvfb-run Unity -batchmode -quit -projectPath unity/KUT -executeMethod Kut.Duzenleyici.Aktar.Cek` görüntüleri üretiyor. Mac'e Unity kurulmayacak.
 
 ### 4. Sonra
 
@@ -119,6 +115,7 @@ Playwright (Python) ve Chrome gerekir. `three` paketi `araclar` içinde `npm i t
 | `cizim_yuku.py` | Oba ve savaşın çizim yükü |
 | `denge.py` | Baştan sona birkaç dünya oynatır |
 | `islev.py` | 14 işlev denetimi |
+| `yerler.py` | Oyuncu gelince botun ayrılmasını oyunun içinde sınar |
 | `dus_kurali.py` | Av bölgelerinde bot sayısını ve yalnız kalma süresini benzetir |
 | `sunucu_yuku.mjs` | Dünyanın kaba işlemci ve veri yükünü ölçer |
 | `koltuk.mjs` | Yer kuralını 80.000 giriş çıkışla sınar (son sonuç: hata 0) |
