@@ -85,3 +85,31 @@ vibOff	Vibration: off	Titreşim: kapalı
 cam.0	Camera: from above	Kamera: tepeden
 cam.1	Camera: behind you	Kamera: arkadan
 cam.2	Camera: low and close	Kamera: alçak ve yakın
+role.alp	Vanguard	Öncü
+role.kam	Healer	Şifacı
+role.avci	Marksman	Nişancı
+role.ocakli	Breaker	Kırıcı
+about.alp	Stands in front. Takes the least damage and pulls monsters onto himself, so the others stay safe. Shield Bash draws everything around you.	Önde durur. En az hasarı o alır, yaratıkları üstüne çeker, arkadaşlarını korur. Kalkan Darbesi çevredeki herkesi sana döndürür.
+about.kam	Stays behind and keeps the team alive. Heals herself and everyone near her, strikes from range with spirits.	Arkada durur, takımı ayakta tutar. Kendini ve yanındakileri iyileştirir, uzaktan ruhlarla vurur.
+about.avci	Stays far behind. Hits much harder from a distance, but falls quickly if monsters reach him.	En arkada durur. Uzaktan çok daha sert vurur ama canı azdır, yaratık dibine gelirse zorlanır.
+about.ocakli	Fights beside the vanguard. Slow, heavy hammer: breaks stone creatures and big bosses faster than anyone.	Öncünün yanında dövüşür. Ağır çekiçle taş yaratıkları ve büyük düşmanları herkesten hızlı kırar.
+lockAsk	You choose once. From now on you will always play as {n}. Your level and items stay with this character.	Bu seçim bir kez yapılır. Bundan sonra hep {n} olarak oynayacaksın. Seviyen ve eşyaların bu karakterde kalır.
+lockYes	Yes, this one	Evet, bu
+lockNo	Let me look again	Bir daha bakayım
+contGame	Continue	Devam et
+toSelect	Main screen	Ana ekrana dön
+teamOn	Team: on	Takım: açık
+teamOff	Team: off	Takım: kapalı
+mateDown	{n} fell, back in a moment	{n} düştü, birazdan kalkar
+mateBack	Back in {s} s	{s} sn sonra kalkar
+growBtn	Grow stronger: +{n} power	Güçlen: +{n} güç
+grown	+{n} power	+{n} güç kazandın
+hpArmor	{h}  ·  armour {z}	{h}  ·  zırh {z}
+mob.solucan	Worm	Solucan
+mob.yavru	Wolf Cub	Kurt Yavrusu
+chief.solucan	Great Worm	Koca Solucan
+chief.yavru	Fierce Cub	Azgın Yavru
+place.solucan	Worms	Solucanlar
+place.yavru	Wolf Cubs	Yavrular
+s.0	Kill 5 worms beside the camp	Obanın yanındaki 5 solucanı öldür
+s.1	Hunt 6 wolf cubs	6 kurt yavrusu avla

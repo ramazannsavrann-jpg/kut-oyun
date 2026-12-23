@@ -64,6 +64,8 @@ namespace Kut.Duzenleyici
                 foreach (var r in g.GetComponentsInChildren<SkinnedMeshRenderer>()) { r.quality = SkinQuality.Bone2; r.updateWhenOffscreen = false; if (hf) r.sharedMaterials = r.sharedMaterials.Select(m => AssetDatabase.LoadAllAssetsAtPath(K + "Hazir/" + ad[..^1] + ".prefab").OfType<SkinnedMeshRenderer>().SelectMany(q => q.sharedMaterials).First(q => q.GetTexture("_BaseMap") == m.GetTexture("_BaseMap") && q.GetColor("_BaseColor") == m.GetColor("_BaseColor"))).ToArray(); var b = r.localBounds; b.Expand(1.2f); r.localBounds = b; foreach (var m in r.sharedMaterials.Distinct()) if (!AssetDatabase.Contains(m)) { AssetDatabase.CreateAsset(m, AssetDatabase.GenerateUniqueAssetPath(K + "Hazir/" + ad + ".mat")); } }
                 parca[ad] = PrefabUtility.SaveAsPrefabAsset(ust, K + "Hazir/" + ad + ".prefab"); UnityEngine.Object.DestroyImmediate(ust);
             }
+            // solucan: iskeletsiz, hareketi kodda
+            { var ust = new GameObject("Solucan"); var gv = Lit("solucan_r.png", "solucan_n.png", null, .62f); var ds = Lit(null, null, null, .5f, 0, new Color(.85f, .8f, .66f)); AssetDatabase.CreateAsset(gv, K + "Hazir/Solucan.mat"); AssetDatabase.CreateAsset(ds, K + "Hazir/SolucanDis.mat"); var g = Koy("Cevre/solucan.fbx", Vector3.zero, 0, 1, n => n.StartsWith("dis") ? ds : gv); g.transform.SetParent(ust.transform, true); parca["Solucan"] = PrefabUtility.SaveAsPrefabAsset(ust, K + "Hazir/Solucan.prefab"); UnityEngine.Object.DestroyImmediate(ust); }
         }
         /// Eski ağaçların yerine çam
         public static void Camlar(System.Collections.Generic.List<(Matrix4x4 m, int n)> yer)
