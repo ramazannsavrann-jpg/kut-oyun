@@ -6,6 +6,8 @@ Bu notu okuyan Claude: işe buradan devam et. Son güncelleme 23 Aralık 2026. K
 
 Metin2 ve Knight Online tarzında, tasarımı bize özgü, **yalnız telefon için** çok oyunculu rol yapma oyunu. Ana dil İngilizce, Türkçe de duruyor, telefonun dilinde açılıyor. Önce App Store, sonra Android. Oyun bir bütün olarak bitmeden mağazaya gönderilmeyecek.
 
+Bütün sistemlerin listesi ve aşamalar: [YOL_HARITASI.md](YOL_HARITASI.md). Satış planı herkese açık depoya konmadı, kullanıcıdaki `KUT sistem listesi ve yol haritasi.md` dosyasında duruyor; gerekince ondan iste.
+
 ## Kullanıcının kararları
 
 - Premium üyelik ve koruma tılsımı (haftada en çok 5) satılır. Silah, + seviyesi ve basma şansı satılmaz.
@@ -78,6 +80,8 @@ Kullanıcının karar vereceği iki konu var: iki tarafın adı (öneri: Uyutanl
 | `shop.js` | Mağaza, premium, sezon |
 | `lang.js` | İngilizce ve Türkçe yazılar, ikisi hep aynı sayıda olmalı |
 | `heroes.js`, `mobs.js`, `world.js`, `nature.js`, `kit.js`, `sfx.js` | Karakterler, yaratıklar, dünya, doğa, model araçları, ses |
+
+Oynanabilir sayfa ilk hesaptaki özel bir artifact'ta duruyor, diğer hesaptan güncellenemez. Yeni hesapta `web-deneme` içindeki 14 dosyayla yeni bir artifact oluştur ve kullanıcıya onun bağlantısını ver.
 
 ## Sınama
 
