@@ -1,0 +1,58 @@
+# KUT
+
+Uyuyan bir devin sırtına kurulmuş obada geçen, telefon ve bilgisayar için çok oyunculu rol yapma oyunu. Çalışma adı KUT'tur, oyun geliştirme aşamasındadır.
+
+![Son gece](gorseller/son-gece.jpg)
+
+## Fikir
+
+- **Dünya altı hafta yaşar.** Herkes aynı gece sıfırdan başlar.
+- **Harita uyuyan bir devin sırtıdır.** Dev damarlarını kırdıkça köz toplarsın, ama devi de uyandırırsın.
+- **Son gece dev uyanır.** Bütün oba ona karşı savaşır, en çok katkı verenin adı sonraki dünyada köye verilir.
+- **Demirci meydandadır.** Silah yanınca yok olmaz, közü yeni silaha geçer.
+- **Güç satılmaz.**
+
+## Sınıflar
+
+| Sınıf | Rol |
+| --- | --- |
+| Alp | Kılıç ve kalkan, öncü savaşçı |
+| Kam | Davul ve ruhlar, iyileştirici |
+| Avcı | Yay ve doğan, uzaktan vurur |
+| Ocaklı | Örs çekici, savaşan demirci |
+
+![Dört sınıf](gorseller/dort-sinif.jpg)
+
+## Durum
+
+- [x] Karakter ve dünya çizimi (`web-cizim`)
+- [x] Tarayıcıda oynanan tek kişilik deneme, yapay oyuncularla (`web-deneme`)
+- [x] Modellerin ve köyün Unity'ye taşınması (`unity/KUT`)
+- [ ] Yürüme, savaş ve demircinin Unity'ye taşınması
+- [ ] Gerçek çok oyunculu sunucu
+
+## Klasörler
+
+| Klasör | İçerik |
+| --- | --- |
+| `unity/KUT` | Unity 6000.3.31f1 projesi (URP). Sahne: `Assets/KUT/Sahne/Koy.unity` |
+| `unity/aktarim` | Web denemesinden Unity'ye aktarılan model verisi |
+| `web-deneme` | Oynanabilir deneme. Derleme gerekmez, bir yerel sunucuyla açılır |
+| `web-cizim` | Karakter ve dünya görüntüleyici |
+| `araclar` | Otomatik oynatma sınaması ve model aktarımı |
+
+### Çalıştırma
+
+```bash
+cd web-deneme
+python3 -m http.server 8000
+# tarayıcıda http://localhost:8000
+```
+
+Unity'de modelleri yeniden kurmak için üst menüden **KUT > Modelleri ve sahneyi kur** seçilir.
+
+Bütün modeller ve sesler koddan üretilir, hazır model kullanılmaz. Web sürümü çizim için [three.js](https://threejs.org) kütüphanesini (MIT) internetten yükler.
+
+## Haklar
+
+Kod, tasarım, karakterler ve görseller için tüm hakları saklıdır. İncelemek serbesttir; kopyalamak, yayımlamak veya ticari olarak kullanmak için izin gerekir. Unity şablon dosyaları kendi lisanslarına tabidir.

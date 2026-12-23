@@ -1,0 +1,22 @@
+# Unity'nin kendi ürettiği klasörler
+unity/KUT/[Ll]ibrary/
+unity/KUT/[Tt]emp/
+unity/KUT/[Oo]bj/
+unity/KUT/[Bb]uild/
+unity/KUT/[Bb]uilds/
+unity/KUT/[Ll]ogs/
+unity/KUT/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.slnx
+*.apk
+*.aab
+*.keystore
+*.jks
+# Araçlar
+node_modules/
+__pycache__/
+package-lock.json
+araclar/package.json
+.env*
+.DS_Store

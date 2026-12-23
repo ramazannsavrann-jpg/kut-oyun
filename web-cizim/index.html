@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>KUT karakter ve dünya</title>
+<meta name="claude:search" content="KUT adlı çok oyunculu rol yapma oyununun ilk karakter ve ortam çizimi. Uyuyan bir devin sırtına kurulmuş oba üç boyutlu gezilir; Alp, Kam, Avcı, Ocaklı sınıfları ve Karakoncolos yakından incelenir. Bir düğme devi uyandırır ve sahneyi son geceye çevirir. Oyun konsept çizimi, karakter tasarımı, MMORPG sanat taslağı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Tek palet: dut moru gece, köz turuncusu, kilim kırmızısı, çini turkuazı */
+:root{color-scheme:dark;--bg:#2a1a24;--pan:#33202b;--ink:#f6e9d2;--dim:#d3bfae;--red:#b3372b;--turq:#1f8a86;--gold:#e0a63c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 "Alegreya Sans","Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2{font-family:Grenze,Georgia,serif;margin:0;line-height:1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;overflow:hidden;background:linear-gradient(#5d8d96,#f2b783 62%,#8b7a45)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.top{position:absolute;inset:0 0 auto;padding:12px 16px 46px;background:linear-gradient(#2a1a24b8,#2a1a2400);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+h1{font-size:46px;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 14px #2a1a24aa}
+h1 small{display:block;font:500 15px/1.3 "Alegreya Sans",sans-serif;letter-spacing:0;margin-top:2px}
+#wake{pointer-events:auto;background:var(--red);padding:0 16px;border-radius:4px;font-weight:700;box-shadow:0 3px 0 #741f18;white-space:nowrap}
+#wake:active{transform:translateY(2px);box-shadow:0 1px 0 #741f18}
+#msg{position:absolute;left:16px;right:16px;bottom:16px;margin:0;font-weight:700;text-shadow:0 1px 8px #2a1a24}
+</style>
+<main>
+<section id="stage" aria-label="Üç boyutlu sahne: sürükleyince döner, iki parmakla yakınlaşır">
+  <div class="top"><h1>KUT<small>Karakter ve dünya, ilk taslak</small></h1><button id="wake" type="button">Devi uyandır</button></div>
+  <p id="msg" role="status">Dünya kuruluyor…</p>
+</section>
+<style>
+.pan{background:var(--pan);position:relative;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.kil{display:block;width:100%;height:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:0 14px;border-radius:4px;background:#46303c;font-weight:700}
+nav button[aria-pressed=true]{background:var(--gold);color:#2a1a24}
+.txt{padding:12px 16px 4px;min-height:158px}
+h2{font-size:32px;font-weight:700}
+h2 span{font:500 17px/1 "Alegreya Sans",sans-serif;color:var(--gold);margin-left:8px;white-space:nowrap}
+.txt p{margin:7px 0 0;max-width:62ch;color:var(--ink)}
+@media(min-width:760px){.pan{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;padding-inline:max(16px,3vw)}.kil{grid-column:1/-1;margin-inline:calc(-1*max(16px,3vw));width:calc(100% + 2*max(16px,3vw));max-width:none}nav{flex-wrap:wrap;width:340px;padding:18px 0 0;align-content:flex-start}.txt{padding:18px 0 8px}h1{font-size:60px}}
+</style>
+<section class="pan">
+  <svg class="kil" aria-hidden="true"><defs><pattern id="k" width="42" height="14" patternUnits="userSpaceOnUse"><path fill="#b3372b" d="M0 0h42v14H0z"/><path fill="#1f8a86" d="M0 14 10.500 3 21 14z"/><path fill="#e0a63c" d="M31.500 1l6 6-6 6-6-6z"/><path fill="#f6e9d2" d="M31.500 4.500 34 7l-2.500 2.500L29 7z"/><path fill="#33202b" d="M0 12.500h42V14H0z"/></pattern></defs><rect width="100%" height="14" fill="url(#k)"/></svg>
+  <nav id="tabs" aria-label="Görünüm"></nav>
+  <div class="txt" aria-live="polite"><h2 id="ad">Devin sırtı</h2><p id="acik">Oba, yüzyıllardır uyuyan Tepegöz'ün omzuna kurulu. Altı hafta onun üstünde yaşarsın. Son gece göz açılır.</p></div>
+</section>
+</main>
+<script type="module">
+const $ = i => document.getElementById(i), msg = $('msg');
+const VIEWS = {
+  dunya: ['Dünya', 'Devin sırtı', '', "Oba, yüzyıllardır uyuyan Tepegöz'ün omzuna kurulu. Altı hafta onun üstünde yaşarsın. Son gece göz açılır."],
+  kadro: ['Kadro', 'Dört sınıf', '', 'Her sınıf uzaktan gölgesiyle tanınır: kalkan, geyik boynuzu, doğan, sırttaki ocak. Küçük telefon ekranında bu ayrım önemli.'],
+  alp: ['Alp', 'Alp', 'öncü savaşçı', 'Pul zırh, sivri tolga, eğri kılıç. Kalabalığın önünde durur ve hattı tutar. Kalkanındaki renkler loncasını gösterir.'],
+  kam: ['Kam', 'Kam', 'davulcu şaman', 'Davulun ritmiyle iyileştirir, ruhları düşmanın üstüne salar. Geyik boynuzlu başlık, tunç aynalar ve adak şeritleri taşır.'],
+  avci: ['Avcı', 'Avcı', 'okçu ve doğanı', 'Uzaktan vurur. Doğanı haritada pusuyu önceden görür, işaretlediği hedefi bütün lonca görür.'],
+  ocakli: ['Ocaklı', 'Ocaklı', 'savaşan demirci', 'Sırtında yanan ocak, omzunda örs çekici. Savaşırken arkadaşının silahını tavlar, meydandaki demircide de + basar.'],
+  konco: ['Karakoncolos', 'Karakoncolos', 'yol kesen', "Halk anlatısındaki kış yaratığı. Önüne çıkar, soru sorar; cevabında “kara” geçmezse çarpar. Oyunda da cevabı yazman gerekir."]
+};
+$('tabs').innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button type="button" id="t-${k}" data-v="${k}" aria-pressed="${k === 'dunya'}">${v[0]}</button>`).join('');
+let view = 'dunya', go = () => {};
+const pick = k => { view = VIEWS[k] ? k : 'dunya'; const v = VIEWS[view]; $('ad').textContent = v[1]; if (v[2]) { const s = document.createElement('span'); s.textContent = v[2]; $('ad').append(' ', s) } $('acik').textContent = v[3]; for (const b of $('tabs').children) { const on = b.dataset.v === view; b.setAttribute('aria-pressed', on); if (on) $('tabs').scrollTo({ left: b.offsetLeft - 60, behavior: 'smooth' }) } go() };
+$('tabs').onclick = e => { const k = e.target.dataset?.v; if (k) { history.replaceState(null, '', '#' + k); pick(k) } };
+addEventListener('hashchange', () => pick(location.hash.slice(1)));
+
+try {
+  const { T, V, U, clamp, lerp } = await import('./kit.js'), H = await import('./heroes.js'), { world, height } = await import('./world.js');
+  await new Promise(r => setTimeout(r, 30));
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, stage = $('stage'), rd = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.NeutralToneMapping; rd.toneMappingExposure = 1.06; stage.prepend(rd.domElement);
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 500); sc.fog = new T.FogExp2('#edb48f', .0088);
+  const hemi = new T.HemisphereLight('#ffe9cf', '#6d6a4a', 1.25), sun = new T.DirectionalLight('#ffd29a', 2.9), back = new T.DirectionalLight('#8fd0d8', .9), red = new T.DirectionalLight('#ff5a1f', 0);
+  sun.position.set(-15, 14, 13); sun.target.position.set(0, 0, -2); back.position.set(15, 8, -16); red.position.set(0, 14, -40); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 17, bottom: -15, near: 1, far: 60 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sc.add(hemi, sun, sun.target, back, red);
+  const W = world(); sc.add(W.W);
+  const cast = { alp: [H.alp(), -.78, 3.15, .12], kam: [H.kam(), -2.5, 2.5, .3], avci: [H.avci(), 2.35, 2.75, -.3], ocakli: [H.ocakli(), .85, 2.75, -.1], konco: [H.karakoncolos(), 5.6, .6, -.5] };
+  for (const k in cast) { const [c, x, z, r] = cast[k]; c.g.position.set(x, k === 'konco' ? 0 : .22, z); c.g.rotation.y = r; if (k === 'ocakli') c.g.scale.setScalar(1.06); sc.add(c.g) }
+  // kamera: hedef, görülecek yükseklik ve genişlik, açı
+  const Cm = { dunya: [0, 5.15, -8, 18.5, 11.5, .0, -.035], kadro: [0, 1.32, 2.6, 2.9, 6.5, .0, .05], alp: [-.86, 1.3, 3.15, 2.75, 2.55, .3, .03], kam: [-2.5, 1.45, 2.5, 3.1, 2.4, .42, .03], avci: [2.35, 1.22, 2.75, 2.6, 2.1, -.42, .03], ocakli: [.85, 1.32, 2.75, 2.85, 2.3, -.32, .03], konco: [5.6, 1.35, .6, 3.0, 2.9, -.3, .03] };
+  const cur = { t: V(0, 5.6, -8), d: 30, a: 0, e: 0 }, to = { t: V(0, 0, 0), d: 1, a: 0, e: 0 }; let ua = 0, ue = 0, uz = 1, w = 0, wt = 0, jump = true;
+  const aim = () => { const c = Cm[view], tn = Math.tan(cam.fov * Math.PI / 360), d = Math.max(c[3] / 2 / tn, c[4] / 2 / tn / cam.aspect); to.t.set(c[0], view === 'dunya' ? c[1] : Math.max(c[1], .1 + d * tn * .72), c[2]); to.d = d; for (const k in cast) cast[k][0].g.visible = view === 'dunya' || view === 'kadro' || view === k; to.a = c[5]; to.e = c[6] };
+  go = () => { ua = ue = 0; uz = 1; aim(); if (calm) jump = true };
+  const size = () => { const r = stage.getBoundingClientRect(); if (!r.width) return; rd.setPixelRatio(Math.min(devicePixelRatio, dpr)); rd.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); aim() };
+  let dpr = 1.8; const ro = new ResizeObserver(size); ro.observe(stage); size();
+  const P = new Map(); let pin = 0, cv = rd.domElement;
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); pin = 0 };
+  cv.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; if (P.size === 1) { ua -= (e.clientX - o[0]) * .0085; if (view === 'dunya' || view === 'kadro') ua = clamp(ua, -.7, .7); ue = clamp(ue + (e.clientY - o[1]) * .005, -.12, .7) } P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { const [a, b] = [...P.values()], l = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) uz = clamp(uz * pin / l, .42, 1.5); pin = l } };
+  cv.onpointerup = cv.onpointercancel = e => { P.delete(e.pointerId); pin = 0 };
+  cv.addEventListener('wheel', e => { e.preventDefault(); uz = clamp(uz * Math.exp(e.deltaY * .001), .42, 1.5) }, { passive: false });
+  $('wake').onclick = () => { wt = wt ? 0 : 1; $('wake').textContent = wt ? 'Devi uyut' : 'Devi uyandır'; if (wt && view !== 'dunya') { history.replaceState(null, '', '#dunya'); pick('dunya') } if (calm) w = wt };
+  const c0 = { fog: new T.Color('#edb48f'), sky: new T.Color('#ffe9cf'), gr: new T.Color('#6d6a4a'), sun: new T.Color('#ffd29a'), rim: new T.Color('#ffd9a8'), cl: new T.Color('#ffe3c4') }, c1 = { fog: new T.Color('#3a1522'), sky: new T.Color('#7a68a8'), gr: new T.Color('#5a2a2c'), sun: new T.Color('#a9a4f0'), rim: new T.Color('#ff6a2a'), cl: new T.Color('#4a1c28') };
+  let time = 0, last = 0, slow = 0, fr = 0;
+  const frame = dt => {
+    time += dt; w = clamp(w + Math.sign(wt - w) * Math.min(Math.abs(wt - w), dt / 3.6)); const s = w * w * (3 - 2 * w), t = calm ? 1.2 : time;
+    U.wake.value = s; U.time.value = t; sc.fog.color.lerpColors(c0.fog, c1.fog, s); sc.fog.density = lerp(.0088, .008, s); hemi.color.lerpColors(c0.sky, c1.sky, s); hemi.groundColor.lerpColors(c0.gr, c1.gr, s); hemi.intensity = lerp(1.3, 1.9, s); sun.color.lerpColors(c0.sun, c1.sun, s); sun.intensity = lerp(3.1, 2.3, s); back.intensity = .9 * (1 - s); red.intensity = 1.5 * s; U.rim.value.lerpColors(c0.rim, c1.rim, s); U.rimK.value = lerp(.5, 1.05, s); W.clouds.color.lerpColors(c0.cl, c1.cl, s);
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.4); jump = false; cur.t.lerp(to.t, k); cur.d = lerp(cur.d, to.d * uz, k); const solo = view !== 'dunya' && view !== 'kadro'; for (const n in cast) { const c = cast[n]; c[4] = lerp(c[4] || 0, solo && n === view ? -ua : 0, k); c[0].g.rotation.y = c[3] + c[4] } cur.a = lerp(cur.a, to.a + (solo ? 0 : ua) + (calm ? 0 : Math.sin(time * .22) * .045), k); cur.e = lerp(cur.e, clamp(to.e + ue, -.06, 1.1), k);
+    const ce = Math.cos(cur.e), sh = w > .02 && w < .98 && !calm ? .07 * Math.sin(w * 3.14) : 0; cam.position.set(cur.t.x + Math.sin(cur.a) * ce * cur.d + Math.sin(time * 47) * sh, cur.t.y + Math.sin(cur.e) * cur.d + Math.sin(time * 61) * sh, cur.t.z + Math.cos(cur.a) * ce * cur.d); cam.position.y = Math.max(cam.position.y, height(cam.position.x, cam.position.z) + .7); cam.lookAt(cur.t);
+    for (const n in cast) cast[n][0].tick(t); W.tick(t, s); W.gi.set(s, t, [Math.sin(t * .5) * .6 - clamp(cam.position.x / 20, -1, 1) * -.5, -.6]); rd.render(sc, cam);
+  };
+  const loop = n => { requestAnimationFrame(loop); if (document.hidden || window.__hold) return; const dt = Math.min(.05, (n - last) / 1000 || .016); if (n - last > 38) slow++; else slow = Math.max(0, slow - .5); last = n; if (slow > 25 && dpr > 1) { dpr = Math.max(1, dpr - .35); slow = 0; size() } if (++fr % 2) rd.shadowMap.autoUpdate = true; else rd.shadowMap.autoUpdate = false; frame(dt) };
+  window.kut = { frame, rd, snap: () => { jump = true }, wake: v => { w = wt = v } };
+  msg.textContent = ''; if (location.hash) pick(location.hash.slice(1)); else go(); jump = true; requestAnimationFrame(loop);
+} catch (e) { console.error(e); msg.textContent = 'Üç boyutlu sahne bu tarayıcıda açılamadı. Sayfayı Chrome veya Safari ile yeniden aç.' }
+</script>
+</body>
+</html>
