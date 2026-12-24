@@ -60,6 +60,8 @@ namespace Kut
         }
         // uzaktakiler ve kalabalık iki karede bir işlenir
         bool Sira(ref float dt) { if (an == null || !acik) return false; bekle += dt; if (bekle < .03f) return false; dt = bekle; bekle = 0; return true; }
+        /// Deneme çekimi: yaratık durur ya da yürür
+        public void Yaratik(float yuru, float dt) { if (an == null) return; if (insan) Insan(dt, yuru, 1, Dur, 0, 0); else { th += dt; for (int i = 0; i < w.Length; i++) { w[i] = i == 0 ? 1 : 0; kl[i].SetTime(yuru > 0 ? (4 + Mathf.Repeat(th * 15, 7)) / 30f : Mathf.PingPong(th * 2.4f, 2.9f) / 30f); } Isle(); } }
         public void Bot(Bot b, float dt)
         {
             b.run = Mathf.Lerp(b.run, b.mv > 0 ? 1 : 0, Mathf.Min(1, dt * 9)); if (!Sira(ref dt)) return; if (b.olu) { Insan(dt, 0, 1, Ol, b.yatT / 1.1f, 1); return; } float k = b.act > 0 ? 1 - b.act / .4f : 0, ag = b.act > 0 ? Kural.Yumusak(0, .15f, k) * (1 - Kural.Yumusak(.75f, 1, k)) : 0; bool av = b.cls.ad == "avci"; Insan(dt, b.run, .94f, V2, Yer(V2, k, .4f), av ? 0 : ag); if (av) Ger(ag);

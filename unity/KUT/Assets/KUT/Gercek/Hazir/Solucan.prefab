@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7661315884079557433
+--- !u!1 &1251293052028738231
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2499498121532457903}
-  - component: {fileID: 804165330356952356}
-  - component: {fileID: 6488702019778879310}
+  - component: {fileID: 9150402584631578526}
+  - component: {fileID: 147759712719983545}
+  - component: {fileID: 2033551227248503031}
   m_Layer: 0
   m_Name: solucan
   m_TagString: Untagged
@@ -18,36 +18,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2499498121532457903
+--- !u!4 &9150402584631578526
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7661315884079557433}
+  m_GameObject: {fileID: 1251293052028738231}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3765582233578997168}
+  m_Father: {fileID: 7482078427809722506}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &804165330356952356
+--- !u!33 &147759712719983545
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7661315884079557433}
+  m_GameObject: {fileID: 1251293052028738231}
   m_Mesh: {fileID: 3826218774545706557, guid: c56bb38cecd27df5d8b8379f701b7857, type: 3}
---- !u!23 &6488702019778879310
+--- !u!23 &2033551227248503031
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7661315884079557433}
+  m_GameObject: {fileID: 1251293052028738231}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -66,8 +66,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6cae46684465e222d876a4358de7cf0e, type: 2}
-  - {fileID: 2100000, guid: f7c3b04eda8018508b50ffebb9796111, type: 2}
+  - {fileID: 2100000, guid: 9e7a0f9b24acc3c75b5a69e74489cc69, type: 2}
+  - {fileID: 2100000, guid: fc7a14dc361f5c6f1a37b26b0267b4ab, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -91,7 +91,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8865245184256989223
+--- !u!1 &3004445819592727200
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3765582233578997168}
+  - component: {fileID: 7482078427809722506}
   m_Layer: 0
   m_Name: Solucan
   m_TagString: Untagged
@@ -107,19 +107,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3765582233578997168
+--- !u!4 &7482078427809722506
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8865245184256989223}
+  m_GameObject: {fileID: 3004445819592727200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2499498121532457903}
+  - {fileID: 9150402584631578526}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
