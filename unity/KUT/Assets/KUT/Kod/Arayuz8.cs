@@ -5,8 +5,8 @@ namespace Kut
     /// Savaş ekranının yerleşimi. Ölçüler 412 birim yükseklik üzerindendir; parmakla basılan hiçbir tuş 34 birimden küçük değildir.
     public partial class Arayuz
     {
-        /// 0 eski, 1 yalnız sol küçük, 2 iki taraf küçük, 3 iki taraf küçük ve duruma göre gizlenen
-        public static int Duzen = 0; bool solK => Duzen > 0; bool sagK => Duzen > 1; Vector2 hOrta = new(-56, -54); float hOl = 1;
+        /// 0 eski, 1 yalnız sol küçük (kullanıcı bunu seçti), 2 iki taraf küçük, 3 iki taraf küçük ve duruma göre gizlenen
+        public static int Duzen = 1; bool solK => Duzen > 0; bool sagK => Duzen > 1; Vector2 hOrta = new(-56, -54); float hOl = 1;
         // boyu değişen tuşun içindeki çerçeve ve simge payları aynı oranda küçülür
         static void Boyut(RectTransform r, float w, float h) { float k = w / Mathf.Max(1, r.sizeDelta.x); foreach (RectTransform c in r) if (c.anchorMin == Vector2.zero && c.anchorMax == Vector2.one) { c.offsetMin *= k; c.offsetMax *= k; } r.sizeDelta = new(w, h); }
         static void Koy(RectTransform r, float x, float y, float w, float h) { Boyut(r, w, h); var k = r.anchorMin; r.anchoredPosition = new(k.x > .9f ? -x : x, k.y > .9f ? -y : y); }
