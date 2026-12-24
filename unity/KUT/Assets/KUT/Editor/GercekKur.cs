@@ -8,6 +8,7 @@ namespace Kut.Duzenleyici
         const string K = "Assets/KUT/Gercek/";
         void OnPreprocessTexture()
         {
+            if (assetPath.Contains("/Resources/Kor/")) { var q = (TextureImporter)assetImporter; q.npotScale = TextureImporterNPOTScale.None; q.mipmapEnabled = false; q.alphaIsTransparency = true; q.textureCompression = TextureImporterCompression.Uncompressed; q.maxTextureSize = 1024; return; }
             if (!assetPath.StartsWith(K)) return; var t = (TextureImporter)assetImporter; var n = Path.GetFileNameWithoutExtension(assetPath); if (n.EndsWith("_n") || n.Contains("nor_gl")) t.textureType = TextureImporterType.NormalMap; t.sRGBTexture = !(n.EndsWith("_m") || n.Contains("_arm") || n.EndsWith("_n") || n.Contains("nor_gl")); t.maxTextureSize = 1024; t.anisoLevel = 4; t.mipmapEnabled = true;
             if (n is "cam" or "ot" or "orman_agac_r") { t.alphaIsTransparency = true; t.wrapMode = TextureWrapMode.Clamp; t.mipMapsPreserveCoverage = true; t.alphaTestReferenceValue = .4f; }
         }
