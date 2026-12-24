@@ -58,7 +58,7 @@ namespace Kut
         // ---- mantık ----
         void Ilerle(float dt)
         {
-            if (evre == Evre.Secim) return; if (durak > 0) { durak -= dt; dt *= .08f; } else if (agir > 0) { agir -= dt; dt *= .4f; } gecen += dt; for (int i = sayac.Count; i-- > 0;) { var s = sayac[i]; s.t -= dt; if (s.t <= 0) { sayac.RemoveAt(i); s.f(); } else sayac[i] = s; }
+            if (evre == Evre.Secim) return; if (durak > 0) { durak -= dt; dt *= .08f; } else if (agir > 0) { agir -= dt; dt *= .4f; } gecen += dt; if (evre == Evre.Oyun && !panel) BasSay(dt); for (int i = sayac.Count; i-- > 0;) { var s = sayac[i]; s.t -= dt; if (s.t <= 0) { sayac.RemoveAt(i); s.f(); } else sayac[i] = s; }
             if (evre == Evre.Basliyor) { say -= dt; if (say <= 0) { evre = Evre.Oyun; ui.Bildir(Dil.Al("opened"), ""); ui.Ses("seviye"); } return; }
             if (ruya) { RuyaIlerle(dt); if (!ruya) return; } TeklifBak(dt); if (panel) return; uyku = Mathf.Min(100, uyku + dt * .02f); if ((kayitT += dt) > 8) { kayitT = 0; Kaydet(); }
             P.cdA -= dt; P.cd1 -= dt; P.cd2 -= dt; P.cdD -= dt; P.cdP -= dt; P.cd3 -= dt; EkSay(dt); P.kacT -= dt; P.yavas -= dt; P.duvar -= dt; if (P.sira > 0 && (P.sirT -= dt) < 0) P.sira = 0; if (P.sira > 0 && Bekleme(P.sira) <= 0 && P.atil <= 0 && konusan == null) { int q = P.sira; P.sira = 0; Yetenek(q); } ozelT -= dt; if ((P.kalkanT -= dt) < 0) P.kalkan = 0; P.inv -= dt; P.guc -= dt; P.sakin += dt;
@@ -84,6 +84,19 @@ namespace Kut
             for (int i = mermi.Count; i-- > 0;) { var s = mermi[i]; var m = s.m; float ty = m.y + m.tur.h * .5f, dx = m.x - s.x, dy = ty - s.y, dz = m.z - s.z, d = Mathf.Sqrt(dx * dx + dy * dy + dz * dz), v = s.v * dt; s.t += dt; if (d < v + .4f || s.t > 2.5f || m.olu) { if (!m.olu && s.t <= 2.5f) Vur(m, s.d, s.kim, 1.5f, s.sersem); s.g.localScale = Vector3.zero; mermi.RemoveAt(i); continue; } s.x += dx / d * v; s.y += dy / d * v; s.z += dz / d * v; s.g.localPosition = Zemin.Yer(s.x, s.y, s.z); s.g.LookAt(Zemin.Yer(m.x, ty, m.z)); if (s.kim == P && UnityEngine.Random.value < .5f) fx.Sac(s.x, s.y, s.z, 1, s.ruh ? "#3fe0cf" : "#8a7a60", .3f, .3f, .3f); }
         }
 
+        // ---- çizim yükü: en yakın kişiler çizilir; hedef, takım ve büyük düşmanlar her zaman ----
+        const int CizEn = 26, GolgeEn = 10; readonly HashSet<Canli> cizK = new(); readonly List<(float d, Canli c)> cizL = new(); float cizT; public int Cizilen => cizK.Count;
+        void CizSec(float gor2, float dt)
+        {
+            if ((cizT -= dt) > 0 && cizK.Count > 0) return; cizT = .25f; cizL.Clear(); void E(Canli c) { float d = (c.x - P.x) * (c.x - P.x) + (c.z - P.z) * (c.z - P.z); if (d >= gor2) return; bool once = c == P.kilit || c is Bot { takim: true } || c is Mob m && Buyuk(m); cizL.Add((once ? d * .04f : cizK.Contains(c) ? d * .8f : d, c)); }
+            foreach (var b in bot) E(b); foreach (var m in dusman) E(m); cizL.Sort((a, b) => a.d.CompareTo(b.d)); cizK.Clear(); for (int i = 0; i < cizL.Count && i < CizEn; i++) { var c = cizL[i].c; cizK.Add(c); float d = (c.x - P.x) * (c.x - P.x) + (c.z - P.z) * (c.z - P.z); c.m.Yuk(i < GolgeEn, d > 15 * 15); }
+        }
+        // ---- ısınma: her yaratık açılışta bir kare, görünmeyecek kadar küçük çizilir; oyunda ilk kez görününce donma olmaz ----
+        int isin; Model isM; void Isin()
+        {
+            if (isM != null) { isM.Sil(); isM = null; } if (isin < 0 || evre != Evre.Basliyor) return; while (isin < parcalar.Length) { var g = parcalar[isin++].g; if (!g || !Kural.Turler.Values.Any(t => t.model == g.name) && !g.name.EndsWith("H")) continue; isM = new Model(g, canlilar); isM.kok.position = kamera.transform.position + kamera.transform.forward * 3; isM.kok.localScale = Vector3.one * .002f; return; } isin = -1;
+        }
+
         // ---- görüntü ----
         void Ciz(float dt)
         {
@@ -94,7 +107,7 @@ namespace Kut
             Shader.SetGlobalFloat("_KutKes", evre == Evre.Oyun && !ors && !panel ? bakD : 0); var orta = Zemin.Yer(bak.x - Mathf.Sin(bakA) * 4, 0, bak.z - Mathf.Cos(bakA) * 4); Shader.SetGlobalVector("_KutOrta", new Vector4(orta.x, orta.z)); Shader.SetGlobalVector("_KutBen", P != null ? Zemin.Yer(P.x, P.y, P.z) : new Vector3(0, -9, 0));
             foreach (var (ad, m) in tam) m.Goster(ad == TamAd(P?.cls.ad ?? secili)); string bc = P?.cls.ad ?? secili; var ben = Tam(bc); ben.Goster(true); if (P != null) P.m = ben; ben.Bicak(P != null && P.Bicakli); ben.Gorun(bc, Gorunus.Su(bc, 1), Gorunus.Su(bc, 2), P != null ? P.arti : 0, P != null && P.Bicakli);
             if (P == null) { ben.Goster(true); vitrin.y = .24f; vitrin.z = 2.6f; vitrin.rot = .1f; ben.Yerlestir(vitrin); ben.Kahraman(secili, t, ref vitrin.run, ref vitrin.ph, 0, null, dt); } else { ben.Yerlestir(P); ben.Kahraman(El.ad, t, ref P.run, ref P.ph, panel ? 0 : P.mv, P.vur, dt, P.atil > 0 ? 1 - P.atil / .24f : 0, P.olu ? 4 - P.dusT + .01f : 0); ben.Goster(!(P.inv > .5f && Mathf.Sin(t * 30) > .5f)); }
-            float gor2 = evre == Evre.Oyun ? kp < .5f ? 38 * 38 : 26 * 26 : 1e6f; bool Gorunur(Canli c) { float d = P == null ? 0 : (c.x - P.x) * (c.x - P.x) + (c.z - P.z) * (c.z - P.z); return d < gor2 && !(panel && d < 60); } foreach (var y in yoldas) { y.m.Yerlestir(y.e); y.m.Dusman(y.e, t, dt); }
+            float gor2 = evre == Evre.Oyun ? kp < .5f ? 38 * 38 : 26 * 26 : 1e6f; bool Gorunur(Canli c) { float d = P == null ? 0 : (c.x - P.x) * (c.x - P.x) + (c.z - P.z) * (c.z - P.z); return d < gor2 && !(panel && d < 60) && (P == null || cizK.Contains(c)); } if (P != null) CizSec(gor2, dt); Isin(); foreach (var y in yoldas) { y.m.Yerlestir(y.e); y.m.Dusman(y.e, t, dt); }
             foreach (var b in satici) { b.m.Yerlestir(b); b.m.Bot(b, dt); } foreach (var b in bot) { b.m.Goster(Gorunur(b)); if (!b.m.Acik) continue; b.m.Yerlestir(b); b.m.Bot(b, dt); }
             foreach (var e in dusman)
             {

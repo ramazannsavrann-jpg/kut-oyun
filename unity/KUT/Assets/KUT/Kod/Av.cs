@@ -92,6 +92,11 @@ namespace Kut
         {
             if (P == null || no == Zemin.No || !KapiAcik) return; Bosalt(); DiyarKur(no); git = P.savas = false; P.kilit = null; P.vur = null; P.atil = P.yavas = 0; P.sira = 0; kol = Vector2.zero; Koy(P, Kural.D.dogus.x, Kural.D.dogus.y); P.rot = Mathf.PI; P.inv = 2; ka = 0; bak = new(P.x, P.y + .6f, P.z); bakA = 0; Doldur(); TakimKur(); ui.Perde(); ui.Bildir(Dil.Al(Kural.D.ad), Dil.Al(Kural.D.ad + "s")); ui.Ses("seviye"); fx.Isik(P.x, P.z, "#b272f5"); if (Simdiki.gec && no == 1) GorevBitti(); ui.Gorevi(); Kaydet();
         }
+        // büyük düşman devrilince kaç saniye sonra döneceği; görev onu istiyorsa en çok 45 saniye beklenir
+        float basT; bool BasGorev => P != null && !ruya && Simdiki.diyar == Zemin.No && Simdiki.tur.Contains(Kural.D.bas); public int BasBekle => BasGorev && basT > 0 ? Mathf.CeilToInt(basT) : 0;
+        void BasSay(float dt) { if (basT <= 0) return; int o = BasBekle; if (BasGorev) basT = Mathf.Min(basT, 45); if ((basT -= dt) <= 0) { basT = 0; BasDogur(); } if (BasBekle != o) ui.Gorevi(); }
+        // sıradaki av yerde olmayan büyük düşmansa sonraki ava geçilir
+        void BasSira() { if (Simdiki.av && BasGorev && !dusman.Any(q => q.tur.ad == Kural.D.bas && !q.olu)) gorev++; }
         void BasDogur() => Dogur(Kural.D.bas, Kural.D.basYer.x, Kural.D.basYer.y, Kural.D.basLv, null);
         // sürü başı görevi varken ortada yoksa biri sürü başı olur
         void SefSina() { if (P == null || !Simdiki.tur.Contains("sef") || Simdiki.diyar != Zemin.No || dusman.Any(q => q.sefi && !q.olu)) return; var l = dusman.Where(q => !q.olu && q.alan != null && q.tur.ad == "ak" && q.hedef == null).ToList(); if (l.Count > 0) Sefles(l[UnityEngine.Random.Range(0, l.Count)]); }

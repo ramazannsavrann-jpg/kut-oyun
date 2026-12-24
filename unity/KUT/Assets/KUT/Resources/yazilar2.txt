@@ -314,3 +314,4 @@ bakBad	There is no valid code in the clipboard.	Kopyalanmış geçerli bir kod y
 bakFound	Found: {c}, level {l}.	Bulundu: {c}, seviye {l}.
 bakLose	It replaces the save on this phone.	Bu telefondaki kaydın yerine geçer.
 q.dream	Bring down the Elder giant	Kadim devi devir
+bossIn	{n} returns in	{n} geliyor:
