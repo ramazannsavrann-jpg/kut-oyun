@@ -1,5 +1,7 @@
 # Knight Online ve Metin2 incelemesi
 
+**Kural (kullanıcı, 24 Aralık 2026):** yeni bir sistem eklemeden önce bu iki oyundaki oturmuş düzene bakılır ve ona göre kurulur.
+
 24 Aralık 2026. Amaç: sayıları ve kuralları öğrenip KUT'a kendi adımız ve dünyamızla uyarlamak. Ad, çizim ve yazı alınmaz. Rakamlar oyuncu rehberlerinden, bir kısmı birbiriyle uyuşmaz; oyunların kendisinde denenmedi.
 
 | Konu | Onlarda | KUT'ta | Durum |
@@ -13,7 +15,10 @@
 | Büyük yaratık | Knight 8 saat 53 dk, Metin2 30 dk - 2 saat arayla doğar | Karakoncolos 4 dk, Demir Boğa 5 dk, takım devi 10 dk | 0.1.8 |
 | + basma | Knight BUS: +4'e kadar %100, sonra 75, 55, 30, 10, 1 | +3'e kadar %100, sonra 75, 55, 40, 25, 14, 7 (vuruş ve kor ekler) | 0.1.8 |
 | Yaratık geri gelişi | Moradon 30 sn, Eslant 25-60 sn | 4-8 sn (tek kişilik), sunucuda 20-30 sn | Sunucuyla |
-| Meslek basamağı | Knight 10. seviyede ilk, 60'ta usta | 8. seviyede yol; usta yok | Sırada 2 |
+| Meslek basamağı | Knight 10. seviyede ilk, 60'ta usta; Metin2 5. seviyede yol | 5. seviyede yol; usta yok | 0.1.12, usta sırada 2 |
+| Yetenek sayısı | Metin2 sınıf başına altı yetenek; Knight'ta sınıf başına daha da çok | Altı: ikisi baştan, sonra 3, 5, 9 ve 13. seviye | 0.1.12 |
+| Takım gücü | Knight şifacısı ve Metin2 şamanı arkadaşlarını güçlendirir | Alp koruma, Kam hasar, Avcı hız, Ocaklı kritik | 0.1.12 |
+| Mana | İkisinde de yetenek mana harcar | Yok, yalnız bekleme süresi | Karar bekliyor |
 | Puanlar | Knight seviyede 3 stat, 10'dan sonra 2 yetenek | 3 stat, 1 yetenek | Var |
 | Biyolog | Metin2 30-94 arası: yaratıktan parça topla, kalıcı güç kazan | Bilge Nine | Sırada 1 |
 | Günlük görev | İkisinde de var | Günlük üç av | Sırada 1 |
@@ -33,4 +38,4 @@
 
 ## Kaynaklar
 
-knightforum.com/moblar, knightpin.com (mob levelleri, upgrade oranları, skill açma), ucuzagb.com (EXP tablosu, boss saatleri), knightonlinerehber.net (yeni başlayanlar, klan, CSW), kofarmanaliz.com, en-wiki.metin2.gameforge.com (EXP, Monster, Guilds, Chief_Orc), gameforge.com (biyolog), oyuncukonseyi.com (Metin2 başlangıç).
+knightforum.com/moblar, knightpin.com (mob levelleri, upgrade oranları, skill açma), ucuzagb.com (EXP tablosu, boss saatleri), knightonlinerehber.net (yeni başlayanlar, klan, CSW), kofarmanaliz.com, en-wiki.metin2.gameforge.com (EXP, Monster, Guilds, Chief_Orc), gameforge.com (biyolog, metin2-skills-window-skill-guide), oyuncukonseyi.com (Metin2 başlangıç).

@@ -28,7 +28,7 @@ next	Next: {q}	Sıradaki: {q}
 bagTab	Bag	Çanta
 lock3	Third skill	Üçüncü yetenek
 lock3Sub	Choose a path at level {l}	{l}. seviyede yolunu seçince açılır
-pathLater	At level 8 you choose one of two paths.	8. seviyede iki yoldan birini seçersin.
+pathLater	At level 5 you choose one of two paths.	5. seviyede iki yoldan birini seçersin.
 pathOpenSub	Tap the armour button at the top right	Sağ üstteki zırh tuşuna dokun
 tipPoints2	Tap the armour button at the top right	Sağ üstteki zırh tuşuna dokun, gücünü artır
 chief.wolf	Wolf Chief	Kurt Başı
@@ -167,3 +167,32 @@ bagFullTag	FULL	DOLU
 tapNow	TAP!	BAS!
 giantHigh	Level {l}: too strong for you yet	Seviye {l}: sana göre çok güçlü
 giantHighSub	Level up first, your team hits harder too	Seviye atla, partin de daha sert vurur
+lvShort	Lv {l}	Sv {l}
+skLock	Opens at level {l}	{l}. seviyede açılır
+newSkill	New skill	Yeni yetenek
+skPassive	Lasting powers	Kalıcı güçler
+skActive	Skills	Yetenekler
+alp.s4	Battle Wall	Er Duvarı
+yd.alp4	Team takes 25% less damage	Takım %25 az hasar alır
+alp.s5	Cleave	Yarma
+yd.alp5	Heavy blow, opens the armour	Ağır vuruş, zırhı açar
+alp.s6	Ground Wave	Yer Dalgası
+yd.alp6	Hits everyone in a line	Çizgideki herkese vurur
+kam.s4	Ancestor's Prayer	Ata Duası
+yd.kam4	Team hits 20% harder	Takım %20 sert vurur
+kam.s5	Spirit Chain	Ruh Zinciri
+yd.kam5	Burns three enemies	Üç düşmanı yakar
+kam.s6	Healing Ring	Şifa Halkası
+yd.kam6	Heals the team for 8 seconds	8 saniye takımı iyileştirir
+avci.s4	Steppe Wind	Bozkır Yeli
+yd.avci4	Team attacks 20% faster	Takım %20 hızlı vurur
+avci.s5	Poison Arrow	Zehirli Ok
+yd.avci5	Poison works eight times	Zehir sekiz kez işler
+avci.s6	Piercing Arrow	Delen Ok
+yd.avci6	Goes through a whole line	Çizgideki herkesi deler
+ocakli.s4	Ember Whetstone	Kor Bileme
+yd.ocakli4	Team lands 20% more criticals	Takım %20 fazla kritik vurur
+ocakli.s5	Hammer Throw	Çekiç Savur
+yd.ocakli5	Hits from afar and stuns	Uzaktan vurur, sersemletir
+ocakli.s6	Mountain Fall	Dağ Düşüşü
+yd.ocakli6	Leaps on the target	Hedefin üstüne atlar
