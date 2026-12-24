@@ -8,9 +8,10 @@
 | --- | --- | --- | --- |
 | Seviye sınırı | Knight 83, Metin2 120 | 80 | 0.1.6 |
 | İlk yaratıklar | Worm sv1 can 7 defans 5, Bandicoot sv2 can 11, Kecoon sv6 can 32, Kecoon Captain sv20 can 352 defans 138 | Solucan 1, yavru 2, kurt 3 ... | 0.1.6 |
-| Grup deneyimi | Knight 4 kişide kişi başı %40, toplam %160; Metin2 4 kişide +%26, 8 kişide +%100 | 1.05 / 1.1 / 1.15, klan 1.2 | 0.1.7 |
+| Grup deneyimi | Knight 4 kişide kişi başı %40, toplam %160; Metin2 4 kişide +%26, 8 kişide +%100 | 2 kişi 1.2, 3 kişi 1.3, 4 kişi 1.4 ... 8 kişi 1.6 | 0.1.14 |
 | Grup kadrosu | Knight 8 kişi: 2 savaşçı, 2 okçu/hançerci, 2 büyücü, 2 şifacı | 2 Alp, 2 Avcı, 2 Ocaklı, 2 Kam | 0.1.9 |
 | Slot | Aynı canavar grubu haritanın birçok yerinde, her grup kendi yerinde keser | Harita başına dört dev, rakip takım başka devi keser | 0.1.9 |
+| Başlangıç | Knight'ta bıçakla başlanır, silah satıcıdan alınır | Bıçakla başlanır, 5 solucandan sonra silahçıdan silah alınır; silahçı, zırhçı, demirci yan yana | 0.1.14 |
 | Hasar payı | Ganimet ve deneyim en çok vurana ya da paya göre | Paya göre | 0.1.7 |
 | Büyük yaratık | Knight 8 saat 53 dk, Metin2 30 dk - 2 saat arayla doğar | Karakoncolos 4 dk, Demir Boğa 5 dk, takım devi 10 dk | 0.1.8 |
 | + basma | Knight BUS: +4'e kadar %100, sonra 75, 55, 30, 10, 1 | +3'e kadar %100, sonra 75, 55, 40, 25, 14, 7 (vuruş ve kor ekler) | 0.1.8 |

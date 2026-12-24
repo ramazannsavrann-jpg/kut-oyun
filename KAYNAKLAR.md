@@ -21,3 +21,5 @@ Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
 Çantadaki zırh, miğfer, eldiven, çizme ve silah görselleri aynı kahraman modellerinden çizildi; Avcı ve Kam görselleri bu yüzden CC-BY-SA 3.0 taşır.
 
 Modeller telefon için sadeleştirildi, iskeletleri ortaklaştırıldı (`araclar/gercek/`). CC-BY-SA olanların değiştirilmiş hali aynı lisansla burada duruyor. Mağazaya çıkmadan önce CC-BY-SA modellerin durumu netleştirilmeli.
+
+Başlangıç bıçağı ve pazar tezgâhı kendi modelimiz (`araclar/gercek/dukkan.py`); tezgâhtaki kılıç, kalkan, çekiç ve fıçı Poly Haven (CC0).

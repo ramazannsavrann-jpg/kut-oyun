@@ -11,7 +11,7 @@ namespace Kut
         public static float GucOran(int puan) => .12f + .036f * puan; public int GucYuzde => Mathf.RoundToInt(GucOran(P.sk[6]) * 100);
         /// Puan sırasındaki yeri (sk dizisi): 1,2,3 -> 0,1,2; 4,5,6 -> 6,7,8
         public static int YetPuan(int i) => i < 4 ? i - 1 : i + 2;
-        public bool YetAcik(int i) => P != null && P.lvl >= YetSv[i - 1] && (i != 3 || !string.IsNullOrEmpty(P.yol));
+        public bool YetAcik(int i) => P != null && !P.Bicakli && P.lvl >= YetSv[i - 1] && (i != 3 || !string.IsNullOrEmpty(P.yol));
         public float EkBekleme(int i) => EkSure[i - 4]; float Bekleme(int i) => i switch { 1 => P.cd1, 2 => P.cd2, 3 => P.cd3, _ => P.cdE[i - 4] };
         /// Takım gücü sürüyorsa kalan saniye
         public float GucKalan => Mathf.Max(Mathf.Max(P.savT, P.korT), Mathf.Max(P.hizT, P.kesT));

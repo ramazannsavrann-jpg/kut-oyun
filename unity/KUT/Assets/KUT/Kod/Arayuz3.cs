@@ -12,7 +12,7 @@ namespace Kut
         Goz GozKur(Transform u, Vector2 k, float x, float y, float b, Action bas) { var g = new Goz { r = Kose(u, "Goz", k, x, y, b, b) }; g.kenar = Boya(g.r, Kenar, null, true); g.zemin = Boya(Kutu(g.r, "Zemin", Vector2.zero, Vector2.one, 2, 2, 2, 2), Bos); float p = b * .2f; g.ikon = Boya(Kutu(g.r, "Ikon", Vector2.zero, Vector2.one, p, p, p, p), Mur); g.p = Yazi(Kutu(g.r, "Arti", Vector2.zero, Vector2.one, 2, 1, 4, 1), "", 13, Altin, TextAnchor.LowerRight, null, true); g.yeni = Boya(Kose(g.r, "Yeni", new(1, 1), -3, -3, 13, 13), Kural.Renk("#ff5a3a"), daire); g.yeni.enabled = false; g.b = g.r.gameObject.AddComponent<Button>(); g.b.onClick.AddListener(() => { Ses("tik"); bas(); }); return g; }
         Sprite EsyaSimge(int s) => Simge(s == 0 ? "w_" + o.P.cls.ad : Kusam.Yer[s]);
         // gerçek zırh ve silah görselleri: araclar/gercek/esya.py
-        readonly Dictionary<string, Sprite> esyaS = new(); Sprite EsyaResim(Esya e) { string k = (e.s > 4 ? "ortak" : o.P.cls.ad) + "_" + Kusam.Yer[e.s] + "_" + e.t; if (!esyaS.TryGetValue(k, out var r)) { var t = Resources.Load<Texture2D>("Esya/" + k); esyaS[k] = r = t ? Sprite.Create(t, new(0, 0, t.width, t.height), new(.5f, .5f)) : null; } return r; }
+        readonly Dictionary<string, Sprite> esyaS = new(); Sprite EsyaResim(Esya e) { string k = e.b ? "ortak_weapon_bicak" : (e.s > 4 ? "ortak" : o.P.cls.ad) + "_" + Kusam.Yer[e.s] + "_" + e.t; if (!esyaS.TryGetValue(k, out var r)) { var t = Resources.Load<Texture2D>("Esya/" + k); esyaS[k] = r = t ? Sprite.Create(t, new(0, 0, t.width, t.height), new(.5f, .5f)) : null; } return r; }
         void GozYaz(Goz g, Esya e, int yer, bool secili)
         {
             g.ikon.enabled = e != null || yer >= 0; g.yeni.enabled = e != null && e.y; float b = g.r.rect.width, pay = e == null ? b * .2f : b * .05f; g.ikon.rectTransform.offsetMin = new(pay, pay); g.ikon.rectTransform.offsetMax = new(-pay, -pay);
@@ -41,7 +41,7 @@ namespace Kut
         }
         // yetenek sayfası: altı yetenek (açılma sırasıyla) ve üç kalıcı güç
         static readonly int[][] becD = { new[] { 0, 1, 6, 2, 7, 8 }, new[] { 3, 4, 5 } }; int becS; Button becSB; Text becSY;
-        void Degisti() { o.Yenile(); T3(); KahYaz(); }
+        void Degisti() { o.Yenile(); o.Ui.Gorevi(); T3(); KahYaz(); }
         public void KahramanAc(bool v) { kah.gameObject.SetActive(v); hud.gameObject.SetActive(!v && o.evre != Kut.Oyun.Evre.Secim); var P = o.P; if (!v) { if (P != null) { foreach (var e in P.bag) e.y = false; nokT = 0; } return; } sec = -1; kolId = -99; sekme = Kusam.BosPuan(P) > 0 && !P.bag.Any() ? 1 : 0; KahYaz(); }
         public void SinaSekme(int s, int secim = -1) { sekme = s; sec = secim; secUst = false; KahYaz(); }
         public void SinaBas(int i) => Sec(i, false); public void SinaSat() => SolBas();
