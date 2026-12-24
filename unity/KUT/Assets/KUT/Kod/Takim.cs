@@ -15,9 +15,11 @@ namespace Kut
         // ---- takım: oyuncu kendisi kurar, en çok sekiz kişi ----
         public const int TakimBoy = 8, YoldasSay = TakimBoy - 1; static readonly float[] TakimPay = { 1, 1.2f, 1.3f, 1.4f, 1.45f, 1.5f, 1.55f, 1.6f };
         /// Takım kalabalıklaştıkça yaratıktan gelen deneyim artar: 2 kişi 1.2, 3 kişi 1.3 … 8 kişi 1.6; en az dört kişi ve hepsi aynı klandansa .05 fazla
-        public bool KlanTakimi => Klan != "" && takim.Count >= 3 && takim.All(b => KlanUye.Contains(b.ad)); public float TakimDeneyim => TakimPay[Mathf.Min(takim.Count, YoldasSay)] + (KlanTakimi ? .05f : 0);
-        /// Hasar payı: deneyim ve ganimet indirilen cana göre bölünür. Takım tek kişi sayılır, kendi içinde bölünmez.
-        public float Pay(Mob e) { float t = 0, b = 0; foreach (var (k, v) in e.hasar) { t += v; if (Bizden(k)) b += v; } return t > 0 ? b / t : 1; }
+        public bool KlanTakimi => Klan != "" && YakinTakim >= 3 && takim.All(b => KlanUye.Contains(b.ad)); public float TakimDeneyim => TakimPay[Mathf.Min(YakinTakim, YoldasSay)] + (KlanTakimi ? .05f : 0);
+        /// Yan yana olmayan takım sayılmaz: uzaktaki ya da yatan arkadaş bonus vermez, obada duran da savaşandan deneyim alamaz
+        public const float Yan = 15; public int YakinTakim => takim.Count(Yanimda); public bool Yanimda(Bot b) => !b.olu && U(b, P) < Yan;
+        /// Hasar payı: deneyim ve ganimet indirilen cana göre bölünür. Takım tek kişi sayılır, kendi içinde bölünmez; oyuncu uzaktaysa yalnız kendi vurduğunu alır.
+        public float Pay(Mob e) { float t = 0, b = 0; bool yan = U(e, P) < Yan; foreach (var (k, v) in e.hasar) { t += v; if (k == P || yan && Bizden(k)) b += v; } return t > 0 ? b / t : 1; }
         void TakimKur() { var ad = PlayerPrefs.GetString("kut.takimAd", "").Split(',', StringSplitOptions.RemoveEmptyEntries); foreach (var b in bot) if (ad.Contains(b.ad) && takim.Count < YoldasSay) Kat(b); }
         void Kat(Bot b) { b.takim = true; b.devT = null; b.olu = false; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
         void TakimYaz() { PlayerPrefs.SetString("kut.takimAd", string.Join(",", takim.Select(b => b.ad))); PlayerPrefs.Save(); }

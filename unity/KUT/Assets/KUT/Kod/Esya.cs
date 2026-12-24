@@ -11,7 +11,7 @@ namespace Kut
     public static class Kusam
     {
         public static readonly string[] Yer = { "weapon", "helmet", "armor", "gloves", "boots", "belt", "neck", "ring" }, Renk = { "#a89a92", "#69b556", "#4a9fe0", "#b272f5", "#ff9a2e" }, Puan = { "m", "v", "a", "s" }, Beceri = { "s1", "s2", "s3", "p1", "p2", "p3" };
-        public static readonly int[] Seviye = { 1, 5, 10, 16, 23, 31 }; static readonly float[] Kat = { 1, 1.12f, 1.26f, 1.42f, 1.75f }; public const int Kademe = 5, YolSv = 5, CantaBoy = 24;
+        public static readonly int[] Seviye = { 1, 5, 10, 16, 23, 31 }; static readonly float[] Kat = { 1, 1.12f, 1.26f, 1.42f, 1.75f }; public const int Kademe = 5, YolSv = 5, CantaSayfa = 24; public static int CantaBoy => CantaSayfa + (Kese.Premium ? Kese.PremCanta : 0);
         static readonly (string k, float a, float b)[] Ana = { ("atk", 2, 5.5f), ("def", 3, 3), ("def", 5, 5), ("atk", 1, 1.6f), ("def", 2, 2.2f), ("hp", 14, 17), ("skill", 3, 1.6f), ("crit", 1.5f, .8f) };
         static readonly Dictionary<string, (float a, float b, float deger)> Ekler = new() { ["atk"] = (1, 1.2f, 6), ["def"] = (1.5f, 1.6f, 3.2f), ["hp"] = (8, 10, .55f), ["crit"] = (1, .4f, 9), ["skill"] = (1.5f, .8f, 5), ["speed"] = (1, .4f, 5), ["leech"] = (.5f, .2f, 14), ["xp"] = (2, .8f, 2), ["silver"] = (3, 1.2f, 1) };
         public static bool Yuzde(string k) => k is "crit" or "skill" or "speed" or "leech" or "xp" or "silver";

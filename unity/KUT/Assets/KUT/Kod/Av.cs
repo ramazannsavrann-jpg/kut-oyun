@@ -116,7 +116,7 @@ namespace Kut
         void Al(Esya it)
         {
             if (P.bag.Count >= Kusam.CantaBoy) { var z = P.bag.Append(it).OrderBy(e => e.r).ThenBy(e => e.p).ThenBy(Kusam.Skor).First(); var b = Kusam.Bozum(z); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(z), "g", b.akce), "#ffb08a"); if (z == it) return; P.bag.Remove(z); }
-            it.y = true; P.bag.Add(it); if (P.bag.Count is 20 or 24) ui.Haber(Dil.Al(P.bag.Count < 24 ? "bagNear" : "bagIsFull"), "#ff9a86"); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
+            it.y = true; P.bag.Add(it); if (P.bag.Count == Kusam.CantaBoy - 4 || P.bag.Count == Kusam.CantaBoy) ui.Haber(Dil.Al(P.bag.Count < Kusam.CantaBoy ? "bagNear" : "bagIsFull"), "#ff9a86"); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
         }
         public float SaldiriGucu => Guc(); public int GucSayisi(Oyun.Kahraman P) { var d = Kusam.Hesap(P); float g = (8 + P.lvl * 2.3f + d.atk) * (1 + P.arti * .17f) * (1 + Mathf.Min(10, P.kor) * .08f) * (P.eq[0] is { b: true } ? BicakEl : P.cls).atk * d.dmg * (1 + d.crit / 100 * (d.critX - 1)), hp = (P.cls.hp * (1 + (P.lvl - 1) * .11f) + d.hp) * d.hpP; return Mathf.RoundToInt(g * 7 + hp * .7f + d.def * 6 + (d.skill - 1) * 300); }
         /// Bu eşya giyilse güç ne kadar değişir

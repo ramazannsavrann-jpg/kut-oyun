@@ -72,6 +72,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 16 (0.1.16):** kullanıcı üç menü tasarımından 1'i, **Kor Taş**'ı seçti; bütün pencereler ve savaş ekranı ona göre kuruldu. Parçaları `araclar/kor_parca.py` çizer (`Resources/Kor`), `Kod/KorTas.cs` kullanır: `Kap` pano ve kutu, `KapY` yuvarlak düğme, `Bar` dolan çubuk, `Renkle` düğme rengi, `Para` akçe ve köz hapları, `Kapa` ✕. Yeni pencere eklerken düz renkli `Boya` yerine bunları kullan.
 
+**Sürüm 17 (0.1.17):** `Kod/Kese.cs` altın kesesi (PlayerPrefs `kut.kese`), koruma tılsımı (haftada 5, yanacak eşya bir seviye düşer, şans değişmez, devden %25 düşer) ve premium 15/30 gün (deneyim ve akçe 1.3 kat, çanta 36). `Arayuz5.cs` mağaza penceresi ve demircideki koruma düğmesi. **Altın denemede bedava, gerçek ödeme yok.** Gerçek mağazada kese ve saat sunucuda tutulmalı. Takım bonusu yalnız 15 metre içindeki ayakta arkadaşları sayar (`Takim.cs` `Yan`); oyuncu uzaktaysa takımın kestiğinden yalnız kendi vurduğunun payını alır. Sınama: `-poz 12`.
+
 **Sürüm 13 (0.1.13):** takım gücü puanla büyür (`GucOran`, %12-30, 60 sn). Dev canları altı yetenekle yeniden ölçülüp artırıldı (`-poz 5` artık altı yeteneği de kullanır). `-poz 10`: 1, 2, 3 kişiyle seviye kasma ve akçe geliri. Mana eklenmeyecek (kullanıcı kararı).
 
 **Sürüm 12 (0.1.12):** sınıf başına altı yetenek (`Yetenek.cs`: `YetSv` açılma seviyeleri, 4 takım gücü, 5 ve 6 saldırı ya da şifa), yol 5. seviyede, `sk` dizisi 9 uzunlukta (`YetPuan` eşler), yetenek sayfası iki bölüm. Logo "Kor Taş": `araclar/gercek/logo.py` çizer, `araclar/logo_yerlestir.py` oyuna ve `Assets/KUT/Simge` simgelerine koyar, `SimgeKoy` Android simgesini ayarlar. Sınama: `-poz 9`.
