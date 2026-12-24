@@ -228,3 +228,23 @@ sellWeakS	Sell spares +{g}	Fazlayı sat +{g}
 sellNoneS	Nothing to sell	Satacak yok
 teamLeave	Leave team	Takımdan çık
 teamLeft	You left the team	Takımdan çıktın
+store	Store	Mağaza
+storeNote	Trial store: gold is free and no real money is used. Weapons, + levels and forge chance are never sold.	Deneme mağazası: altın bedava, gerçek para yok. Silah, + seviyesi ve basma şansı hiç satılmaz.
+goldTry	Free (trial)	Bedava (deneme)
+goldBuy	Buy: {g} gold	Al: {g} altın
+goldShort	Needs {g} gold	{g} altın gerekli
+buySure	Tap again to buy	Almak için yine bas
+charm	Protection Charm	Koruma Tılsımı
+charmSub	If the forge fails, your item drops one level instead of burning. The chance stays the same. Giants drop it too. {n} left this week, you have {h}.	Basma tutmazsa eşyan yanmaz, yalnız bir seviye düşer. Şansı artırmaz. Devlerden de düşer. Bu hafta {n} hakkın var, sende {h} tane.
+charmWeek	None left this week	Bu haftaki hakkın bitti
+charmGet	Get a Protection Charm	Koruma Tılsımı al
+charmOn	Protection on · you have {h}	Koruma açık · sende {h}
+charmOff	Protection off · you have {h}	Koruma kapalı · sende {h}
+charmRule	Protected: if it fails, it only drops to +{p} and the charm breaks.	Koruma açık: tutmazsa yalnız +{p} olur, tılsım kırılır.
+charmSaved	The charm saved it	Tılsım eşyanı korudu
+charmSavedSub	The charm broke. +{o} became +{p}, nothing burned.	Tılsım kırıldı. +{o} yanmadı, +{p} oldu.
+charmFound	You found a Protection Charm	Koruma Tılsımı buldun
+premN	Premium {d} days	Premium {d} gün
+premAc	{p} more experience and silver, {b} more bag slots, no ads.	{p} fazla deneyim ve akçe, çantada {b} fazla yer, reklam yok.
+premLeft	On, {d} days left	Açık, {d} gün kaldı
+teamNear	{n} of {t} near you. Only those beside you count.	{t} arkadaştan {n} tanesi yanında. Yalnız yanındakiler sayılır.

@@ -49,6 +49,22 @@ namespace Kut.Duzenleyici
                     Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
                 }
                 // denetim: bıçakla başlangıç ve dükkân
+                // denetim: koruma tılsımı, altın mağazası, yan yana deneyim
+                if (Deg("-poz", "0") == "12")
+                {
+                    PlayerPrefs.DeleteKey("kut.kese"); Kese.Oku(); Kese.Kay = 0; Hazir("alp", 12); o.takim.ToList().ForEach(o.Cikar); Say($"ilk kese: altın {Kese.Altin}, tılsım {Kese.Tilsim}, çanta {Kusam.CantaBoy}");
+                    int Basla12(int p, bool kul, int n, out int tut, out int yan, out int kor) { tut = yan = kor = 0; int en = 9; o.orsYer = 0; for (int i = 0; i < n; i++) { o.P.eq[0].p = p; o.P.kor = 0; if (kul && Kese.Tilsim < 1) Kese.TilsimVer(1); Kese.Kullan = kul; int s = o.OrsSonuc(0); if (s == 1) tut++; else if (s == -1) yan++; else if (s == -2) kor++; en = Mathf.Min(en, o.P.eq[0].p); } return en; }
+                    foreach (var p in new[] { 4, 6, 8 }) { int e0 = Basla12(p, false, 400, out int t0, out int y0, out int k0), e1 = Basla12(p, true, 400, out int t1, out int y1, out int k1); Say($"+{p}: korumasız tuttu {t0 / 4}%, yandı {y0}, en düşük +{e0} | korumalı tuttu {t1 / 4}%, yandı {y1}, korudu {k1}, en düşük +{e1}"); }
+                    PlayerPrefs.DeleteKey("kut.kese"); Kese.Oku(); o.Ui.MagazaAc(true); Oyna(.2f); Cek("g1-bos"); o.Ui.SinaMagaza(4); o.Ui.SinaMagaza(5); Say($"altın {Kese.Altin}"); o.Ui.SinaMagaza(0); int tek = Kese.Tilsim; Cek("g2-emin"); o.Ui.SinaMagaza(0); Say($"tek basış {tek}, iki basış {Kese.Tilsim}, altın {Kese.Altin}"); for (int i = 0; i < 20; i++) o.Ui.SinaMagaza(0); Say($"haftalık sınır: tılsım {Kese.Tilsim}, kalan hak {Kese.HaftaKalan}, altın {Kese.Altin}"); Kese.Kay = 7 * 86400; Say($"bir hafta sonra hak {Kese.HaftaKalan}"); Kese.Kay = 0;
+                    o.Ui.SinaMagaza(1); o.Ui.SinaMagaza(1); o.Ui.SinaMagaza(2); o.Ui.SinaMagaza(2); Oyna(.1f); Cek("g3-premium"); Say($"premium {Kese.PremGun} gün, çanta {Kusam.CantaBoy}, kat {Kese.Kat}, altın {Kese.Altin}"); Kese.Oku(); Say($"yeniden okuyunca {Kese.PremGun} gün, altın {Kese.Altin}, tılsım {Kese.Tilsim}"); o.Ui.MagazaAc(false); Oyna(.3f); Cek("g4-ekran");
+                    for (int i = 0; i < 30; i++) o.P.bag.Add(Kusam.Yap(i % 8, i % 3, i % 4)); o.PanelAc(true); o.Ui.SinaBas(26); Oyna(1); Cek("g5-canta"); o.Ui.SinaSayfa(); Oyna(.1f); Cek("g6-canta2"); o.PanelAc(false); Kese.Kay = 46 * 86400; Say($"süre bitince çanta {Kusam.CantaBoy}, eldeki {o.P.bag.Count}, kat {Kese.Kat}"); Kese.Kay = 0; o.P.bag.Clear();
+                    o.P.x = Kural.Durak.x; o.P.z = Kural.Durak.y; o.P.eq[0].p = 6; o.P.akce = 90000; o.P.koz = 900; Kese.Kullan = true; Oyna(.5f); o.OrsAc(); Oyna(1.5f); Cek("g7-demirci"); Kese.Kullan = false; o.Ui.Demirci(true); Oyna(.2f); Cek("g8-kapali"); while (Kese.Tilsim > 0) Kese.TilsimVer(-1); o.Ui.Demirci(true); Oyna(.2f); Cek("g9-yok"); o.OrsKapat();
+                    // yan yana kuralı
+                    PlayerPrefs.DeleteKey("kut.kese"); Kese.Oku(); o.TakimDoldur(); Oyna(1); Say($"hepsi yanında: {o.YakinTakim}/{o.takim.Count}, deneyim x{o.TakimDeneyim}"); o.takim[0].olu = true; Say($"biri yatınca x{o.TakimDeneyim}"); o.takim[0].olu = false; float ox = o.P.x, oz = o.P.z; o.P.x += 40; Say($"oyuncu uzaktayken {o.YakinTakim}/{o.takim.Count}, x{o.TakimDeneyim}"); o.P.x = ox;
+                    foreach (var uz in new[] { 5f, 40f }) { var m = o.dusman.First(q => !q.olu && q.tur.ad == "boz" ); int x0 = o.P.xp, l0 = o.P.lvl; m.hp = m.max; m.hasar.Clear(); m.by.Clear(); o.P.x = m.x + uz; o.P.z = m.z; o.Vur(m, m.max * 3, o.takim[0]); Say($"takım kesti, oyuncu {uz} m uzakta: deneyim +{(o.P.lvl > l0 ? 999 : o.P.xp - x0)}"); }
+                    { var m = o.dusman.First(q => !q.olu && q.tur.ad == "boz"); int x0 = o.P.xp; m.hasar.Clear(); m.by.Clear(); o.P.x = m.x + 40; o.P.z = m.z; o.takim[0].x = o.P.x; m.hasar[o.P] = m.max * .5f; m.by.Add(o.P); m.hp = m.max * .5f; m.hasar[o.takim[0]] = 0; o.Vur(m, m.max * 3, o.takim[0]); Say($"yarısını vurup uzaklaşınca +{o.P.xp - x0}"); }
+                    o.Ui.TakimAc(true); Oyna(.2f); Cek("g10-takim"); o.Ui.TakimAc(false); PlayerPrefs.DeleteKey("kut.kese"); Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
+                }
                 if (Deg("-poz", "0") == "11")
                 {
                     foreach (var c in Kural.Sira)

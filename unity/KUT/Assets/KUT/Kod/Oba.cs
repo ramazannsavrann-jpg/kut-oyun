@@ -16,11 +16,12 @@ namespace Kut
         public void OrsKapat() { ors = false; ui.Demirci(false); Kaydet(); }
         public bool OrsOde() { if (!OrsYeter) return false; var b = OrsBedel; P.akce -= b.akce; P.koz -= b.koz; Kaydet(); return true; }
         public void OrsVur(float q) { P.vur = new Model.Vurus { tur = "vur", sure = .4f, an = .3f }; ui.Ses("ors"); fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.2f, Kural.Ors.y, 6 + (int)(q * 22), q > .6f ? "#ffd76a" : "#ff8a26", 4, 5, .5f); sars = .06f + q * .1f; }
-        /// 1 tuttu, 0 tutmadı, -1 yandı
+        /// 1 tuttu, 0 tutmadı, -1 yandı, -2 tılsım korudu (bir seviye düştü)
         public int OrsSonuc(int ek)
         {
             var es = OrsEsya; int o = es.p; if (UnityEngine.Random.value * 100 < Mathf.Min(o < 3 ? 101 : 98, OrsSans + ek)) { es.p++; Yenile(); ui.Ses("seviye"); fx.Isik(Kural.Ors.x, Kural.Ors.y, es.p > 6 ? "#ffd76a" : "#6ff5e2"); fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 40, "#ffd76a", 5, 8, 1); DemirciSina(); ui.Gorevi(); Kaydet(); return 1; }
             ui.Ses("yer"); if (o < 4) { fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 14, "#8d86a0", 3, 3); Kaydet(); return 0; }
+            if (Kese.Kullan) { Kese.TilsimVer(-1); es.p = o - 1; Yenile(); fx.Isik(Kural.Ors.x, Kural.Ors.y, "#8ff0dc"); fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 30, "#8ff0dc", 5, 6, .8f); Kaydet(); return -2; }
             es.p = o >> 1; if (es.s == 0) P.kor++; Yenile(); sars = .5f; fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 50, "#ff5a1f", 7, 7, 1); Kaydet(); return -1;
         }
         public int IksirBedel => (8 + P.lvl * 2) * 5; public void IksirAl() { if (!SifaciYakin || P.akce < IksirBedel) return; P.akce -= IksirBedel; P.pot = Mathf.Min(99, P.pot + 5); ui.Ses("akce"); Kaydet(); }

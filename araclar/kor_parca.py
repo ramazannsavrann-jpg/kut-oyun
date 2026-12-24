@@ -23,7 +23,13 @@ P={
 'maske':(40,40,0,'border-radius:11px;background:#fff',0),'hap':(30,22,1,'border-radius:11px;background:#150e12e8;box-shadow:0 0 0 .8px #5a474d',0),
 'bar_z':(30,18,2,'border-radius:9px;background:#0c070a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #8a5030',0),
 'bar_d':(30,16,0,'border-radius:8px;background:linear-gradient(#fff,#d8d8d8 30%,#b0b0b0 55%,#787878)',0),
-'akce':(16,16,1,'border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#e8a52c 55%,#8a5410)',0),'koz':(16,16,1,'border-radius:50%;background:radial-gradient(circle at 40% 60%,#fff0a0,#ff7a1c 50%,#a32408)',0)}
+'akce':(16,16,1,'border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#b9c2cc 55%,#5d6672)',0),'koz':(16,16,1,'border-radius:50%;background:radial-gradient(circle at 40% 60%,#fff0a0,#ff7a1c 50%,#a32408)',0)}
+G='<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#f0ac2c"/><stop offset="1" stop-color="#9a5a10"/></linearGradient><linearGradient id="t" x2="0" y2="1"><stop stop-color="#9ff5e2"/><stop offset=".5" stop-color="#27a08e"/><stop offset="1" stop-color="#0c4a46"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#c07a44"/><stop offset="1" stop-color="#5a2f16"/></linearGradient></defs>'
+# renkli simgeler, 64 birimlik karede
+R={'altin':'<circle cx="32" cy="32" r="27" fill="url(#g)" stroke="#6a3a08" stroke-width="3"/><circle cx="32" cy="32" r="20" fill="none" stroke="#a8660f" stroke-width="2.5"/><path d="M32 17l4.6 10.4L47 32l-10.4 4.6L32 47l-4.6-10.4L17 32l10.4-4.6z" fill="#fff3c0" stroke="#a8660f" stroke-width="1.5"/>',
+'tilsim':'<path d="M18 16Q32-4 46 16" fill="none" stroke="#c98a3a" stroke-width="3.5"/><path d="M32 11L52 19V34Q51 51 32 60Q13 51 12 34V19Z" fill="url(#g)" stroke="#5a2f08" stroke-width="2.5"/><path d="M32 18L45 23.500V34Q44 46 32 52.500Q20 46 19 34V23.500Z" fill="url(#t)" stroke="#0b3a37" stroke-width="2"/><path d="M32 25C39 33 38 36 38 38A6 6 0 0 1 26 38C26 35 29 33 32 25Z" fill="#fff3c0"/>',
+'tac':'<path d="M8 20L20 32L32 11L44 32L56 20L51 50H13Z" fill="url(#g)" stroke="#6a3a08" stroke-width="3" stroke-linejoin="round"/><path d="M14 44H50" stroke="#a8660f" stroke-width="3"/><circle cx="32" cy="35" r="4.500" fill="#e2402c" stroke="#6a1208" stroke-width="1.500"/><circle cx="8" cy="18" r="4" fill="#ffe08a" stroke="#6a3a08" stroke-width="2"/><circle cx="56" cy="18" r="4" fill="#ffe08a" stroke="#6a3a08" stroke-width="2"/><circle cx="32" cy="9" r="4.500" fill="#ffe08a" stroke="#6a3a08" stroke-width="2"/>',
+'kese':'<path d="M24 21Q8 32 9 46Q10 59 32 59Q54 59 55 46Q56 32 40 21Z" fill="url(#d)" stroke="#2e1406" stroke-width="3"/><path d="M21 7Q26 11 32 7Q38 11 43 7L40 20H24Z" fill="url(#d)" stroke="#2e1406" stroke-width="3" stroke-linejoin="round"/><path d="M22 21H42" stroke="#ffcf6a" stroke-width="4.500" stroke-linecap="round"/><circle cx="32" cy="41" r="10.500" fill="url(#g)" stroke="#6a3a08" stroke-width="2.500"/>'}
 S={'x':'M7 7L25 25M25 7L7 25','menu':'M6 9H26M6 16H26M6 23H26'}
 if __name__=='__main__':
     with sync_playwright() as p:
@@ -37,4 +43,6 @@ if __name__=='__main__':
             s.screenshot(path=C+ad+'.png',omit_background=True,clip=dict(x=0,y=0,width=w+2*d,height=h+2*d))
         for ad,y in S.items():
             open('/tmp/kor.html','w').write(f'<body style="margin:0;background:transparent"><svg width="32" height="32" style="display:block"><path d="{y}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>'); s.goto('file:///tmp/kor.html'); s.screenshot(path=C+ad+'.png',omit_background=True,clip=dict(x=0,y=0,width=32,height=32))
+        for ad,y in R.items():
+            open('/tmp/kor.html','w').write(f'<body style="margin:0;background:transparent"><svg width="64" height="64" style="display:block">{G}{y}</svg>'); s.goto('file:///tmp/kor.html'); s.screenshot(path=C+ad+'.png',omit_background=True,clip=dict(x=0,y=0,width=64,height=64))
         b.close()
