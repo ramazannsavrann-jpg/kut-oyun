@@ -77,7 +77,52 @@ def rune(g):
     zemin(g,'#ffc02c','#5c2408',14)
     for w,k in((22,(.2,.06,.02)),(11,(1,.97,.8))):
         g.set_line_width(w); g.set_line_cap(c.LINE_CAP_ROUND); g.set_line_join(c.LINE_JOIN_ROUND); g.set_source_rgb(*k); g.move_to(60,42); g.line_to(60,150); g.move_to(132,42); g.line_to(132,150); g.move_to(60,70); g.line_to(132,122); g.move_to(132,70); g.line_to(60,122); g.stroke()
-for f in(alp1,alp2,avci1,avci2,kam1,kam2,ocakli1,ocakli2,blade,guard,falcon,sniper,storm,beast,lava,rune):
+# ---- dördüncü, beşinci, altıncı yetenekler ----
+def ok_yukari(g,x,y,s,a,b): doldur(g,cokgen(g,[(x,y-30*s),(x+26*s,y-2*s),(x+11*s,y-2*s),(x+11*s,y+26*s),(x-11*s,y+26*s),(x-11*s,y-2*s),(x-26*s,y-2*s)]),a,b,kal=4)
+def alp4(g):
+    zemin(g,'#8fc4ff','#0e2a6a',12)
+    for x,y,s in((52,84,.62),(140,84,.62)): doldur(g,kalkan(g,x,y,s),'#cfe4ff','#3a6cb8',kal=5)
+    doldur(g,kalkan(g,96,108,.9),'#ffffff','#6ca0e0'); ok_yukari(g,96,108,1,'#ffe08a','#e08a18')
+def alp5(g):
+    zemin(g,'#ffd04a','#6a1a08',0,120,120); doldur(g,kalkan(g,112,112,.86),'#a8b4c8','#4c566c'); g.new_path(); g.move_to(120,58); g.line_to(104,96); g.line_to(122,112); g.line_to(106,160); g.set_source_rgb(1,.93,.5); g.set_line_width(9); g.stroke(); doldur(g,cokgen(g,don(KIL,2.35,78,74,.92)),'#ffffff','#a9b4c8'); parla(g,114,104,36,'#fff0a0')
+def alp6(g):
+    zemin(g,'#ffa83c','#4a1a0a',0,30,160)
+    for k,(x,hh) in enumerate(((44,34),(78,56),(116,84),(152,112))): doldur(g,cokgen(g,[(x-20,164),(x-6,164-hh*.7),(x+6,164-hh),(x+14,164-hh*.55),(x+24,164)]),'#ffe9a8','#b0561a',kal=5)
+def kam4(g):
+    zemin(g,'#5cf0dc','#0a3a4a',14); parla(g,96,100,86,'#b8fff4',.6)
+    for a in(-.9,-.45,0,.45,.9): doldur(g,cokgen(g,don([(0,-74),(9,-58),(7,-14),(-7,-14),(-9,-58)],a,96,122,1)),'#ffffff','#3cc4c0',kal=4)
+    ok_yukari(g,96,130,1.05,'#ffe08a','#e08a18')
+def kam5(g):
+    zemin(g,'#7a5cff','#16083c',0,96,96); P=[(48,136),(96,58),(148,122)]
+    g.set_line_cap(c.LINE_CAP_ROUND)
+    for w,k in((20,(.1,.02,.25)),(10,(.55,.97,1))):
+        g.set_line_width(w); g.set_source_rgb(*k); g.move_to(*P[0]); g.line_to(*P[1]); g.line_to(*P[2]); g.set_dash([14,14]); g.stroke(); g.set_dash([])
+    for x,y in P: parla(g,x,y,40,'#50e8ff',1)
+def kam6(g):
+    zemin(g,'#8df05a','#0c4424',0)
+    for r,w in((74,12),(52,6)): g.arc(96,96,r,0,2*pi); g.set_source_rgba(1,1,.85,.9); g.set_line_width(w); g.stroke()
+    doldur(g,cokgen(g,[(84,60),(108,60),(108,84),(132,84),(132,108),(108,108),(108,132),(84,132),(84,108),(60,108),(60,84),(84,84)]),'#ffffff','#a8f0a0',(.02,.25,.12),kal=5)
+def avci4(g):
+    zemin(g,'#c8f25a','#2a4a0c',0,40,96); g.set_line_cap(c.LINE_CAP_ROUND)
+    for w,k in((20,(.12,.2,.02)),(10,(1,1,.9))):
+        g.set_line_width(w); g.set_source_rgb(*k)
+        for y,x1,r in((70,118,20),(100,146,18),(132,104,16)): g.new_sub_path(); g.move_to(30,y); g.line_to(x1,y); g.arc_negative(x1,y-r,r,pi/2,-pi*.9); g.stroke()
+def avci5(g):
+    zemin(g,'#a6f03c','#123a10',0,130,60); doldur(g,cokgen(g,don(OKC,-2.35,104,96,1.25)),'#f4ffd8','#7ab020',kal=5)
+    for x,y,s in((52,120,1),(72,152,.7),(36,84,.6)):
+        def f(x=x,y=y,s=s): g.move_to(x,y-24*s); g.curve_to(x+18*s,y,x+16*s,y+20*s,x,y+20*s); g.curve_to(x-16*s,y+20*s,x-18*s,y,x,y-24*s); g.close_path()
+        doldur(g,f,'#e8ff8a','#3c9a10',(.05,.2,.02),4)
+def avci6(g):
+    zemin(g,'#5ae0f0','#0a2a4a',0,150,40)
+    for r in(20,36): g.save(); g.translate(82,112); g.rotate(-.78); g.scale(.45,1); g.arc(0,0,r*1.7,0,2*pi); g.restore(); g.set_source_rgba(1,1,1,.75); g.set_line_width(6); g.stroke()
+    iz(g,20,172,140,52,20,'#ffffff'); doldur(g,cokgen(g,don(OKC,-2.356,116,76,1.3)),'#ffffff','#e8a030',kal=5)
+def ocakli4(g):
+    zemin(g,'#ffb03c','#5a1206',12); doldur(g,cokgen(g,[(34,128),(158,128),(144,156),(48,156)]),'#8a94a8','#3c4456'); doldur(g,cokgen(g,don(KIL,1.2,96,92,.95)),'#fff4c0','#ff7a18'); 
+    for x,y,r in((60,60,20),(136,58,26),(150,96,14),(98,50,14)): parla(g,x,y,r,'#ffe060',1)
+def ocakli5(g): zemin(g,'#ff7a2c','#3a0a10',0,40,150); iz(g,10,176,112,74,34,'#ffe0a0'); doldur(g,cekic(g,.85,112,84,.98),'#f0f4fa','#5c6478')
+def ocakli6(g):
+    zemin(g,'#ff5a1c','#2a0808',0,96,40); iz(g,96,4,96,96,46,'#ffd060'); doldur(g,cekic(g,3.1416,96,72,.72),'#f0f4fa','#5c6478'); doldur(g,cokgen(g,[(20,164),(46,118),(66,136),(80,112),(96,130),(112,112),(126,136),(146,118),(172,164)]),'#c88a5a','#4a2018',kal=5); parla(g,96,116,46,'#ffe060',1)
+for f in(alp1,alp2,avci1,avci2,kam1,kam2,ocakli1,ocakli2,blade,guard,falcon,sniper,storm,beast,lava,rune,alp4,alp5,alp6,kam4,kam5,kam6,avci4,avci5,avci6,ocakli4,ocakli5,ocakli6):
     s=c.ImageSurface(c.FORMAT_ARGB32,N,N); g=c.Context(s); g.save(); f(g); g.restore(); g.reset_clip()
     l=c.LinearGradient(0,0,0,110); l.add_color_stop_rgba(0,1,1,1,.3); l.add_color_stop_rgba(1,1,1,1,0); g.save(); g.arc(96,96,95,0,2*pi); g.clip(); g.scale(1,.6); g.arc(96,40,92,0,2*pi); g.set_source(l); g.fill(); g.restore()
     g.new_path(); g.arc(96,96,90,0,2*pi); g.set_line_width(9); l=c.LinearGradient(0,0,0,192); l.add_color_stop_rgb(0,1,.9,.6); l.add_color_stop_rgb(1,.5,.28,.08); g.set_source(l); g.stroke(); s.write_to_png(f'{O}/{f.__name__}.png')
