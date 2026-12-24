@@ -68,14 +68,14 @@ namespace Kut
         public static Color Renk(string h, float a = 1) { ColorUtility.TryParseHtmlString(h, out var c); c.a = a; return c; }
     }
 
-    /// Bütün yazılar: Resources/yazilar.txt (anahtar, İngilizce, Türkçe). Telefonun dilinde açılır.
+    /// Bütün yazılar: Resources/yazilar.txt (anahtar, İngilizce, Türkçe). Yeni kurulumda İngilizce açılır; önceden Türkçe oynayan Türkçe kalır.
     public static class Dil
     {
         static Dictionary<string, string[]> T; public static int Sec = -1;
         static void Yukle()
         {
             if (T != null) return; T = new(); foreach (var d in new[] { "yazilar", "yazilar2" }) foreach (var s in Resources.Load<TextAsset>(d).text.Split('\n')) { var p = s.TrimEnd('\r').Split('\t'); if (p.Length > 2) T[p[0]] = new[] { p[1], p[2] }; }
-            if (Sec < 0) Sec = PlayerPrefs.GetInt("kut.dil", Application.systemLanguage == SystemLanguage.Turkish ? 1 : 0);
+            if (Sec < 0) Sec = PlayerPrefs.GetInt("kut.dil", Application.systemLanguage == SystemLanguage.Turkish && PlayerPrefs.HasKey("kut.karakter") ? 1 : 0);
         }
         public static string Al(string k, params object[] v) { Yukle(); if (!T.TryGetValue(k, out var s)) return k; var o = s[Sec]; for (int i = 0; i + 1 < v.Length; i += 2) o = o.Replace("{" + v[i] + "}", v[i + 1].ToString()); return o; }
         public static void Degistir() { Yukle(); Sec = 1 - Sec; PlayerPrefs.SetInt("kut.dil", Sec); }

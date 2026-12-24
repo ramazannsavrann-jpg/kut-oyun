@@ -4,7 +4,7 @@ Bu notu okuyan Claude: işe buradan devam et. Son güncelleme 24 Aralık 2026. K
 
 ## Oyun ne
 
-Metin2 ve Knight Online tarzında, tasarımı bize özgü, **yalnız telefon için** çok oyunculu rol yapma oyunu. Ana dil İngilizce, Türkçe de duruyor, telefonun dilinde açılıyor. Önce App Store, sonra Android. Oyun bir bütün olarak bitmeden mağazaya gönderilmeyecek.
+Metin2 ve Knight Online tarzında, tasarımı bize özgü, **yalnız telefon için** çok oyunculu rol yapma oyunu. Ana dil İngilizce, Türkçe de duruyor, yeni kurulumda İngilizce açılıyor. Önce App Store, sonra Android. Oyun bir bütün olarak bitmeden mağazaya gönderilmeyecek.
 
 Bütün sistemlerin listesi ve aşamalar: [YOL_HARITASI.md](YOL_HARITASI.md). Satış planı herkese açık depoya konmadı, kullanıcıdaki `KUT sistem listesi ve yol haritasi.md` dosyasında duruyor; gerekince ondan iste.
 
@@ -67,6 +67,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 **Sürüm 9 (0.1.9):** takım 8 kişi (`TakimBoy`, önerilen 2 Alp 2 Avcı 2 Ocaklı 2 Kam, `TakimDoldur`). Harita başına dört dev (`Diyar.devler`: Bekçi ve Ata), en az 4 kişi, 4 dakikada geri doğar, can azalınca yardımcı çağırır (`DevCagir`); oyuncu düşse de takım dövüşür. Rakip takım (`RakipAkli`) boştaki devi keser. Dev yalnız dokunulunca hedef olur, alan vuruşu ve çekme yeteneği değmez. Çanta: gerçek görseller (`araclar/gercek/esya.py` + `esya_renk.py` -> `Resources/Esya`), yeni işareti `Esya.y`. Sesler `araclar/gercek/ses.py` (Kenney Impact Sounds CC0 + üretilmiş kiriş ve rüzgâr) -> `Resources/Ses`. Sınama: `-poz 5` dev dövüşü (`-kisa 1`: oyuncu düşürülür), `-poz 6` takım, rakip, çanta.
 
 **Sürüm 14 (0.1.14):** bıçakla başlangıç (`Esya.b`, `Oyun.El`, `Model.Bicak`; parçaları `GercekKur.SilahHazirla` hazırlar), ilk görevden sonra araya giren silah görevi (`SilahGorev`, numaraları kaydırmaz), dükkân (`Dukkan.cs`, `Arayuz4.cs`, yerler `Kural.D.dukkan`, tezgâhlar `GercekKur.Tezgahlar`, modeller `araclar/gercek/dukkan.py`). Dükkân yalnız düz eşya satar, fiyat `SilahFiyat` x `YerOran`. Takım deneyimi arttı: 12. seviyede her ikili yalnızdan %23-39 hızlı (3 tekrar, aynı eşya, `-poz 10 -tekrar 3`). "Takımdan çık" tuşu. Sınama: `-poz 11`.
+
+**Sürüm 15 (0.1.15):** 0.1.14'teki dükkân tezgâhları demirci penceresinin görüşünü kapatıyordu, kamera açısı haritaya göre ayrıldı (`Dongu.cs`). Yeni kurulum İngilizce açılır; önceden Türkçe oynayan Türkçe kalır. `OyunKur.Dene -dil 0` İngilizce dener. Menülerin yeni görünümü için üç tasarım kullanıcıya gösterildi, seçmeden oyuna konmaz.
 
 **Sürüm 13 (0.1.13):** takım gücü puanla büyür (`GucOran`, %12-30, 60 sn). Dev canları altı yetenekle yeniden ölçülüp artırıldı (`-poz 5` artık altı yeteneği de kullanır). `-poz 10`: 1, 2, 3 kişiyle seviye kasma ve akçe geliri. Mana eklenmeyecek (kullanıcı kararı).
 
