@@ -55,7 +55,7 @@ chief.ak	White Wolf Chief	Ak Kurt Başı
 chief.obur	Obur Chief	Obur Başı
 chief.buz	Ice Shard Chief	Buzul Başı
 chief.arcura	Old Archura	Koca Arçura
-o.gec	Take the Road Stone to Giant's Shoulder	Yol Taşı'ndan Devin Omzu'na geç
+o.gec	Go through the Road Stone	Yol Taşı'ndan Devin Omzu'na geç
 o.ak	Hunt 14 White Wolves	14 ak kurt avla
 o.obur	Slay 14 Oburs. Leave the red circle!	14 obur devir. Kırmızı daireden kaç!
 o.buz	Break 12 Ice Shards. They burst when they fall!	12 buzul kır. Kırılınca patlar, uzaklaş!
