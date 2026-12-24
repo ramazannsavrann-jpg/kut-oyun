@@ -12,17 +12,20 @@ namespace Kut
         public static string Kayitli { get => PlayerPrefs.GetString("kut.karakter", ""); set { PlayerPrefs.SetString("kut.karakter", value); PlayerPrefs.Save(); } }
         void KarakterBul() { if (Kural.Siniflar.ContainsKey(Kayitli)) secili = Kayitli; else secili = Kural.Sira.OrderByDescending(KayitliSeviye).First(); }
 
-        // ---- takım: oyuncu kendisi kurar, en çok dört kişi ----
-        public const int TakimBoy = 4; static readonly float[] TakimPay = { 1, 1.05f, 1.1f, 1.15f };
-        /// Takım kalabalıklaştıkça yaratıktan gelen deneyim artar: 2 kişi 1.05, 3 kişi 1.1, 4 kişi 1.15, dördü de aynı klandansa 1.2
-        public bool KlanTakimi => Klan != "" && takim.Count >= 3 && takim.All(b => KlanUye.Contains(b.ad)); public float TakimDeneyim => KlanTakimi ? 1.2f : TakimPay[Mathf.Min(takim.Count, 3)];
+        // ---- takım: oyuncu kendisi kurar, en çok sekiz kişi ----
+        public const int TakimBoy = 8, YoldasSay = TakimBoy - 1; static readonly float[] TakimPay = { 1, 1.05f, 1.1f, 1.15f, 1.2f, 1.25f, 1.3f, 1.35f };
+        /// Takım kalabalıklaştıkça yaratıktan gelen deneyim artar: 2 kişi 1.05 … 8 kişi 1.35; en az dört kişi ve hepsi aynı klandansa bir basamak fazla (4 kişi 1.2, 8 kişi 1.4)
+        public bool KlanTakimi => Klan != "" && takim.Count >= 3 && takim.All(b => KlanUye.Contains(b.ad)); public float TakimDeneyim => TakimPay[Mathf.Min(takim.Count, YoldasSay)] + (KlanTakimi ? .05f : 0);
         /// Hasar payı: deneyim ve ganimet indirilen cana göre bölünür. Takım tek kişi sayılır, kendi içinde bölünmez.
         public float Pay(Mob e) { float t = 0, b = 0; foreach (var (k, v) in e.hasar) { t += v; if (Bizden(k)) b += v; } return t > 0 ? b / t : 1; }
-        void TakimKur() { var ad = PlayerPrefs.GetString("kut.takimAd", "").Split(',', StringSplitOptions.RemoveEmptyEntries); foreach (var b in bot) if (ad.Contains(b.ad) && takim.Count < 3) Kat(b); }
-        void Kat(Bot b) { b.takim = true; b.olu = false; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
+        void TakimKur() { var ad = PlayerPrefs.GetString("kut.takimAd", "").Split(',', StringSplitOptions.RemoveEmptyEntries); foreach (var b in bot) if (ad.Contains(b.ad) && takim.Count < YoldasSay) Kat(b); }
+        void Kat(Bot b) { b.takim = true; b.devT = null; b.olu = false; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
         void TakimYaz() { PlayerPrefs.SetString("kut.takimAd", string.Join(",", takim.Select(b => b.ad))); PlayerPrefs.Save(); }
-        public bool Davet(Bot b) { if (P == null || b.takim || takim.Count >= 3) return false; Kat(b); if (Klan != "") KlanEkle(b.ad); TakimYaz(); ui.Haber(Dil.Al("joined", "n", b.ad), "#9ff0a8"); ui.Ses("seviye"); return true; }
+        public bool Davet(Bot b) { if (P == null || b.takim || takim.Count >= YoldasSay) return false; Kat(b); if (Klan != "") KlanEkle(b.ad); TakimYaz(); ui.Haber(Dil.Al("joined", "n", b.ad), "#9ff0a8"); ui.Ses("seviye"); return true; }
         public void Cikar(Bot b) { if (!b.takim) return; b.takim = b.olu = false; b.t = null; takim.Remove(b); foreach (var e in dusman) if (e.hedef == b) e.hedef = null; TakimYaz(); }
+        /// Önerilen kadro: her sınıftan iki kişi (oyuncu dahil)
+        public int KacVar(string c) => takim.Count(b => b.cls.ad == c) + (P.cls.ad == c ? 1 : 0);
+        public void TakimDoldur() { if (takim.Count >= YoldasSay) { foreach (var b in takim.ToList()) Cikar(b); return; } while (takim.Count < YoldasSay) { var c = Kural.Sira.OrderBy(KacVar).FirstOrDefault(q => KacVar(q) < 2); var b = c == null ? null : bot.FirstOrDefault(q => q.cls.ad == c && !q.takim); if (b == null) break; Davet(b); } }
         // sınama için: takımı üç farklı rolle doldurur ya da dağıtır
         public void TakimDegis() { if (takim.Count > 0) { foreach (var b in takim.ToList()) Cikar(b); return; } foreach (var c in Kural.Sira) if (c != P.cls.ad) Davet(bot.First(q => q.cls.ad == c && !q.takim)); }
 
@@ -47,7 +50,7 @@ namespace Kut
         }
         float TakimCan(Bot b) => Mathf.Round(b.cls.hp * (1 + (P.lvl - 1) * .13f) * 1.5f);
         // yürürken dizilim: Alp önde, Ocaklı yanda, Kam ve Avcı arkada
-        (float x, float z) Yeri(Bot b) { var (yan, on) = b.cls.ad switch { "alp" => (-.8f, 2.6f), "ocakli" => (2, .7f), "kam" => (-1.5f, -2.4f), _ => (1.6f, -2.7f) }; float s = Mathf.Sin(P.rot), c = Mathf.Cos(P.rot); return (P.x + s * on + c * yan, P.z + c * on - s * yan); }
+        (float x, float z) Yeri(Bot b) { var (yan, on) = b.cls.ad switch { "alp" => (-.8f, 2.6f), "ocakli" => (2, .7f), "kam" => (-1.5f, -2.4f), _ => (1.6f, -2.7f) }; int si = 0; foreach (var q in takim) { if (q == b) break; if (q.cls == b.cls) si++; } if (si > 0) { yan = -yan * 1.9f; on -= .9f * si; } float s = Mathf.Sin(P.rot), c = Mathf.Cos(P.rot); return (P.x + s * on + c * yan, P.z + c * on - s * yan); }
         void BotYuru(Bot b, float gx, float gz, float pay, float hiz, float dt)
         {
             float d = Mathf.Sqrt((gx - b.x) * (gx - b.x) + (gz - b.z) * (gz - b.z)); if (d <= pay) { b.takil = 0; return; } float a = Mathf.Atan2(gx - b.x, gz - b.z), h = Mathf.Min(hiz * dt, d); b.rot += Kural.Sar(a - b.rot) * Mathf.Min(1, dt * 10); b.mv = 1; Adim(b, Mathf.Sin(a) * h, Mathf.Cos(a) * h, Zemin.Buyuk, true); b.takil = d > b.ld - .4f * dt * hiz ? b.takil + dt : 0; b.ld = d; if (b.takil > .5f) Adim(b, Mathf.Cos(a) * h * 1.3f * b.yan, -Mathf.Sin(a) * h * 1.3f * b.yan, Zemin.Buyuk, true); if (b.takil > 2) { b.takil = 0; b.yan = -b.yan; }
@@ -56,9 +59,9 @@ namespace Kut
         {
             if (Tank(P) && b == takim[0] && (cekT -= dt) < 0) { cekT = 2.5f; foreach (var e in dusman) if (!e.olu && !e.ozel && e.tur.spd > 0 && e.hedef is Bot { takim: true } && U(e, P) < 5.5f && Pesinde < 5) { e.hedef = P; e.kovT = 0; } }
             b.cd -= dt; b.becT -= dt; b.yaraT += dt; b.act = Mathf.Max(0, b.act - dt); b.mv = 0; float mx = TakimCan(b); if (mx != b.max) { b.hp *= mx / b.max; b.max = mx; b.lv = P.lvl; }
-            if (b.olu) { if ((b.yatT += dt) > 9) { b.olu = false; b.hp = b.max * .6f; var (x, z) = Yeri(b); Koy(b, x, z); fx.Isik(b.x, b.z, "#8df0a8"); } return; }
-            if (b.yaraT > 4) b.hp = Mathf.Min(b.max, b.hp + b.max * .06f * dt); float up = U(b, P); if (up > 24) { var (x, z) = Yeri(b); Koy(b, x, z); up = 3; b.t = null; }
-            string c = b.cls.ad; if (b.t != null && (!Gecerli(b.t, 20) || up > 13)) b.t = null; if (P.savas && Gecerli(P.kilit, 14)) { if (c != "alp" || b.t == null) b.t = P.kilit; } else if (b.t != null && b.t.tur.ad == "vein") b.t = null;
+            if (b.olu) { if ((b.yatT += dt) > 9) { b.olu = false; b.hp = b.max * .6f; var (x, z) = Yeri(b); /* takım hâlâ dev kesiyorsa onların yanında kalkar */ var es = takim.FirstOrDefault(q => q != b && !q.olu && q.t is { olu: false } && q.t.tur.dev && Bizden(q.t.hedef)); if (es != null) { b.t = es.t; float ka2 = Mathf.Atan2(es.x - es.t.x, es.z - es.t.z); x = es.t.x + Mathf.Sin(ka2) * 8; z = es.t.z + Mathf.Cos(ka2) * 8; } Koy(b, x, z); fx.Isik(b.x, b.z, "#8df0a8"); } return; }
+            if (b.yaraT > 4) b.hp = Mathf.Min(b.max, b.hp + b.max * .06f * dt); float up = U(b, P); bool devde = b.t is { olu: false } && b.t.tur.dev && Bizden(b.t.hedef) && U(b, b.t) < 18; if (up > 24 && !devde) { var (x, z) = Yeri(b); Koy(b, x, z); up = 3; b.t = null; }
+            string c = b.cls.ad; if (b.t != null && !devde && (!Gecerli(b.t, 20) || up > 13)) b.t = null; if (P.savas && Gecerli(P.kilit, 14)) { if (!(devde && P.kilit.tur.dev == false && up > 13) && (c != "alp" || b.t == null)) b.t = P.kilit; } else if (b.t != null && b.t.tur.ad == "vein") b.t = null;
             if (b.t == null && up < 11 && !P.olu) b.t = dusman.Where(e => e.tur.ad != "vein" && Gecerli(e, 12) && Bizden(e.hedef)).OrderBy(e => U(e, b)).FirstOrDefault();
             // Alp başkasına saldıranı üstüne çeker
             if (c == "alp") { var k = dusman.Where(e => !e.olu && e.tur.spd > 0 && Bizden(e.hedef) && e.hedef != b && U(e, b) < 9 && Gecerli(e, 14)).OrderBy(e => U(e, b)).FirstOrDefault(); if (k != null) { if (b.t == null || b.t.hedef == b && !b.t.tur.dev || b.t.tur.ad == "vein") b.t = k; if (b.becT < 0) { b.becT = 7; b.act = .4f; fx.Halka(b.x, b.z, 7, "#ffd76a", .6f); foreach (var e in dusman) if (!e.olu && e.tur.spd > 0 && !e.ozel && U(e, b) < 7 && Bizden(e.hedef)) { e.hedef = b; e.kovT = 0; } } } }
@@ -83,14 +86,27 @@ namespace Kut
             if (e.tur.spd <= 0 || !Bizden(kim) && e.hedef != null) return; if (e.hedef == null) { Canli h = kim; if (Bizden(kim) && !Tank(kim)) { var t = takim.FirstOrDefault(b => Tank(b) && !b.olu && U(b, e) < 8); if (t != null && UnityEngine.Random.value < .65f) h = t; } e.hedef = h; e.kovT = 0; } else if (Tank(kim) && !Tank(e.hedef) && !e.ozel && (kim == P || UnityEngine.Random.value < .5f)) { e.hedef = kim; e.kovT = 0; }
         }
         // ---- takım devi ----
-        public const int DevKisi = 3;
+        public const int DevKisi = 4, DevDon = 240;
         /// Son altı saniyede bu deve kaç ayrı kişi vurdu
         public int DevVuran(Mob e) => e.vuran.Count(v => gecen - v.Value < 6 && !v.Key.olu);
         public bool KabukKapali(Mob e) => e.tur.dev && DevVuran(e) < DevKisi;
-        void DevDogur() { var d = Kural.D; Dogur(d.dev, d.devYer.x, d.devYer.y, d.devLv, null); }
+        void DevDogur(int n, bool yeni = false) { var (t, x, z, lv) = Kural.D.devler[n]; var e = Dogur(t, x, z, lv, null); e.devNo = n; if (yeni) ui.Haber(Dil.Al("giantBack", "n", e.ad), "#c79bff"); }
+        void DevlerDogur() { rakip = null; rakipT = 45; for (int i = 0; i < Kural.D.devler.Length; i++) DevDogur(i); }
+        /// Dev hedefini yitirince pes etmez: yuvasının yakınında dövüşen en yakın kişiye döner, kimse kalmadıysa bırakır
+        Canli DevHedef(Mob e) { bool Olur(Canli c, bool olu) => !olu && c != e.hedef && (c.x - e.hx) * (c.x - e.hx) + (c.z - e.hz) * (c.z - e.hz) < 196 && e.vuran.TryGetValue(c, out var t) && gecen - t < 12; var l = takim.Where(b => Olur(b, b.olu)).Cast<Canli>().Concat(bot.Where(b => b.devT == e && Olur(b, b.olu))); if (Olur(P, P.olu)) l = l.Append(P); return l.OrderBy(c => U(c, e) - (Tank(c) ? 4 : 0)).FirstOrDefault(); }
+        /// Canı azaldıkça küçük taş yaratıkları yardıma çağırır; dev devrilince onlar da dağılır
+        void DevCagir(Mob e) { while (e.dalga < 2 && e.hp / e.max < (e.dalga == 0 ? .66f : .33f)) { e.dalga++; fx.Halka(e.x, e.z, 7, "#ff8a26", .7f); ui.Ses("yer"); sars = Mathf.Max(sars, .25f); float a0 = R(0, 6.28f); for (int i = 0; i < 3; i++) { float a = a0 + i * 2.094f; var y = Dogur(Zemin.No > 0 ? "buz" : "yonga", e.x + Mathf.Sin(a) * 4, e.z + Mathf.Cos(a) * 4, Mathf.Max(1, e.lv - 5), null); y.sahip = e; y.hedef = e.hedef ?? P; y.cd = R(.8f, 1.6f); } } }
+        // ---- rakip takım: takımda olmayan yapay oyuncular ara sıra başka bir devi keser ----
+        Mob rakip; float rakipT = 45; public Mob Rakip => rakip;
+        void RakipAkli(float dt)
+        {
+            if (rakip != null) { if (rakip.olu || !dusman.Contains(rakip) || !bot.Any(b => b.devT == rakip)) { foreach (var b in bot) b.devT = null; rakip = null; rakipT = R(60, 110); } return; }
+            if ((rakipT -= dt) > 0) return; rakipT = 15; var d = dusman.Where(e => e.tur.dev && !e.olu && e.hedef == null && U(e, P) > 14 && P.kilit != e).OrderBy(_ => UnityEngine.Random.value).FirstOrDefault(); if (d == null) return;
+            var l = bot.Where(b => !b.takim).GroupBy(b => b.cls.ad).SelectMany(g => g.OrderBy(b => b.i).Select((b, n) => (b, n))).OrderBy(q => q.n).Take(5).Select(q => q.b).ToList(); if (l.Count < DevKisi) return; rakip = d; foreach (var b in l) { b.devT = d; b.t = null; } ui.Haber(Dil.Al("rivalGo", "n", d.ad), "#9fc4ff");
+        }
         void DevDus(Mob e)
         {
-            string ak = "kut.dev." + e.tur.ad; bool ilk = PlayerPrefs.GetInt(ak, 0) == 0; PlayerPrefs.SetInt(ak, 1); int t = Mathf.Max(Kural.KademeOf(P.lvl), Kural.KademeOf(e.lv)); if (Kusam.Seviye[t] > P.lvl + 3) t--; if (ilk || UnityEngine.Random.value < .6f) Sacil(e, Kusam.Yap(ilk ? 0 : UnityEngine.Random.Range(0, 8), t, 4, 4)); else Sacil(e, Kusam.Yap(UnityEngine.Random.Range(0, 8), t, 3)); for (int i = 0; i < 2; i++) Sacil(e, Kusam.Dussun(P.lvl + 1, 40, null)); P.pot = Mathf.Min(99, P.pot + 5);
+            string ak = "kut.dev." + e.tur.ad; bool ilk = PlayerPrefs.GetInt(ak, 0) == 0; PlayerPrefs.SetInt(ak, 1); int t = Mathf.Max(Kural.KademeOf(P.lvl), Kural.KademeOf(e.lv)); if (Kusam.Seviye[t] > P.lvl + 3) t--; float ks = e.tur.ad.EndsWith("ata") ? .6f : .25f; if (ilk || UnityEngine.Random.value < ks) Sacil(e, Kusam.Yap(ilk ? 0 : UnityEngine.Random.Range(0, 8), t, 4, 4)); else Sacil(e, Kusam.Yap(UnityEngine.Random.Range(0, 8), t, 3)); for (int i = 0; i < 2; i++) Sacil(e, Kusam.Dussun(P.lvl + 1, 40, null)); P.pot = Mathf.Min(99, P.pot + 5);
         }
         /// Seviye farkı: zayıf yaratık daha çabuk düşer ve daha az acıtır
         float Ustun(Mob e) => e.tur.bas ? 1 : 1 + Mathf.Clamp(P.lvl - e.lv - (e.sefi ? 2 : 0), 0, 12) * .13f;

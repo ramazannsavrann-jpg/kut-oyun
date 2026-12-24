@@ -15,6 +15,9 @@ Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
 | Obur | Night Demon | nubux | CC-BY 3.0 | https://opengameart.org/content/night-demon |
 | Arçura | Forest Monster | CDmir (Čestmír Dammer) | CC0 | https://opengameart.org/content/forest-monster |
 | Dövüş hareketleri | Humanoid SoulsLike Animations | Gres | CC0 | https://opengameart.org/content/humanoid-soulslike-animations |
+| Vuruş sesleri | Impact Sounds | Kenney | CC0 | https://kenney.nl/assets/impact-sounds |
 | Zemin, kaya, ağaç, eşya | Poly Haven | Poly Haven | CC0 | https://polyhaven.com |
+
+Çantadaki zırh, miğfer, eldiven, çizme ve silah görselleri aynı kahraman modellerinden çizildi; Avcı ve Kam görselleri bu yüzden CC-BY-SA 3.0 taşır.
 
 Modeller telefon için sadeleştirildi, iskeletleri ortaklaştırıldı (`araclar/gercek/`). CC-BY-SA olanların değiştirilmiş hali aynı lisansla burada duruyor. Mağazaya çıkmadan önce CC-BY-SA modellerin durumu netleştirilmeli.

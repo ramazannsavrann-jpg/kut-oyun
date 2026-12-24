@@ -1,4 +1,4 @@
-using System.Collections.Generic; using UnityEngine; using UnityEngine.UI;
+using System.Collections.Generic; using System.Linq; using UnityEngine; using UnityEngine.UI;
 
 namespace Kut
 {
@@ -14,7 +14,7 @@ namespace Kut
             for (int d = 0; d < 2; d++)
             {
                 var kat = Kutu(bAlan, "Kat" + d, Vector2.zero, Vector2.one, 0, 0, 0, 0); bKat[d] = kat.gameObject; foreach (var v in Kural.Diyarlar[d].damarlar) { var p = HaritaYeri(v.x, v.y); Boya(Kose(kat, "Damar", new(.5f, .5f), p.x, p.y, 8, 8), Kural.Renk("#ff9a3a"), daire); }
-                foreach (var (k, x, z, renk) in Kural.Diyarlar[d].yerler) { var p = HaritaYeri(x, z); var n = Kose(kat, k, new(.5f, .5f), p.x, p.y, 12, 12); Boya(n, Kural.Renk(renk), daire); Boya(Kutu(n, "k", Vector2.zero, Vector2.one, -1, -1, -1, -1), Koyu, halka); var t = Yazi(Kose(kat, k + "Y", new(.5f, .5f), p.x, p.y + 16, 150, 20), "", 15, Mur, TextAnchor.MiddleCenter, null, true); yerAd.Add((t, k)); }
+                foreach (var (k, x, z, renk) in Kural.Diyarlar[d].yerler.Concat(Kural.Diyarlar[d].devler.Select(v => ("place." + v.tur, v.x, v.z, "#b272f5")))) { var p = HaritaYeri(x, z); var n = Kose(kat, k, new(.5f, .5f), p.x, p.y, 12, 12); Boya(n, Kural.Renk(renk), daire); Boya(Kutu(n, "k", Vector2.zero, Vector2.one, -1, -1, -1, -1), Koyu, halka); var t = Yazi(Kose(kat, k + "Y", new(.5f, .5f), p.x, p.y + 16, 150, 20), "", 15, Mur, TextAnchor.MiddleCenter, null, true); yerAd.Add((t, k)); }
             }
             bGorev = Kose(bAlan, "Gorev", new(.5f, .5f), 0, 0, 34, 34); Boya(bGorev, Kural.Renk("#ffd23f"), halka); bBen = Kose(bAlan, "Ben", new(.5f, .5f), 0, 0, 24, 24); Boya(bBen, Color.white, Simge("ok")); bA = Yazi(Kose(buyuk, "A", new(.5f, .5f), 0, -214, 380, 24), "", 16, Kural.Renk("#ffe28a"), TextAnchor.MiddleCenter, null, true); Dugme(Kose(buyuk, "Kapat", new(.5f, .5f), 0, -262, 200, 50), "", Kirmizi, () => HaritaAc(false), out bK); bGec = Dugme(Kose(buyuk, "Gec", new(.5f, .5f), 0, -320, 300, 50), "", Mor, () => { if (!o.GecebilirMi) return; HaritaAc(false); o.Gec(1 - Zemin.No); }, out bGecY).GetComponent<Button>(); buyuk.gameObject.SetActive(false);
         }

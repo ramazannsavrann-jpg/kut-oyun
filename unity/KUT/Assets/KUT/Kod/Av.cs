@@ -61,7 +61,7 @@ namespace Kut
         bool Ata(Mob e, float dt)
         {
             e.cd2 -= dt; if (e.hp < e.max && KabukKapali(e)) e.hp = Mathf.Min(e.max, e.hp + e.max * .007f * dt); if (e.ozel) { e.wind -= dt; if (e.wind <= 0) { e.ozel = false; e.wind = 0; e.act = .3f; e.cd = 1.4f; } return true; }
-            if (!Bizden(e.hedef) || e.cd2 > 0 || e.wind > 0 || U(e, e.hedef) > 6) return false; bool of = e.hp < e.max * .4f; e.cd2 = of ? R(6, 8) : R(9, 12); e.ozel = true; e.wind = e.windT = of ? 1.5f : 1.9f; Patla(e.x, e.z, 6.3f, e.windT, e.dmg * 1.5f, e.ad, Zemin.No > 0, e); fx.Isik(e.x, e.z, Zemin.No > 0 ? "#8fd8ff" : "#ff8a26"); ui.Ses("yer"); return true;
+            if (!Bizden(e.hedef) || e.cd2 > 0 || e.wind > 0 || U(e, e.hedef) > 6) return false; bool of = e.hp < e.max * .4f; e.cd2 = of ? R(4.5f, 6) : R(6, 8.5f); e.ozel = true; e.wind = e.windT = of ? 1.35f : 1.7f; Patla(e.x, e.z, 6.3f, e.windT, e.dmg * 1.5f, e.ad, Zemin.No > 0, e); fx.Isik(e.x, e.z, Zemin.No > 0 ? "#8fd8ff" : "#ff8a26"); ui.Ses("yer"); return true;
         }
         /// Yerde kırmızı daire dolunca patlar; içinde kalan yaralanır, ayazsa yavaşlar
         void Patla(float x, float z, float r, float s, float d, string neden, bool ayaz, Mob kim = null)
@@ -116,7 +116,7 @@ namespace Kut
         }
         void Al(Esya it)
         {
-            if (P.bag.Count >= Kusam.CantaBoy) { var b = Kusam.Bozum(it); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(it), "g", b.akce), "#ffb08a"); return; } P.bag.Add(it); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
+            if (P.bag.Count >= Kusam.CantaBoy) { var b = Kusam.Bozum(it); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(it), "g", b.akce), "#ffb08a"); return; } it.y = true; P.bag.Add(it); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
         }
         public float SaldiriGucu => Guc(); public int GucSayisi(Oyun.Kahraman P) { var d = Kusam.Hesap(P); float g = (8 + P.lvl * 2.3f + d.atk) * (1 + P.arti * .17f) * (1 + Mathf.Min(10, P.kor) * .08f) * P.cls.atk * d.dmg * (1 + d.crit / 100 * (d.critX - 1)), hp = (P.cls.hp * (1 + (P.lvl - 1) * .11f) + d.hp) * d.hpP; return Mathf.RoundToInt(g * 7 + hp * .7f + d.def * 6 + (d.skill - 1) * 300); }
         /// Bu eşya giyilse güç ne kadar değişir
@@ -130,7 +130,7 @@ namespace Kut
             var q = P.yol; if (string.IsNullOrEmpty(q)) { ui.Bildir(Dil.Al("lock3"), Dil.Al("lock3Sub", "l", Kusam.YolSv)); return; } var m = Nisan(15); float g = Guc() * P.d.skill * Kusam.KadGuc(P, 2); if (m == null && q is not ("guard" or "rune" or "beast")) { ui.Bildir(Dil.Al("noTarget"), ""); return; } if (m != null) Bak(m); P.cd3 = 28 * Kusam.KadSure(P, 2) * P.d.cool; ui.Bildir(Dil.Al("u." + q), ""); sars = .25f;
             switch (q)
             {
-                case "guard": Hareket("kalkan", .6f, .3f, () => { ui.Ses("yer"); P.duvar = 7; Iyiles(P.max * .25f); fx.Halka(P.x, P.z, 6, "#ffe9c0", .8f); fx.Isik(P.x, P.z, "#ffe9c0"); TakimIyi(.25f); foreach (var e in Hedefler(7).ToList()) { Vur(e, g * .8f, P, 0, 1); if (e.tur.spd > 0) e.hedef = P; } }); break;
+                case "guard": Hareket("kalkan", .6f, .3f, () => { ui.Ses("yer"); P.duvar = 7; Iyiles(P.max * .25f); fx.Halka(P.x, P.z, 6, "#ffe9c0", .8f); fx.Isik(P.x, P.z, "#ffe9c0"); TakimIyi(.25f); foreach (var e in Hedefler(7).ToList()) { Vur(e, g * .8f, P, 0, 1); if (e.tur.spd > 0 && (!e.tur.dev || Bizden(e.hedef))) e.hedef = P; } }); break;
                 case "blade": P.inv = 1.6f; Hareket("firtina", 1.5f, 0, () => { for (int n = 0; n < 6; n++) Sonra(n * .22f, () => { var l = Hedefler(13).Where(e => Gecerli(e, 13)).ToList(); if (l.Count == 0 || P.olu) return; var e = l[UnityEngine.Random.Range(0, l.Count)]; float a = R(0, 6.28f); fx.Sac(P.x, P.y + 1, P.z, 8, "#fff0d0", 2, 2, .3f); Koy(P, e.x + Mathf.Cos(a) * (e.r + .8f), e.z + Mathf.Sin(a) * (e.r + .8f)); Bak(e); ui.Ses("savur"); fx.Ekle("tur", "#ffd76a", .22f, null, k => .3f * (1 - k)).localPosition = Zemin.Yer(P.x, P.y + 1, P.z); Vur(e, g * 2.1f, P, 0, .5f); }); }); break;
                 case "beast": Hareket("vur", .6f, .3f, () => { ui.Ses("davul"); var y = new Yoldas { m = new Model(Al("Kurt"), canlilar), x = P.x + 1, z = P.z + 1, t = 15, guc = g * 1.25f }; y.e.tur = Kural.Turler["wolf"]; y.m.kok.localScale = Vector3.one * 1.6f; yoldas.Add(y); fx.Isik(P.x, P.z, "#6ff5e2"); }); break;
                 case "storm": Hareket("vur", .6f, .25f, () => { for (int n = 0; n < 5; n++) Sonra(n * .3f, () => { ui.Ses("yer"); foreach (var e in Hedefler(12).OrderBy(e => U(e, P)).Take(6).ToList()) { fx.Isik(e.x, e.z, "#b9d8ff"); Vur(e, g * 1.15f, P, 0, .3f); } }); }); break;

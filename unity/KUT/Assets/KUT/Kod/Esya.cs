@@ -4,7 +4,7 @@ namespace Kut
 {
     [Serializable] public class Ek { public string k; public float v; }
     /// s: yer (0 silah … 7 yüzük), t: basamak, r: nadirlik, p: artı
-    [Serializable] public class Esya { public int s, t, r, p; public List<Ek> x = new(); }
+    [Serializable] public class Esya { public bool y; /* yeni: henüz bakılmadı */ public int s, t, r, p; public List<Ek> x = new(); }
     public class Toplam { public float atk, dmg, def, hp, hpP, crit, critX, skill, speed, rate, cool, leech, dash, xp, silver; }
 
     /// Eşya, güç puanı ve yetenek kuralları: web denemesindeki gear.js ile aynı sayılar. Uzmanlık yolu burada 8. seviyede açılır.

@@ -69,6 +69,6 @@ namespace Kut
     }
 
     public class Canli { public float x, y, z, rot, hp, max, r = .4f, mv, ph, run; public bool olu; public string ad; public Model m; public Transform golge; }
-    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, kovT, vazT, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu, ofke; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); public readonly Dictionary<Canli, float> hasar = new(), vuran = new(); public float kabukT; }
-    public class Bot : Canli { public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99, yatT, becT, yaraT; public bool takim; public Alan f; public Mob t; }
+    public class Mob : Canli { public Tur tur; public Alan alan; public int lv, dalga; public float dmg, kovT, vazT, cd, cd2, stun, mark, hitT, born, act, wind, windT = .42f, kx, kz, hx, hz, wx, wz, cik, dal, dalT, dx, dz, zip, boy = 1; public bool gez, soruldu, sefi, ozel, vurdu, ofke; public Canli hedef; public Mob sahip; public readonly HashSet<Canli> by = new(); public readonly Dictionary<Canli, float> hasar = new(), vuran = new(); public float kabukT; public int devNo; }
+    public class Bot : Canli { public Mob devT; public Sinif cls; public int lv = 1, i, oldurme, amac; public float str, cd, act, xp, ox, oz, yan, takil, ld = 99, yatT, becT, yaraT; public bool takim; public Alan f; public Mob t; }
 }
