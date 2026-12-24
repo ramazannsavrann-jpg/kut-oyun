@@ -22,6 +22,9 @@ namespace Kut
         }
         public int IksirFiyat(int n) => (8 + P.lvl * 2) * n; public bool IksirSatinAl(int n) { int f = IksirFiyat(n); if (P.akce < f || P.pot >= 99) return false; P.akce -= f; P.pot = Mathf.Min(99, P.pot + n); ui.Ses("akce"); Kaydet(); return true; }
         public void DukkanAc(int i) { if (P == null || evre != Evre.Oyun || P.olu) return; git = P.savas = farm = false; P.vur = null; kol = Vector2.zero; if (DukkanYakin >= 0) { var d = Kural.D.dukkan[DukkanYakin]; Koy(P, d.x - .4f * -Mathf.Sin(d.rot), d.z); P.rot = d.rot; } panel = dukkanda = true; ui.Dukkan(i); } public void DukkanKapat() { panel = dukkanda = false; ui.Dukkan(-1); Kaydet(); } [NonSerialized] public bool dukkanda;
+        /// Görünüş penceresi: kamera kahramana bakar, sürükleyince etrafında döner
+        [NonSerialized] public float gorAci; public void GorAc() { if (P == null || evre != Evre.Oyun || P.olu || ors || konusan != null) return; git = P.savas = farm = false; P.vur = null; kol = Vector2.zero; gorAci = 0; var gn = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Where(l => l.type == LightType.Directional && l.enabled).OrderByDescending(l => l.intensity).FirstOrDefault(); if (gn) { var y = -gn.transform.forward; P.rot = -Mathf.Atan2(y.x, y.z) + .45f; } panel = true; ui.Gor(true); }
+        public void GorKapat() { panel = false; gorAci = 0; for (int i = 0; i < 3; i++) Gorunus.Dene[i] = null; ui.Gor(false); }
         void SaticiKoy()
         {
             string[] c = { "alp", "avci" }, ad = { "shopWeapon", "shopArmor" }; for (int i = 0; i < Kural.D.dukkan.Length; i++) { var d = Kural.D.dukkan[i]; var b = new Bot { ad = Dil.Al(ad[i]), cls = Kural.Siniflar[c[i]], rot = d.rot, m = new Model(hafif[c[i]], canlilar) }; fx.Golge(.5f, b.m.kok); Koy(b, d.x - Mathf.Sin(d.rot) * 2.75f, d.z - Mathf.Cos(d.rot) * 2.75f); satici.Add(b); }
