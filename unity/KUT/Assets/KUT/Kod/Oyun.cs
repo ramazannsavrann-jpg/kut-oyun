@@ -34,7 +34,8 @@ namespace Kut
             KarakterBul(); ui = new Arayuz(this); Secime();
         }
         T Yakin<T>(IEnumerable<T> l) where T : Canli => l.OrderBy(m => U(m, P)).FirstOrDefault();
-        Model Tam(string cls) { if (!tam.TryGetValue(cls, out var m)) { m = new Model(Al(Kural.Siniflar[cls].model), canlilar); m.kok.localScale = Vector3.one * Kural.Siniflar[cls].boy; fx.Golge(.5f, m.kok); tam[cls] = m; } return m; }
+        public Transform canlilarSina => canlilar; string TamAd(string cls) => cls + "/" + Gorunus.Su(cls, 0);
+        Model Tam(string cls) { var ta = TamAd(cls); if (!tam.TryGetValue(ta, out var m)) { var ks = Gorunus.Su(cls, 0); var kp = ks == "" ? null : Gorunus.Al<GameObject>(ks); m = new Model(kp ? kp : Al(Kural.Siniflar[cls].model), canlilar); m.kok.localScale = Vector3.one * Kural.Siniflar[cls].boy; fx.Golge(.5f, m.kok); tam[ta] = m; } return m; }
 
         // ---- kayıt ----
         Kayit Oku(string c) { var s = PlayerPrefs.GetString("kut." + c, ""); return s == "" ? null : JsonUtility.FromJson<Kayit>(s); }

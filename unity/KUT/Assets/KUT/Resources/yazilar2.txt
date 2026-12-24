@@ -248,3 +248,41 @@ premN	Premium {d} days	Premium {d} gün
 premAc	{p} more experience and silver, {b} more bag slots, no ads.	{p} fazla deneyim ve akçe, çantada {b} fazla yer, reklam yok.
 premLeft	On, {d} days left	Açık, {d} gün kaldı
 teamNear	{n} of {t} near you. Only those beside you count.	{t} arkadaştan {n} tanesi yanında. Yalnız yanındakiler sayılır.
+looks	Costumes	Kostümler
+lookT0	Costume	Kostüm
+lookT1	Weapon	Silah
+lookT2	Glow	Işık
+lookTurn	Drag to turn your hero	Çevirmek için sürükle
+lookPick	Tap one to try it on	Denemek için birine dokun
+lookTip0	Yours forever. Only changes how you look, gives no power.	Hep senin kalır. Yalnız görünüşünü değiştirir, güç vermez.
+lookTip1	Yours forever. Your own sword keeps its power and + level.	Hep senin kalır. Kendi kılıcının gücü ve + seviyesi aynen durur.
+lookTip2	Yours forever, burns at any + level. Without it, weapons start to shine by themselves at +7.	Hep senin kalır, her seviyede yanar. Bu olmadan silah +7'den sonra kendiliğinden parlar.
+lookNone	Swords only	Yalnız kılıçlar var
+lookNoneSub	For now, weapon looks are only for the Warrior. Glows work on every weapon.	Silah görünüşü şimdilik yalnız Alp için. Işıklar bütün silahlarda çalışır.
+lookOn	Worn	Üstünde
+lookHave	Yours	Senin
+lookOff	Take off	Çıkar
+goldGet	Get gold	Altın al
+g.alp_kizil	Bronze Commander, red	Tunç Komutan, kızıl
+g.alp_mavi	Bronze Commander, blue	Tunç Komutan, mavi
+g.alp_kara	Bronze Commander, black	Tunç Komutan, kara
+g.kam_duman	Moon Priest, smoke	Ay Rahibi, duman
+g.kam_turkuaz	Moon Priest, turquoise	Ay Rahibi, turkuaz
+g.kam_fildisi	Moon Priest, ivory	Ay Rahibi, fildişi
+g.avci_kizil	Red Huntress	Kızıl Avcı
+g.avci_beyaz	White Huntress	Beyaz Avcı
+g.avci_gece	Night Huntress	Gece Avcısı
+g.ocakli_altin	Golden Forge	Altın Ocak
+g.ocakli_gumus	Silver Forge	Gümüş Ocak
+g.ocakli_kan	Blood Forge	Kan Ocağı
+g.k1	Sunblade	Gün Kılıcı
+g.k2	Thornvine	Sarmaşık
+g.k3	Ice Fang	Buz Dişi
+g.k4	Flame Tongue	Alev Dili
+g.k5	Khan's Sabre	Han Palası
+g.k6	Ember Cleaver	Köz Satırı
+g.k7	Golden Oath	Altın Ant
+g.ates	Fire	Ateş
+g.buz	Ice	Buz
+g.ruh	Spirit	Ruh
+g.zehir	Poison	Zehir

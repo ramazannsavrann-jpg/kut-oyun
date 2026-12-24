@@ -5,14 +5,14 @@ namespace Kut
     /// Altın mağazası: koruma tılsımı, premium ve deneme altını
     public partial class Arayuz
     {
-        class Kart { public Text ad, ac, dy; public Button b; } RectTransform mag; Text magB, magN, magA; readonly Kart[] magK = new Kart[6]; int magOnay = -1; float magT; Button orsK; Text orsKY;
+        class Kart { public Text ad, ac, dy; public Button b; } RectTransform mag; Text magB, magN, magA; readonly Kart[] magK = new Kart[6]; int magOnay = -1; float magT; RectTransform magG; Text magGY; Button orsK; Text orsKY;
         static readonly string[] MagSimge = { "tilsim", "tac", "tac", "altin", "altin", "altin" };
         void MagazaTus() { var r = Kose(hud, "MagazaTus", new(1, 1), 35, 107, 42, 42); Boya(r, Color.clear, null, true); var g = KapY(r, "y_koyu"); Boya(Kutu(r, "Ikon", Vector2.zero, Vector2.one, 7, 7, 7, 7), Color.white, Kor("kese")); var b = r.gameObject.AddComponent<Button>(); b.targetGraphic = g; b.onClick.AddListener(() => { Ses("tik"); MagazaAc(true); }); }
         public void MagazaAc(bool v)
         {
             if (!mag)
             {
-                mag = Kutu(kok, "MagazaEkran", Vector2.zero, Vector2.one, 0, -60, 0, -60); Boya(mag, new(.1f, .06f, .09f, .84f), null, true); var p = Kose(mag, "P", new(.5f, .5f), 0, 0, 724, 392); Kap(p, "pano", true); magB = Yazi(Kose(p, "B", new(0, 1), 20, 14, 300, 40), "", 28, Mur, TextAnchor.MiddleLeft, baslik); Kapa(p, 14, 15, () => MagazaAc(false));
+                mag = Kutu(kok, "MagazaEkran", Vector2.zero, Vector2.one, 0, -60, 0, -60); Boya(mag, new(.1f, .06f, .09f, .84f), null, true); var p = Kose(mag, "P", new(.5f, .5f), 0, 0, 724, 392); Kap(p, "pano", true); magB = Yazi(Kose(p, "B", new(0, 1), 20, 14, 300, 40), "", 28, Mur, TextAnchor.MiddleLeft, baslik); Kapa(p, 14, 15, () => MagazaAc(false)); magG = Kose(p, "Gor", new(1, 1), 172, 15, 190, 36); Dugme(magG, "", Kural.Renk("#1b7a5a"), () => { MagazaAc(false); o.GorAc(); }, out magGY); magGY.fontSize = 16;
                 var h = Kose(p, "Altin", new(1, 1), 62, 21, 96, 25); Kap(h, "hap"); Boya(Kose(h, "I", new(0, .5f), 5, 0, 17, 17), Color.white, Kor("altin")); magA = Yazi(Kutu(h, "Y", Vector2.zero, Vector2.one, 24, 0, 10, 0), "", 16, KozR, TextAnchor.MiddleRight);
                 for (int i = 0; i < 6; i++)
                 {
@@ -34,7 +34,7 @@ namespace Kut
         void MagazaCiz() { if (mag && mag.gameObject.activeSelf && magOnay >= 0 && Time.unscaledTime - magT > 4) { magOnay = -1; MagYaz(); } }
         void MagYaz()
         {
-            magB.text = Dil.Al("store"); magA.text = Kese.Altin.ToString("N0", Dil.Sec == 1 ? tr : en); magN.text = Dil.Al("storeNote"); int hk = Kese.HaftaKalan;
+            magB.text = Dil.Al("store"); magGY.text = Dil.Al("looks"); magG.gameObject.SetActive(!o.ors); magA.text = Kese.Altin.ToString("N0", Dil.Sec == 1 ? tr : en); magN.text = Dil.Al("storeNote"); int hk = Kese.HaftaKalan;
             for (int i = 0; i < 6; i++)
             {
                 var k = magK[i]; if (i > 2) { k.ad.text = Kese.Paket[i - 3].ToString("N0", Dil.Sec == 1 ? tr : en); k.dy.text = Dil.Al("goldTry"); continue; }

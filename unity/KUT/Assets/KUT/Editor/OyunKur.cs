@@ -49,6 +49,19 @@ namespace Kut.Duzenleyici
                     Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
                 }
                 // denetim: bıçakla başlangıç ve dükkân
+                // denetim: görünüşler
+                if (Deg("-poz", "0") == "13")
+                {
+                    void Toz() { foreach (var p in UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None)) p.Simulate(1.1f, true, true); } int Ag(string ad) => o.canlilarSina.GetComponentsInChildren<Transform>(false).Count(t => t.name == ad);
+                    PlayerPrefs.DeleteKey("kut.kese"); Kese.Oku(); foreach (var (c, ks) in new[] { ("alp", 0), ("kam", 1), ("avci", 1), ("ocakli", 0) })
+                    {
+                        Hazir(c, 12); float g0 = o.GucSayisi(o.P); if (Kese.Altin < 3000) Kese.AltinVer(5000); int a0 = Kese.Altin; o.GorAc(); Oyna(1.2f); Cek($"s-{c}0"); o.Ui.SinaGor(0, ks); Oyna(.4f); Say($"{c} deneme: sahip {Kese.Giyili(0) != ""}, altın değişti {Kese.Altin != a0}"); Cek($"s-{c}1"); o.Ui.SinaGor(0, ks, 1); int a1 = Kese.Altin; o.Ui.SinaGor(0, ks, 2); Say($"{c}: tek basış {a0 - a1} altın, iki basış {a0 - Kese.Altin} altın, giyili {Kese.Giyili(0)}"); o.Ui.SinaGor(0, ks, 2); Say($"{c}: ikinci kez para gitmedi {Kese.Altin == a0 - Gorunus.Bul(Kese.Giyili(0)).fiyat}");
+                        if (c == "alp") { o.Ui.SinaGor(1, 3, 2); Oyna(.3f); Cek("s-alp2"); } else { o.Ui.SinaGor(1, -1); Oyna(.1f); if (c == "kam") Cek("s-kam2"); } o.Ui.SinaGor(2, c switch { "alp" => 0, "kam" => 2, "avci" => 1, _ => 3 }, 2); o.gorAci = .5f; Oyna(1); Toz(); Cek($"s-{c}3"); o.GorKapat(); Say($"{c}: güç aynı {g0 == o.GucSayisi(o.P)}, giyili {Kese.Giyili(0)} {Kese.Giyili(1)} {Kese.Giyili(2)}, ışık {Ag("Isik")}"); Oyna(1); Toz(); Cek($"s-{c}4");
+                        var hd = o.dusman.Where(m => !m.olu && m.tur.ad is "boz" or "wolf").OrderBy(m => m.x * m.x + m.z * m.z).First(); o.P.x = hd.x + 2; o.P.z = hd.z; o.Sec(hd); o.VurBas(); Oyna(.6f); Toz(); Cek($"s-{c}5"); Kese.Giy(2, "");
+                        foreach (var ar1 in new[] { 6, 7, 8, 9 }) { o.P.arti = ar1; o.PanelAc(true); Oyna(ar1 == 6 ? 1.2f : .1f); Toz(); if (ar1 > 6 && c is "alp" or "ocakli" && ar1 > 6) Cek($"s-{c}-arti{ar1}"); Say($"{c} +{ar1}: ışık {Ag("Isik")}"); o.PanelAc(false); }
+                    }
+                    Kese.Oku(); Say($"yeniden okuyunca: {string.Join(" ", Gorunus.Liste.Where(g => Kese.Var(g.id)).Select(g => g.id))}, altın {Kese.Altin}"); o.Secime(); o.secili = "ocakli"; o.Ui.Secim(); Oyna(2); Cek("s-secim"); PlayerPrefs.DeleteKey("kut.kese"); Kese.Oku(); Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
+                }
                 // denetim: koruma tılsımı, altın mağazası, yan yana deneyim
                 if (Deg("-poz", "0") == "12")
                 {

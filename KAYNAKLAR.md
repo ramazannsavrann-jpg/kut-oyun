@@ -14,6 +14,9 @@ Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
 | Demir Boğa | Charging Minotaur | Danimal | CC-BY 3.0 | https://opengameart.org/content/charging-minotaur |
 | Obur | Night Demon | nubux | CC-BY 3.0 | https://opengameart.org/content/night-demon |
 | Arçura | Forest Monster | CDmir (Čestmír Dammer) | CC0 | https://opengameart.org/content/forest-monster |
+| Kostüm: Tunç Komutan | Achilles, spartan greek warrior | gamekorp | CC0 | https://opengameart.org/content/achilles-spartan-greek-warrior |
+| Kostüm: Ay Rahibi | The Dark Priest | piacenti | CC-BY-SA 3.0 | https://opengameart.org/content/the-dark-priest |
+| Silah görünüşleri | Cethiel's weapons (3D) | Cethiel, Drummyfish | CC0 | https://opengameart.org/content/cethiels-weapons-3d |
 | Dövüş hareketleri | Humanoid SoulsLike Animations | Gres | CC0 | https://opengameart.org/content/humanoid-soulslike-animations |
 | Vuruş sesleri | Impact Sounds | Kenney | CC0 | https://kenney.nl/assets/impact-sounds |
 | Zemin, kaya, ağaç, eşya | Poly Haven | Poly Haven | CC0 | https://polyhaven.com |
