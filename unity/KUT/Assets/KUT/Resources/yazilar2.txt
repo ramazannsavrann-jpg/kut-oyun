@@ -154,3 +154,16 @@ teamMix	Suggested:	Önerilen:
 teamFill	Fill team	Takımı doldur
 teamClear	Disband	Takımı dağıt
 w.kam	Staff	Asa
+sell	Sell: +{g} silver	Sat: +{g} akçe
+sellK	Sell: +{g} silver, {k} ember	Sat: +{g} akçe, {k} köz
+sellWeak	Sell {n} spares: +{g}	{n} fazlayı sat: +{g} akçe
+sellNone	Nothing spare	Fazla eşya yok
+sold	Sold: +{g} silver	Satıldı: +{g} akçe
+soldK	Sold: +{g} silver, {k} embers	Satıldı: +{g} akçe, {k} köz
+bagFull	Bag full: {n} was sold for {g} silver	Çanta dolu: {n} satıldı, +{g} akçe
+bagNear	Bag almost full: 20/24	Çanta dolmak üzere: 20/24
+bagIsFull	Bag full! Sell the spares	Çanta doldu! Fazlaları sat
+bagFullTag	FULL	DOLU
+tapNow	TAP!	BAS!
+giantHigh	Level {l}: too strong for you yet	Seviye {l}: sana göre çok güçlü
+giantHighSub	Level up first, your team hits harder too	Seviye atla, partin de daha sert vurur
