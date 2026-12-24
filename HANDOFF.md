@@ -68,7 +68,9 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 14 (0.1.14):** bıçakla başlangıç (`Esya.b`, `Oyun.El`, `Model.Bicak`; parçaları `GercekKur.SilahHazirla` hazırlar), ilk görevden sonra araya giren silah görevi (`SilahGorev`, numaraları kaydırmaz), dükkân (`Dukkan.cs`, `Arayuz4.cs`, yerler `Kural.D.dukkan`, tezgâhlar `GercekKur.Tezgahlar`, modeller `araclar/gercek/dukkan.py`). Dükkân yalnız düz eşya satar, fiyat `SilahFiyat` x `YerOran`. Takım deneyimi arttı: 12. seviyede her ikili yalnızdan %23-39 hızlı (3 tekrar, aynı eşya, `-poz 10 -tekrar 3`). "Takımdan çık" tuşu. Sınama: `-poz 11`.
 
-**Sürüm 15 (0.1.15):** 0.1.14'teki dükkân tezgâhları demirci penceresinin görüşünü kapatıyordu, kamera açısı haritaya göre ayrıldı (`Dongu.cs`). Yeni kurulum İngilizce açılır; önceden Türkçe oynayan Türkçe kalır. `OyunKur.Dene -dil 0` İngilizce dener. Menülerin yeni görünümü için üç tasarım kullanıcıya gösterildi, seçmeden oyuna konmaz.
+**Sürüm 15 (0.1.15):** 0.1.14'teki dükkân tezgâhları demirci penceresinin görüşünü kapatıyordu, kamera açısı haritaya göre ayrıldı (`Dongu.cs`). Yeni kurulum İngilizce açılır; önceden Türkçe oynayan Türkçe kalır. `OyunKur.Dene -dil 0` İngilizce dener.
+
+**Sürüm 16 (0.1.16):** kullanıcı üç menü tasarımından 1'i, **Kor Taş**'ı seçti; bütün pencereler ve savaş ekranı ona göre kuruldu. Parçaları `araclar/kor_parca.py` çizer (`Resources/Kor`), `Kod/KorTas.cs` kullanır: `Kap` pano ve kutu, `KapY` yuvarlak düğme, `Bar` dolan çubuk, `Renkle` düğme rengi, `Para` akçe ve köz hapları, `Kapa` ✕. Yeni pencere eklerken düz renkli `Boya` yerine bunları kullan.
 
 **Sürüm 13 (0.1.13):** takım gücü puanla büyür (`GucOran`, %12-30, 60 sn). Dev canları altı yetenekle yeniden ölçülüp artırıldı (`-poz 5` artık altı yeteneği de kullanır). `-poz 10`: 1, 2, 3 kişiyle seviye kasma ve akçe geliri. Mana eklenmeyecek (kullanıcı kararı).
 
