@@ -21,3 +21,4 @@ araclar/package.json
 .env*
 .DS_Store
 araclar/node_modules
+unity/KUT/.utmp/

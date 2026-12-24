@@ -64,6 +64,8 @@ Kullanıcının kararı (23 Aralık): **web sürümü yayımlanmayacak, oyun yal
 
 **Sürüm 8 (0.1.8):** devler yalnız dokunulunca hedef olur (`giantTap`), yoldaşlar dairesinden kaçar; Avcı düğmesi yeniden çizildi (`araclar/yay_simge.py`); takım devleri Kor Ata (oba, sv12) ve Ayaz Ata (donmuş göl, sv20): `Tur.dev`. Son 6 saniyede 3 ayrı kişi vurmuyorsa kabuk kapanır (`KabukKapali`): hasar yirmide bire iner, can dolar. Ödül: başka yerden düşmeyen **Kadim** (r=4, +4) eşya, ilk devirişte silah kesin, sonra %60. Demirci şansı Knight düzenine çekildi. Kullanıcı Knight/Metin2 örneklerini tek tek vermek istemiyor, kendimiz inceleyip uyarlayacağız: `KNIGHT_METIN_INCELEME.md` (yapım sırası da orada). Sınama: `-kisim 2 -poz 5`.
 
+**Sürüm 9 (0.1.9):** takım 8 kişi (`TakimBoy`, önerilen 2 Alp 2 Avcı 2 Ocaklı 2 Kam, `TakimDoldur`). Harita başına dört dev (`Diyar.devler`: Bekçi ve Ata), en az 4 kişi, 4 dakikada geri doğar, can azalınca yardımcı çağırır (`DevCagir`); oyuncu düşse de takım dövüşür. Rakip takım (`RakipAkli`) boştaki devi keser. Dev yalnız dokunulunca hedef olur, alan vuruşu ve çekme yeteneği değmez. Çanta: gerçek görseller (`araclar/gercek/esya.py` + `esya_renk.py` -> `Resources/Esya`), yeni işareti `Esya.y`. Sesler `araclar/gercek/ses.py` (Kenney Impact Sounds CC0 + üretilmiş kiriş ve rüzgâr) -> `Resources/Ses`. Sınama: `-poz 5` dev dövüşü (`-kisa 1`: oyuncu düşürülür), `-poz 6` takım, rakip, çanta.
+
 **Unity'de henüz olmayanlar:** üçüncü ve sonraki bölgeler, son gece, klan savaşı, mağaza, otomatik av, botların oyuncuya yer bırakması.
 
 | Betik | İş |

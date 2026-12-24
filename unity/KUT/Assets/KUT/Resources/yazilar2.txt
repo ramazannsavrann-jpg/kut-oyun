@@ -116,7 +116,7 @@ s.1	Hunt 6 wolf cubs	6 kurt yavrusu avla
 teamTitle	Team and clan	Takım ve klan
 teamMake	+ Team	+ Takım kur
 teamAdd	+ Invite	+ Davet et
-teamXp	Experience ×{x}.  2 players ×1.05, 3 players ×1.1, 4 players ×1.15, 4 clan mates ×1.2	Deneyim ×{x}.  2 kişi ×1.05, 3 kişi ×1.1, 4 kişi ×1.15, dördü de klandan ×1.2
+teamXp	Experience ×{x}  (8 players ×1.35, as a clan ×1.4)	Deneyim ×{x}  (8 kişi ×1.35, klanca ×1.4)
 invite	Invite	Davet et
 kick	Remove	Çıkar
 others	Others {a}/{b}	Diğerleri {a}/{b}
@@ -143,3 +143,14 @@ shellOpen	shell open	kabuk açık
 giantDown	{n} has fallen	{n} devrildi
 giantSub	The team takes the ancient spoils	Kadim ganimet takımın
 giantTap	Team giant: tap it to challenge it	Takım devi: savaşmak için üstüne dokun
+mob.korbek	Ember Guard (team)	Kor Bekçi (takım)
+mob.ayazbek	Frost Guard (team)	Ayaz Bekçi (takım)
+place.korbek	Ember Guard: team	Kor Bekçi: takım
+place.ayazbek	Frost Guard: team	Ayaz Bekçi: takım
+giantBack	{n} has risen again	{n} yeniden doğdu
+rivalGo	Another team is hunting {n}	Başka bir takım {n} avına çıktı
+rivalDone	Another team felled {n}	Başka bir takım {n} devirdi
+teamMix	Suggested:	Önerilen:
+teamFill	Fill team	Takımı doldur
+teamClear	Disband	Takımı dağıt
+w.kam	Staff	Asa
