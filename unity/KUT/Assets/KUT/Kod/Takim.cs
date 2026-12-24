@@ -64,7 +64,7 @@ namespace Kut
             string c = b.cls.ad; if (b.t != null && !devde && (!Gecerli(b.t, 20) || up > 13)) b.t = null; if (P.savas && Gecerli(P.kilit, 14)) { if (!(devde && P.kilit.tur.dev == false && up > 13) && (c != "alp" || b.t == null)) b.t = P.kilit; } else if (b.t != null && b.t.tur.ad == "vein") b.t = null;
             if (b.t == null && up < 11 && !P.olu) b.t = dusman.Where(e => e.tur.ad != "vein" && Gecerli(e, 12) && Bizden(e.hedef)).OrderBy(e => U(e, b)).FirstOrDefault();
             // Alp başkasına saldıranı üstüne çeker
-            if (c == "alp") { var k = dusman.Where(e => !e.olu && e.tur.spd > 0 && Bizden(e.hedef) && e.hedef != b && U(e, b) < 9 && Gecerli(e, 14)).OrderBy(e => U(e, b)).FirstOrDefault(); if (k != null) { if (b.t == null || b.t.hedef == b && !b.t.tur.dev || b.t.tur.ad == "vein") b.t = k; if (b.becT < 0) { b.becT = 7; b.act = .4f; fx.Halka(b.x, b.z, 7, "#ffd76a", .6f); foreach (var e in dusman) if (!e.olu && e.tur.spd > 0 && !e.ozel && U(e, b) < 7 && Bizden(e.hedef)) { e.hedef = b; e.kovT = 0; } } } }
+            if (c == "alp") { var k = dusman.Where(e => !e.olu && e.tur.spd > 0 && Bizden(e.hedef) && e.hedef != b && U(e, b) < 9 && Gecerli(e, 14)).OrderBy(e => U(e, b)).FirstOrDefault(); if (k != null) { if (b.t == null || b.t.hedef == b && !b.t.tur.dev || b.t.tur.ad == "vein") b.t = k; if (b.becT < 0) { b.becT = 7; b.act = .4f; fx.Halka(b.x, b.z, 7, "#ffd76a", .6f); foreach (var e in dusman) if (!e.olu && e.tur.spd > 0 && !e.ozel && U(e, b) < 7 && Bizden(e.hedef) && !(e.tur.dev && Tank(e.hedef))) { e.hedef = b; e.kovT = 0; } } } }
             if (c == "kam" && b.becT < 0)
             {
                 Canli z = P.olu || U(P, b) > 14 ? null : P.hp < P.max * .75f ? P : null; foreach (var o in takim) if (!o.olu && o.hp < o.max * .7f && (z == null || o.hp / o.max < z.hp / z.max)) z = o;
@@ -72,10 +72,24 @@ namespace Kut
             }
             if (b.t == null) { var (x, z) = Yeri(b); BotYuru(b, x, z, 1, up > 7 ? 9 : 7, dt); return; }
             // devin büyük dairesinden çıkar
-            if (b.t.tur.dev && b.t.ozel && b.t.wind < 1.5f && U(b.t, b) < 7.2f) { float a = Mathf.Atan2(b.x - b.t.x, b.z - b.t.z); BotYuru(b, b.x + Mathf.Sin(a) * 4, b.z + Mathf.Cos(a) * 4, .1f, 7.5f, dt); return; }
+            if (b.t.tur.dev) { DevDovus(b, c, dt); return; }
             var t = b.t; float d = U(t, b) - t.r * t.boy, men = b.cls.yakin > 0 ? 1.5f : 8; if (d > men) { BotYuru(b, t.x, t.z, men, 7, dt); return; }
             // uzaktan vuranlar dibine gelen olursa geri çekilir
             if (b.cls.yakin == 0 && d < 3 && t.hedef != b) { float a = Mathf.Atan2(b.x - t.x, b.z - t.z); BotYuru(b, b.x + Mathf.Sin(a) * 3, b.z + Mathf.Cos(a) * 3, .1f, 4.5f, dt); return; }
+            YoldasVur(b, t, c, dt);
+        }
+        /// Dev dövüşünde herkes kendi yerini alır ve orada kalır: öncüler dibinde durur, kırıcı daireden bir adım çıkıp döner, uzaktan vuranlar hiç kıpırdamaz
+        void DevDovus(Bot b, string c, float dt)
+        {
+            var t = b.t; bool yakin = b.cls.yakin > 0; int n = takim.IndexOf(b); float ic = t.r + 1.35f, d = U(t, b); if (b.yerDev != t) { b.yerDev = t; b.yerli = false; b.yerT = 0; }
+            if (c == "ocakli" && t.ozel && t.wind < 1.1f && d < DevDaire + .5f) { float a = Mathf.Atan2(b.x - t.x, b.z - t.z); BotYuru(b, t.x + Mathf.Sin(a) * (DevDaire + .9f), t.z + Mathf.Cos(a) * (DevDaire + .9f), .1f, 7.5f, dt); b.yerli = false; b.yerT = 0; return; }
+            if (c == "ocakli" && t.ozel && d < DevDaire + 1.6f && d > ic + 1) { b.rot = Mathf.Atan2(t.x - b.x, t.z - b.z); return; }
+            float en = yakin ? ic + 1.1f : 10.5f; if (b.yerli && d <= en && (yakin || d > DevDaire + .3f)) { YoldasVur(b, t, c, dt); return; }
+            b.yerli = false; b.yerT += dt; float ac = n * 2 * Mathf.PI / YoldasSay + t.devNo, r = yakin ? ic : DevDaire + 2.2f, yx = t.hx + Mathf.Sin(ac) * r, yz = t.hz + Mathf.Cos(ac) * r; if (yakin) { yx = t.x + Mathf.Sin(ac) * r; yz = t.z + Mathf.Cos(ac) * r; } float q = Mathf.Sqrt((b.x - yx) * (b.x - yx) + (b.z - yz) * (b.z - yz));
+            if (q < .5f || b.yerT > 2.5f && d <= en && (yakin || d > DevDaire + .3f)) { b.yerli = true; b.yerT = 0; b.takil = 0; return; } BotYuru(b, yx, yz, .3f, 7, dt);
+        }
+        void YoldasVur(Bot b, Mob t, string c, float dt)
+        {
             b.rot += Kural.Sar(Mathf.Atan2(t.x - b.x, t.z - b.z) - b.rot) * Mathf.Min(1, dt * 10); if (b.cd > 0) return; b.act = .4f; b.cd = c switch { "ocakli" => 1.5f, "alp" => 1.2f, _ => 1.15f }; float g = Guc() / P.cls.atk * c switch { "alp" => .28f, "ocakli" => .52f, "avci" => .42f, _ => .25f };
             if (c == "ocakli" && b.becT < 0) { b.becT = 9; Sonra(.18f, () => { if (!t.olu) { fx.Halka(t.x, t.z, 2.6f, "#ff9a3a"); Vur(t, g * 1.8f, b, 0, t.tur.bas ? .4f : 1.2f); } }); } else if (b.cls.yakin > 0) Sonra(.16f, () => Vur(t, g, b)); else At(b, t, g, c == "avci");
         }
@@ -86,14 +100,26 @@ namespace Kut
             if (e.tur.spd <= 0 || !Bizden(kim) && e.hedef != null) return; if (e.hedef == null) { Canli h = kim; if (Bizden(kim) && !Tank(kim)) { var t = takim.FirstOrDefault(b => Tank(b) && !b.olu && U(b, e) < 8); if (t != null && UnityEngine.Random.value < .65f) h = t; } e.hedef = h; e.kovT = 0; } else if (Tank(kim) && !Tank(e.hedef) && !e.ozel && (kim == P || UnityEngine.Random.value < .5f)) { e.hedef = kim; e.kovT = 0; }
         }
         // ---- takım devi ----
-        public const int DevKisi = 4, DevDon = 240;
+        public const int DevKisi = 4, DevDon = 240; public const float DevDaire = 5.4f;
         /// Son altı saniyede bu deve kaç ayrı kişi vurdu
         public int DevVuran(Mob e) => e.vuran.Count(v => gecen - v.Value < 6 && !v.Key.olu);
         public bool KabukKapali(Mob e) => e.tur.dev && DevVuran(e) < DevKisi;
         void DevDogur(int n, bool yeni = false) { var (t, x, z, lv) = Kural.D.devler[n]; var e = Dogur(t, x, z, lv, null); e.devNo = n; if (yeni) ui.Haber(Dil.Al("giantBack", "n", e.ad), "#c79bff"); }
         void DevlerDogur() { rakip = null; rakipT = 45; for (int i = 0; i < Kural.D.devler.Length; i++) DevDogur(i); }
-        /// Dev hedefini yitirince pes etmez: yuvasının yakınında dövüşen en yakın kişiye döner, kimse kalmadıysa bırakır
-        Canli DevHedef(Mob e) { bool Olur(Canli c, bool olu) => !olu && c != e.hedef && (c.x - e.hx) * (c.x - e.hx) + (c.z - e.hz) * (c.z - e.hz) < 196 && e.vuran.TryGetValue(c, out var t) && gecen - t < 12; var l = takim.Where(b => Olur(b, b.olu)).Cast<Canli>().Concat(bot.Where(b => b.devT == e && Olur(b, b.olu))); if (Olur(P, P.olu)) l = l.Append(P); return l.OrderBy(c => U(c, e) - (Tank(c) ? 4 : 0)).FirstOrDefault(); }
+        /// Dev yuvasında dövüşür: en çok üç adım kayar. Hedefi uzaklaşırsa dibindeki başka birine döner; kimse vurmuyorsa bırakır
+        const float DevIp = 3;
+        void DevSabit(Mob e, float dt)
+        {
+            if (e.hedef == null || e.ozel || e.wind > 0) return; bool Var(Canli c) => c != null && !c.olu && (c.x - e.hx) * (c.x - e.hx) + (c.z - e.hz) * (c.z - e.hz) < 196; bool Son(Canli c) => e.vuran.TryGetValue(c, out var t) && gecen - t < 10;
+            bool uzak = !Var(e.hedef) || U(e, e.hedef) > e.r + 2.6f; e.kovT = uzak ? e.kovT + dt : 0; if (Var(e.hedef) && e.kovT < .7f) return; e.kovT = 0;
+            var l = takim.Cast<Canli>().Append(P).Concat(bot.Where(b => b.devT == e)).Where(c => Var(c) && Son(c)).OrderBy(c => U(c, e) - (Tank(c) ? 3 : 0)).ToList(); var y = l.FirstOrDefault(); if (y == null && Var(e.hedef) && U(e, e.hedef) < 14) return; e.hedef = y; if (y == null) { e.wind = 0; e.vazT = 6; }
+        }
+        /// İpinin ucundaysa yürümez; erişemediği hedefe kaya fırlatır
+        bool DevUzak(Mob e, float a)
+        {
+            float nx = e.x + Mathf.Sin(a) * .3f - e.hx, nz = e.z + Mathf.Cos(a) * .3f - e.hz; if (nx * nx + nz * nz < DevIp * DevIp && U(e, e.hedef) < e.r + 5) return false;
+            if (e.cd < 0 && Bizden(e.hedef)) { e.cd = 3.2f; e.act = .3f; Patla(e.hedef.x, e.hedef.z, 2.2f, 1.1f, e.dmg * .8f, e.ad, Zemin.No > 0, e); ui.Ses("savur"); } return true;
+        }
         /// Canı azaldıkça küçük taş yaratıkları yardıma çağırır; dev devrilince onlar da dağılır
         void DevCagir(Mob e) { while (e.dalga < 2 && e.hp / e.max < (e.dalga == 0 ? .66f : .33f)) { e.dalga++; fx.Halka(e.x, e.z, 7, "#ff8a26", .7f); ui.Ses("yer"); sars = Mathf.Max(sars, .25f); float a0 = R(0, 6.28f); for (int i = 0; i < 3; i++) { float a = a0 + i * 2.094f; var y = Dogur(Zemin.No > 0 ? "buz" : "yonga", e.x + Mathf.Sin(a) * 4, e.z + Mathf.Cos(a) * 4, Mathf.Max(1, e.lv - 5), null); y.sahip = e; y.hedef = e.hedef ?? P; y.cd = R(.8f, 1.6f); } } }
         // ---- rakip takım: takımda olmayan yapay oyuncular ara sıra başka bir devi keser ----

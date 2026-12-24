@@ -7,7 +7,7 @@ namespace Kut
     {
         class Goz { public RectTransform r; public Image kenar, ikon, zemin, yeni; public Text p; public Button b; }
         class Satir { public RectTransform r; public Image ikon; public Text ad, alt, sayi; public Button b; }
-        RectTransform kah, kAlt, kCanta, kGuc, kBec, kNokta, kTus; readonly Image[] sek = new Image[3]; readonly Text[] sekY = new Text[3]; readonly Image[] sekN = new Image[3]; Text kAd, kGucY, kKapat, cB, cAd, cAc, cSol, cSag, gB, gOz, gOn, beB, bOn; Button cSolB, cSagB, gOnB, bOnB; readonly Goz[] kus = new Goz[8], can2 = new Goz[Kusam.CantaBoy], orsG = new Goz[8]; readonly Satir[] guc = new Satir[4], bec = new Satir[6]; readonly Satir[] yol = new Satir[2]; int sekme; int sec = -1; bool secUst;
+        RectTransform kah, kAlt, kCanta, kGuc, kBec, kNokta, kTus; readonly Image[] sek = new Image[3]; readonly Text[] sekY = new Text[3]; readonly Image[] sekN = new Image[3]; Text kDolu, kAd, kGucY, kKapat, cB, cAd, cAc, cSol, cSag, gB, gOz, gOn, beB, bOn; Button cSolB, cSagB, gOnB, bOnB; readonly Goz[] kus = new Goz[8], can2 = new Goz[Kusam.CantaBoy], orsG = new Goz[8]; readonly Satir[] guc = new Satir[4], bec = new Satir[6]; readonly Satir[] yol = new Satir[2]; int sekme; int sec = -1; bool secUst;
         static readonly Color Bos = Kural.Renk("#241620", .92f), Acik = Kural.Renk("#8df07a"), Kizil2 = Kural.Renk("#ff8a78");
         Goz GozKur(Transform u, Vector2 k, float x, float y, float b, Action bas) { var g = new Goz { r = Kose(u, "Goz", k, x, y, b, b) }; g.kenar = Boya(g.r, Kenar, null, true); g.zemin = Boya(Kutu(g.r, "Zemin", Vector2.zero, Vector2.one, 2, 2, 2, 2), Bos); float p = b * .2f; g.ikon = Boya(Kutu(g.r, "Ikon", Vector2.zero, Vector2.one, p, p, p, p), Mur); g.p = Yazi(Kutu(g.r, "Arti", Vector2.zero, Vector2.one, 2, 1, 4, 1), "", 13, Altin, TextAnchor.LowerRight, null, true); g.yeni = Boya(Kose(g.r, "Yeni", new(1, 1), -3, -3, 13, 13), Kural.Renk("#ff5a3a"), daire); g.yeni.enabled = false; g.b = g.r.gameObject.AddComponent<Button>(); g.b.onClick.AddListener(() => { Ses("tik"); bas(); }); return g; }
         Sprite EsyaSimge(int s) => Simge(s == 0 ? "w_" + o.P.cls.ad : Kusam.Yer[s]);
@@ -35,20 +35,20 @@ namespace Kut
             for (int i = 0; i < 2; i++) { int s = i; var y = yol[i] = SatirKur(kBec, 34 + i * 158, 148, () => { if (o.P.lvl < Kusam.YolSv) return; o.P.yol = Kusam.Yollar[o.P.cls.ad][s]; Ses("seviye"); T3(); Degisti(); }); y.b.GetComponent<RectTransform>().sizeDelta = new(92, 46); y.b.GetComponent<RectTransform>().anchoredPosition = new(-8, 44); y.b.GetComponentInChildren<Text>().fontSize = 17; y.sayi.enabled = false; y.ikon.rectTransform.anchoredPosition = new(10, 46); y.ad.rectTransform.offsetMin = new(50, 22); y.ad.fontSize = 20; y.alt.rectTransform.anchorMax = Vector2.one; y.alt.rectTransform.offsetMin = new(12, 6); y.alt.rectTransform.offsetMax = new(-12, -54); y.alt.fontSize = 15; y.alt.alignment = TextAnchor.UpperLeft; }
             kah.gameObject.SetActive(false);
             // oyun ekranındaki çanta tuşu
-            kTus = Kose(hud, "CantaTus", new(1, 1), 12, 98, 52, 52); Boya(kTus, Pan, daire, true); Boya(Kutu(kTus, "Kenar", Vector2.zero, Vector2.one, 0, 0, 0, 0), Altin, halka); Boya(Kutu(kTus, "Ikon", Vector2.zero, Vector2.one, 12, 12, 12, 12), Mur, Simge("armor")); var kb = kTus.gameObject.AddComponent<Button>(); kb.onClick.AddListener(() => { Ses("tik"); o.PanelAc(true); }); kNokta = Kose(kTus, "Nokta", new(1, 1), 0, 0, 14, 14); Boya(kNokta, Kural.Renk("#ff5a3a"), daire);
+            kTus = Kose(hud, "CantaTus", new(1, 1), 12, 98, 52, 52); Boya(kTus, Pan, daire, true); Boya(Kutu(kTus, "Kenar", Vector2.zero, Vector2.one, 0, 0, 0, 0), Altin, halka); Boya(Kutu(kTus, "Ikon", Vector2.zero, Vector2.one, 12, 12, 12, 12), Mur, Simge("armor")); var kb = kTus.gameObject.AddComponent<Button>(); kb.onClick.AddListener(() => { Ses("tik"); o.PanelAc(true); }); kDolu = Yazi(Kose(kTus, "Dolu", new(.5f, 0), 0, -9, 64, 18), "", 13, Kural.Renk("#ff8a78"), TextAnchor.MiddleCenter, null, true); kNokta = Kose(kTus, "Nokta", new(1, 1), 0, 0, 14, 14); Boya(kNokta, Kural.Renk("#ff5a3a"), daire);
             haberY = Yazi(Kose(hud, "Haber", new(.5f, 0), 0, 356, 390, 66), "", 16, Mur, TextAnchor.LowerCenter, null, true); haberY.supportRichText = true;
             for (int i = 0; i < 8; i++) { int s = i; orsG[i] = GozKur(dem, new(0, 1), 14 + i * 48.5f, 22, 44, () => { if (o.P.eq[s] == null || durum == 1) return; o.orsYer = s; OrsYaz(); }); }
         }
         void Degisti() { o.Yenile(); T3(); KahYaz(); }
         public void KahramanAc(bool v) { kah.gameObject.SetActive(v); hud.gameObject.SetActive(!v && o.evre != Kut.Oyun.Evre.Secim); var P = o.P; if (!v) { if (P != null) { foreach (var e in P.bag) e.y = false; nokT = 0; } return; } sec = -1; kolId = -99; sekme = Kusam.BosPuan(P) > 0 && !P.bag.Any() ? 1 : 0; KahYaz(); }
         public void SinaSekme(int s, int secim = -1) { sekme = s; sec = secim; secUst = false; KahYaz(); }
-        public void SinaBas(int i) => Sec(i, false);
+        public void SinaBas(int i) => Sec(i, false); public void SinaSat() => SolBas();
         void Sec(int i, bool ust) { if (ust ? o.P.eq[i] == null : i >= o.P.bag.Count) { sec = -1; } else if (sec == i && secUst == ust) sec = -1; else { sec = i; secUst = ust; if (Secili != null) Secili.y = false; } sekme = 0; nokT = 0; KahYaz(); }
         Esya Secili => sec < 0 ? null : secUst ? o.P.eq[sec] : sec < o.P.bag.Count ? o.P.bag[sec] : null;
         void SolBas()
         {
             var P = o.P; var e = Secili; int a = 0, k = 0; void Boz(Esya x) { var b = Kusam.Bozum(x); a += b.akce; k += b.koz; P.bag.Remove(x); }
-            if (e == null) foreach (var x in Kusam.Zayif(P)) Boz(x); else if (secUst) { if (e.s == 0 || P.bag.Count >= Kusam.CantaBoy) return; P.eq[e.s] = null; P.bag.Add(e); } else Boz(e); P.akce += a; P.koz += k; sec = -1; Degisti(); if (a > 0) { Ses("akce"); cAd.color = Altin; cAd.text = Dil.Al("salvaged", "g", a, "k", k); }
+            if (e == null) foreach (var x in Kusam.Zayif(P)) Boz(x); else if (secUst) { if (e.s == 0 || P.bag.Count >= Kusam.CantaBoy) return; P.eq[e.s] = null; P.bag.Add(e); } else Boz(e); P.akce += a; P.koz += k; sec = -1; Degisti(); if (a > 0) { Ses("akce"); cAd.color = Altin; cAd.text = Dil.Al(k > 0 ? "soldK" : "sold", "g", a, "k", k); }
         }
         void SagBas() { var P = o.P; var e = Secili; if (e == null) { if (Kusam.EnIyi(P) > 0) Ses("ors"); } else if (!secUst) { if (P.lvl < Kusam.Seviye[e.t]) return; e.y = false; Kusam.Giy(P, e); Ses("ors"); } sec = -1; Degisti(); }
         string Deger(string k, float v) => Kusam.Yuzde(k) ? (Dil.Sec == 1 ? "%" + v.ToString("0.#") : v.ToString("0.#") + "%") : v.ToString("0.#");
@@ -59,8 +59,8 @@ namespace Kut
             if (sekme == 0)
             {
                 cB.text = Dil.Al("bag", "a", P.bag.Count, "b", Kusam.CantaBoy) + $"   ·   {P.akce} {Dil.Al("silver")}, {P.koz} {Dil.Al("ember")}"; for (int i = 0; i < can2.Length; i++) GozYaz(can2[i], i < P.bag.Count ? P.bag[i] : null, -1, !secUst && sec == i); var e = Secili; cSagB.gameObject.SetActive(e == null || !secUst);
-                if (e == null) { cAd.color = Mur; cAd.text = ""; cAc.text = Dil.Al(P.bag.Count == 0 ? "emptyBag" : "tapItem"); int z = Kusam.Zayif(P).Count; cSol.text = Dil.Al("salvageWeak", "n", z); cSolB.interactable = z > 0; cSag.text = Dil.Al("bestGear"); cSagB.interactable = Enumerable.Range(0, 8).Any(s => Kusam.Daha(P, s) != null); }
-                else { cAd.color = Kural.Renk(Kusam.Renk[e.r]); cAd.text = o.EsyaAdi(e); bool az = P.lvl < Kusam.Seviye[e.t]; int f = secUst ? 0 : o.GucFarki(e); cAc.text = string.Join(", ", Kusam.Satirlar(e).Select(q => Dil.Al("st." + q.k) + " +" + Deger(q.k, q.v))) + (secUst ? "" : az ? $"\n<color=#ff8a78>{Dil.Al("needLevel", "l", Kusam.Seviye[e.t])}</color>" : $"\n<color={(f < 0 ? "#ff8a78" : "#8df07a")}>{Dil.Al("cpDiff", "d", (f < 0 ? "" : "+") + f)}</color>"); cSol.text = Dil.Al(secUst ? "unequip" : "salvage"); cSolB.interactable = !(secUst && e.s == 0); cSag.text = Dil.Al("equip"); cSagB.interactable = !az; }
+                if (e == null) { cAd.color = Mur; cAd.text = ""; cAc.text = Dil.Al(P.bag.Count == 0 ? "emptyBag" : "tapItem"); var zy = Kusam.Zayif(P); int z = zy.Count; cSol.text = Dil.Al(z > 0 ? "sellWeak" : "sellNone", "n", z, "g", zy.Sum(x => Kusam.Bozum(x).akce)); cSolB.interactable = z > 0; cSag.text = Dil.Al("bestGear"); cSagB.interactable = Enumerable.Range(0, 8).Any(s => Kusam.Daha(P, s) != null); }
+                else { cAd.color = Kural.Renk(Kusam.Renk[e.r]); cAd.text = o.EsyaAdi(e); bool az = P.lvl < Kusam.Seviye[e.t]; int f = secUst ? 0 : o.GucFarki(e); cAc.text = string.Join(", ", Kusam.Satirlar(e).Select(q => Dil.Al("st." + q.k) + " +" + Deger(q.k, q.v))) + (secUst ? "" : az ? $"\n<color=#ff8a78>{Dil.Al("needLevel", "l", Kusam.Seviye[e.t])}</color>" : $"\n<color={(f < 0 ? "#ff8a78" : "#8df07a")}>{Dil.Al("cpDiff", "d", (f < 0 ? "" : "+") + f)}</color>"); var bz = Kusam.Bozum(e); cSol.text = secUst ? Dil.Al("unequip") : Dil.Al(bz.koz > 0 ? "sellK" : "sell", "g", bz.akce, "k", bz.koz); cSolB.interactable = !(secUst && e.s == 0); cSag.text = Dil.Al("equip"); cSagB.interactable = !az; }
             }
             else if (sekme == 1)
             {
@@ -75,12 +75,12 @@ namespace Kut
 
         // ---- üçüncü yetenek tuşu, haberler, yerdeki eşya adları ----
         Tus t3; Text haberY; readonly List<(string s, float t)> haber = new();
-        void T3() { bool v = !string.IsNullOrEmpty(o.P?.yol); t3.ikon.sprite = Simge(v ? o.P.yol : "rune"); var c = t3.ikon.color; c.a = v ? 1 : .25f; t3.ikon.color = c; }
+        void T3() { bool v = !string.IsNullOrEmpty(o.P?.yol); if (v) { if (t3.yet != o.P.yol) YetKur(t3, o.P.yol); t3.ikon.color = Color.white; } else { t3.yet = null; if (t3.isik) { t3.isik.color = Color.clear; t3.ad.text = ""; } var p = t3.r.sizeDelta.x * .24f; t3.ikon.rectTransform.offsetMin = new(p, p); t3.ikon.rectTransform.offsetMax = new(-p, -p); t3.ikon.sprite = Simge("rune"); t3.ikon.color = new(1, 1, 1, .25f); } }
         public void Haber(string s, string renk) { haber.Add(($"<color={renk}>{s}</color>", 3.4f)); if (haber.Count > 3) haber.RemoveAt(0); }
         void EkCiz(float dt, Kut.Oyun.Kahraman P)
         {
             for (int i = haber.Count; i-- > 0;) { var h = haber[i]; h.t -= dt; if (h.t <= 0) haber.RemoveAt(i); else haber[i] = h; } haberY.text = string.Join("\n", haber.Select(h => h.s)); if (string.IsNullOrEmpty(P.yol)) { t3.doluluk.fillAmount = 0; t3.t.text = ""; } else Bekle(t3, P.cd3, 28);
-            bool n = Kusam.BosPuan(P) > 0 || Kusam.BosBeceri(P) > 0 || P.lvl >= Kusam.YolSv && string.IsNullOrEmpty(P.yol) || nokS; if ((nokT -= dt) < 0) { nokT = 1; nokS = P.bag.Any(e => e.y); } kNokta.gameObject.SetActive(n); if (n) kNokta.localScale = Vector3.one * (1 + .15f * Mathf.Sin(o.Gecen * 5));
+            bool n = Kusam.BosPuan(P) > 0 || Kusam.BosBeceri(P) > 0 || P.lvl >= Kusam.YolSv && string.IsNullOrEmpty(P.yol) || nokS; if ((nokT -= dt) < 0) { nokT = 1; nokS = P.bag.Any(e => e.y); kDolu.text = P.bag.Count >= Kusam.CantaBoy ? Dil.Al("bagFullTag") : P.bag.Count >= 20 ? $"{P.bag.Count}/{Kusam.CantaBoy}" : ""; } kNokta.gameObject.SetActive(n); if (n) kNokta.localScale = Vector3.one * (1 + .15f * Mathf.Sin(o.Gecen * 5));
         }
         float nokT; bool nokS;
     }

@@ -40,6 +40,19 @@ namespace Kut.Duzenleyici
                     }
                     Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
                 }
+                // denetim: dev yerinde mi, seviye arttıkça ne kadar çabuk iner, yetenek ve çanta düğmeleri
+                if (Deg("-poz", "0") == "7")
+                {
+                    foreach (var (sv7, dn7) in new[] { (4, 0), (8, 0), (4, 2), (8, 2), (12, 2), (16, 2) })
+                    {
+                        Hazir("avci", sv7); PlayerPrefs.SetInt("kut.dev.korbek", 1); PlayerPrefs.SetInt("kut.dev.korata", 1); o.P.arti = 0; if (sv7 == 4) { o.P.eq = new Esya[8]; for (int i = 0; i < 5; i += 2) o.P.eq[i] = Kusam.Yap(i, 0); } o.Yenile(true); while (o.takim.Count > 0) o.Cikar(o.takim[^1]); o.TakimDoldur(); var h = o.dusman.First(m => m.tur.dev && m.devNo == dn7); o.P.x = h.hx + 6; o.P.z = h.hz + 5; o.P.pot = 15; Oyna(.2f); float t7 = 0, uz = 0, px = o.P.x, pz = o.P.z, yol = 0, dx = h.x, dz = h.z, dyol = 0, byol = 0; var by = o.takim.ToDictionary(b => b, b => (b.x, b.z)); int ol7 = 0, yat7 = 0; bool y7 = false; var yt = new HashSet<Bot>(); o.Sec(h);
+                        while (t7 < 240 && !h.olu) { if (!o.P.olu && (o.P.kilit != h || !o.P.savas)) { if (y7) { o.P.x = h.x + 6; o.P.z = h.z + 5; px = o.P.x; pz = o.P.z; } o.Sec(h); } y7 = o.P.olu; if (o.P.hp < o.P.max * .5f) o.Ic(); if ((int)(t7 * 30) % 60 == 0 && t7 > 9) o.Yetenek(1 + (int)(t7 / 2) % 3); bool oncO = o.P.olu; o.SonrakiKare(1 / 30f); t7 += 1 / 30f; if (o.P.olu && !oncO) ol7++; uz = Mathf.Max(uz, Mathf.Sqrt((h.x - h.hx) * (h.x - h.hx) + (h.z - h.hz) * (h.z - h.hz))); dyol += Mathf.Sqrt((h.x - dx) * (h.x - dx) + (h.z - dz) * (h.z - dz)); dx = h.x; dz = h.z; float ad = Mathf.Sqrt((o.P.x - px) * (o.P.x - px) + (o.P.z - pz) * (o.P.z - pz)); if (ad < 1) yol += ad; px = o.P.x; pz = o.P.z; foreach (var b in o.takim) { var (bx, bz) = by[b]; float bq = Mathf.Sqrt((b.x - bx) * (b.x - bx) + (b.z - bz) * (b.z - bz)); if (bq < 1) byol += bq; by[b] = (b.x, b.z); if (b.olu) { if (yt.Add(b)) yat7++; } else yt.Remove(b); } if (sv7 != 4 && dn7 == 2 && Mathf.Abs(t7 - 8) < .02f) Cek("y-dov" + sv7); }
+                        Say($"{h.ad} sv{h.lv}, oyuncu sv{sv7} saldırı {o.SaldiriGucu:0}, 8 kişi: {(h.olu ? "DEVRİLDİ" : "devrilmedi")} {t7:0} sn, kalan %{Mathf.Max(0, h.hp / h.max) * 100:0}; dev yuvadan en çok {uz:0.0} m, dakikada dev {dyol / t7 * 60:0} m, sen {yol / t7 * 60:0} m, yoldaş {byol / t7 * 60 / 7:0} m; sen {ol7}, yoldaş {yat7} kez düştü");
+                    }
+                    foreach (var c in Kural.Sira) { Hazir(c, 10); var m = o.dusman.First(q => !q.olu && q.tur.ad == "yonga"); o.P.x = m.x + 3; o.P.z = m.z; m.max = m.hp = 1e6f; o.Sec(m); o.P.hp = o.P.max * .5f; Oyna(1.5f); Cek("y-yet-" + c); }
+                    Hazir("avci", 10); o.P.bag.Clear(); for (int i = 0; i < 24; i++) o.P.bag.Add(Kusam.Yap(i % 8, i % 3, i % 3)); Oyna(1.2f); Cek("y-dolu"); o.PanelAc(true); Oyna(.3f); Cek("y-sat1"); o.Ui.SinaBas(2); Oyna(.3f); Cek("y-sat2"); int a7 = o.P.akce, n7 = o.P.bag.Count; o.Ui.SinaSat(); Say($"satış: çanta {n7}->{o.P.bag.Count}, akçe {a7}->{o.P.akce}"); a7 = o.P.akce; n7 = o.P.bag.Count; o.Ui.SinaSat(); Say($"fazlaları sat: çanta {n7}->{o.P.bag.Count}, akçe {a7}->{o.P.akce}"); o.PanelAc(false);
+                    Say("hata sayısı " + hata); EditorApplication.Exit(hata > 0 ? 3 : 0); return;
+                }
                 // denetim: devler için boş yerler, rakip takım, çanta ve sesler
                 if (Deg("-poz", "0") == "6")
                 {

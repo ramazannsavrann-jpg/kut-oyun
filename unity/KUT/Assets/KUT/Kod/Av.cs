@@ -15,7 +15,7 @@ namespace Kut
 
         // ---- hedef ----
         bool Gecerli(Mob m, float r) => m != null && !m.olu && U(m, P) - m.r < r && !(m.tur.ad == "konco" && !m.soruldu);
-        public void Sec(Mob m) { P.kilit = m; P.savas = true; P.bekleyen = 0; git = false; ui.Ses("tik"); ui.Gorevi(); }
+        public void Sec(Mob m) { if (m.tur.dev && m.lv > P.lvl + 3 && P.kilit != m) ui.Bildir(Dil.Al("giantHigh", "l", m.lv), Dil.Al("giantHighSub")); P.kilit = m; P.savas = true; P.bekleyen = 0; git = false; ui.Ses("tik"); ui.Gorevi(); }
         /// Yakında size saldıran en yakın yaratık
         Mob Saldiran(float r) => dusman.Where(q => q.hedef == P && q.tur.ad != "vein" && Gecerli(q, r)).OrderBy(q => U(q, P) - q.r).FirstOrDefault();
         /// Kırmızı tuş: seçili hedefe vurur. Hedef uzakta ya da taşsa ve dibinizde saldıran varsa ona döner. Taş yalnız dokununca, görev isteyince ya da başka yaratık yokken seçilir.
@@ -61,7 +61,7 @@ namespace Kut
         bool Ata(Mob e, float dt)
         {
             e.cd2 -= dt; if (e.hp < e.max && KabukKapali(e)) e.hp = Mathf.Min(e.max, e.hp + e.max * .007f * dt); if (e.ozel) { e.wind -= dt; if (e.wind <= 0) { e.ozel = false; e.wind = 0; e.act = .3f; e.cd = 1.4f; } return true; }
-            if (!Bizden(e.hedef) || e.cd2 > 0 || e.wind > 0 || U(e, e.hedef) > 6) return false; bool of = e.hp < e.max * .4f; e.cd2 = of ? R(4.5f, 6) : R(6, 8.5f); e.ozel = true; e.wind = e.windT = of ? 1.35f : 1.7f; Patla(e.x, e.z, 6.3f, e.windT, e.dmg * 1.5f, e.ad, Zemin.No > 0, e); fx.Isik(e.x, e.z, Zemin.No > 0 ? "#8fd8ff" : "#ff8a26"); ui.Ses("yer"); return true;
+            if (!Bizden(e.hedef) || e.cd2 > 0 || e.wind > 0 || U(e, e.hedef) > 6) return false; bool of = e.hp < e.max * .4f; e.cd2 = of ? R(6, 7.5f) : R(8, 10.5f); e.ozel = true; e.wind = e.windT = of ? 1.35f : 1.7f; Patla(e.x, e.z, DevDaire, e.windT, e.dmg * 1.5f, e.ad, Zemin.No > 0, e); fx.Isik(e.x, e.z, Zemin.No > 0 ? "#8fd8ff" : "#ff8a26"); ui.Ses("yer"); return true;
         }
         /// Yerde kırmızı daire dolunca patlar; içinde kalan yaralanır, ayazsa yavaşlar
         void Patla(float x, float z, float r, float s, float d, string neden, bool ayaz, Mob kim = null)
@@ -116,7 +116,8 @@ namespace Kut
         }
         void Al(Esya it)
         {
-            if (P.bag.Count >= Kusam.CantaBoy) { var b = Kusam.Bozum(it); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(it), "g", b.akce), "#ffb08a"); return; } it.y = true; P.bag.Add(it); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
+            if (P.bag.Count >= Kusam.CantaBoy) { var z = P.bag.Append(it).OrderBy(e => e.r).ThenBy(e => e.p).ThenBy(Kusam.Skor).First(); var b = Kusam.Bozum(z); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(z), "g", b.akce), "#ffb08a"); if (z == it) return; P.bag.Remove(z); }
+            it.y = true; P.bag.Add(it); if (P.bag.Count is 20 or 24) ui.Haber(Dil.Al(P.bag.Count < 24 ? "bagNear" : "bagIsFull"), "#ff9a86"); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
         }
         public float SaldiriGucu => Guc(); public int GucSayisi(Oyun.Kahraman P) { var d = Kusam.Hesap(P); float g = (8 + P.lvl * 2.3f + d.atk) * (1 + P.arti * .17f) * (1 + Mathf.Min(10, P.kor) * .08f) * P.cls.atk * d.dmg * (1 + d.crit / 100 * (d.critX - 1)), hp = (P.cls.hp * (1 + (P.lvl - 1) * .11f) + d.hp) * d.hpP; return Mathf.RoundToInt(g * 7 + hp * .7f + d.def * 6 + (d.skill - 1) * 300); }
         /// Bu eşya giyilse güç ne kadar değişir
