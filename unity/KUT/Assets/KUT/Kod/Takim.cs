@@ -90,10 +90,10 @@ namespace Kut
         }
         void YoldasVur(Bot b, Mob t, string c, float dt)
         {
-            b.rot += Kural.Sar(Mathf.Atan2(t.x - b.x, t.z - b.z) - b.rot) * Mathf.Min(1, dt * 10); if (b.cd > 0) return; b.act = .4f; b.cd = c switch { "ocakli" => 1.5f, "alp" => 1.2f, _ => 1.15f }; if (P.hizT > 0) b.cd *= .8f; float g = Guc() / P.cls.atk * c switch { "alp" => .28f, "ocakli" => .52f, "avci" => .42f, _ => .25f };
+            b.rot += Kural.Sar(Mathf.Atan2(t.x - b.x, t.z - b.z) - b.rot) * Mathf.Min(1, dt * 10); if (b.cd > 0) return; b.act = .4f; b.cd = c switch { "ocakli" => 1.5f, "alp" => 1.2f, _ => 1.15f }; if (P.hizT > 0) b.cd /= 1 + P.gucO; float g = Guc() / P.cls.atk * c switch { "alp" => .28f, "ocakli" => .52f, "avci" => .42f, _ => .25f };
             if (c == "ocakli" && b.becT < 0) { b.becT = 9; Sonra(.18f, () => { if (!t.olu) { fx.Halka(t.x, t.z, 2.6f, "#ff9a3a"); Vur(t, g * 1.8f, b, 0, t.tur.bas ? .4f : 1.2f); } }); } else if (b.cls.yakin > 0) Sonra(.16f, () => Vur(t, g, b)); else At(b, t, g, c == "avci");
         }
-        void TakimYara(Bot b, float d) { if (b.olu) return; b.hp -= d * R(.85f, 1.1f) * (b.cls.ad == "alp" ? .42f : .8f) * (P.korT > 0 ? .75f : 1); b.yaraT = 0; fx.Sac(b.x, b.y + 1.1f, b.z, 4, "#ff8a78", 2, 2, .3f); if (b.hp > 0) return; b.hp = 0; b.olu = true; b.yatT = 0; b.t = null; ui.Haber(Dil.Al("mateDown", "n", b.ad), "#ff9a86"); }
+        void TakimYara(Bot b, float d) { if (b.olu) return; b.hp -= d * R(.85f, 1.1f) * (b.cls.ad == "alp" ? .42f : .8f) * (P.korT > 0 ? 1 - P.gucO : 1); b.yaraT = 0; fx.Sac(b.x, b.y + 1.1f, b.z, 4, "#ff8a78", 2, 2, .3f); if (b.hp > 0) return; b.hp = 0; b.olu = true; b.yatT = 0; b.t = null; ui.Haber(Dil.Al("mateDown", "n", b.ad), "#ff9a86"); }
         /// Vurulan yaratığın kime döneceği
         void Kizdir(Mob e, Canli kim)
         {

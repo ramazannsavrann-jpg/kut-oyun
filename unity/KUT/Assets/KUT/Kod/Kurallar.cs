@@ -31,9 +31,9 @@ namespace Kut
             ["vein"] = new() { ad = "vein", zirh = 5, tas = true, model = "DevDamari", hp = 420, dmg = 0, spd = 0, r = 1.2f, xp = 34, akce = new(20, 30), koz = 1, h = 3 },
             // takım devleri: kabukları yalnız üç kişi birden vurunca açılır
             ["korbek"] = new() { ad = "korbek", zirh = 5, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Yonga", hp = 7500, dmg = 29, spd = 2.6f, r = 1.5f, xp = 420, akce = new(700, 1000), koz = 1, h = 4.6f, boy = 1.95f },
-            ["korata"] = new() { ad = "korata", zirh = 10, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Yonga", hp = 28000, dmg = 38, spd = 2.6f, r = 1.7f, xp = 1500, akce = new(2200, 3000), koz = 1, h = 4.6f, boy = 2.45f },
-            ["ayazbek"] = new() { ad = "ayazbek", zirh = 11, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Buzul", hp = 31000, dmg = 33, spd = 2.8f, r = 1.6f, xp = 2400, akce = new(3000, 4000), koz = 1, h = 4.9f, boy = 2.1f },
-            ["ayazata"] = new() { ad = "ayazata", zirh = 14, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Buzul", hp = 50000, dmg = 35, spd = 2.8f, r = 1.8f, xp = 4200, akce = new(4500, 6000), koz = 1, h = 4.9f, boy = 2.6f },
+            ["korata"] = new() { ad = "korata", zirh = 10, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Yonga", hp = 35000, dmg = 38, spd = 2.6f, r = 1.7f, xp = 1500, akce = new(2200, 3000), koz = 1, h = 4.6f, boy = 2.45f },
+            ["ayazbek"] = new() { ad = "ayazbek", zirh = 11, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Buzul", hp = 37000, dmg = 33, spd = 2.8f, r = 1.6f, xp = 2400, akce = new(3000, 4000), koz = 1, h = 4.9f, boy = 2.1f },
+            ["ayazata"] = new() { ad = "ayazata", zirh = 14, oz = "ata", klip = "agir", bas = true, tas = true, dev = true, model = "Buzul", hp = 66000, dmg = 35, spd = 2.8f, r = 1.8f, xp = 4200, akce = new(4500, 6000), koz = 1, h = 4.9f, boy = 2.6f },
             // Devin Omzu
             ["ak"] = new() { ad = "ak", zirh = 8, oz = "atla", model = "AkKurt", hp = 64, dmg = 8, spd = 5.8f, r = .78f, xp = 34, akce = new(20, 34), koz = .4f, h = 1.7f, boy = 1.22f },
             ["obur"] = new() { ad = "obur", zirh = 6, oz = "ayaz", model = "Obur", hp = 60, dmg = 8, spd = 4.2f, r = .6f, xp = 38, akce = new(22, 38), koz = .45f, h = 2 },
