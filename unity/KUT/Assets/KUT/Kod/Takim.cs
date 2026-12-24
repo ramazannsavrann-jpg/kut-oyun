@@ -22,7 +22,7 @@ namespace Kut
         public float Pay(Mob e) { float t = 0, b = 0; bool yan = U(e, P) < Yan; foreach (var (k, v) in e.hasar) { t += v; if (k == P || yan && Bizden(k)) b += v; } return t > 0 ? b / t : 1; }
         void TakimKur() { var ad = PlayerPrefs.GetString("kut.takimAd", "").Split(',', StringSplitOptions.RemoveEmptyEntries); foreach (var b in bot) if (ad.Contains(b.ad) && takim.Count < YoldasSay) Kat(b); }
         void Kat(Bot b) { b.takim = true; b.devT = null; b.olu = false; b.lv = P.lvl; b.max = b.hp = TakimCan(b); b.t = null; takim.Add(b); var (x, z) = Yeri(b); Koy(b, x, z); }
-        void TakimYaz() { PlayerPrefs.SetString("kut.takimAd", string.Join(",", takim.Select(b => b.ad))); PlayerPrefs.Save(); }
+        void TakimYaz() { if (ruya) return; PlayerPrefs.SetString("kut.takimAd", string.Join(",", takim.Select(b => b.ad))); PlayerPrefs.Save(); }
         public bool Davet(Bot b) { if (P == null || b.takim || takim.Count >= YoldasSay) return false; Kat(b); if (Klan != "") KlanEkle(b.ad); TakimYaz(); ui.Haber(Dil.Al("joined", "n", b.ad), "#9ff0a8"); ui.Ses("seviye"); return true; }
         public void Cikar(Bot b) { if (!b.takim) return; b.takim = b.olu = false; b.t = null; takim.Remove(b); foreach (var e in dusman) if (e.hedef == b) e.hedef = null; TakimYaz(); }
         /// Önerilen kadro: her sınıftan iki kişi (oyuncu dahil)
@@ -138,6 +138,10 @@ namespace Kut
         {
             string ak = "kut.dev." + e.tur.ad; bool ilk = PlayerPrefs.GetInt(ak, 0) == 0; PlayerPrefs.SetInt(ak, 1); int t = Mathf.Max(Kural.KademeOf(P.lvl), Kural.KademeOf(e.lv)); if (Kusam.Seviye[t] > P.lvl + 3) t--; float ks = e.tur.ad.EndsWith("ata") ? .6f : .25f; if (ilk || UnityEngine.Random.value < ks) Sacil(e, Kusam.Yap(ilk ? 0 : UnityEngine.Random.Range(0, 8), t, 4, 4)); else Sacil(e, Kusam.Yap(UnityEngine.Random.Range(0, 8), t, 3)); for (int i = 0; i < 2; i++) Sacil(e, Kusam.Dussun(P.lvl + 1, 40, null)); P.pot = Mathf.Min(99, P.pot + 5);
         }
+        /// Büyük düşmanların (dev, bölge efendisi, sürü başı) önü sert, arkası zayıftır: önden .85, yandan 1, arkadan 1.35
+        public static bool Buyuk(Mob e) => e.tur.spd > 0 && (e.tur.dev || e.tur.bas || e.sefi); public const float ArkaAci = 2;
+        static float YonAci(Mob e, Canli k) => Mathf.Abs(Kural.Sar(Mathf.Atan2(k.x - e.x, k.z - e.z) - e.rot)); static bool Arkada(Mob e, Canli k) => YonAci(e, k) > ArkaAci;
+        static float Yonu(Mob e, Canli k) { if (!Buyuk(e)) return 1; float a = YonAci(e, k); return a > ArkaAci ? 1.35f : a < .9f ? .85f : 1; } float arkaT = -9;
         /// Seviye farkı: zayıf yaratık daha çabuk düşer ve daha az acıtır
         float Ustun(Mob e) => e.tur.bas ? 1 : 1 + Mathf.Clamp(P.lvl - e.lv - (e.sefi ? 2 : 0), 0, 12) * .13f;
         /// Yaratığın dayanıklılığı; gücünüz bunu ne kadar geçerse vuruş o kadar işler
