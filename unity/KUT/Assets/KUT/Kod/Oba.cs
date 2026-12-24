@@ -11,7 +11,9 @@ namespace Kut
 
         // ---- demirci: üç vuruş şansı artırır, yanan silahın közü kalır ----
         public Esya OrsEsya => P.eq[orsYer] ?? P.eq[0]; public (int akce, int koz) OrsBedel { get { var e = OrsEsya; return (Mathf.RoundToInt(13 * Mathf.Pow(e.p + 1, 1.35f) * (e.s > 0 ? .75f : 1) * (1 + e.t * .8f)), Mathf.RoundToInt((1 + (e.p >> 1)) * (1 + e.t * .7f) * (e.p > 5 ? 1.5f : 1))); } }
-        public int OrsSans => OrsEsya.p > 8 ? 0 : Mathf.Min(OrsEsya.p < 3 ? 100 : 98, Kural.Sans[OrsEsya.p] + (OrsEsya.s > 0 ? 0 : Mathf.Min(10, P.kor) * 4)); public bool OrsYeter { get { var b = OrsBedel; return OrsEsya.p < 9 && P.akce >= b.akce && P.koz >= b.koz; } }
+        public int OrsSans => OrsEsya.p > 8 ? 0 : Mathf.Min(OrsEsya.p < 3 ? 100 : 98, Kural.Sans[OrsEsya.p] + Mathf.Min(10, OrsKoz(OrsEsya.s)) * 4); public bool OrsYeter { get { var b = OrsBedel; return OrsEsya.p < 9 && P.akce >= b.akce && P.koz >= b.koz; } }
+        /// Bu yuvada kaç kez yandı: demirci öğrenir, her biri kalıcı %4 şans verir (en çok 10). Silahta ayrıca hasar artar
+        public int OrsKoz(int s) => s == 0 ? P.kor : P.kz[s];
         public void OrsAc() { if (!DemirciYakin) return; ors = true; git = P.savas = false; if (P.eq[orsYer] == null) orsYer = 0; kol = Vector2.zero; P.vur = null; Koy(P, Kural.Durak.x, Kural.Durak.y); P.rot = Mathf.Atan2(Kural.Ors.x - P.x, Kural.Ors.y - P.z); ui.Demirci(true); }
         public void OrsKapat() { ors = false; ui.Demirci(false); Kaydet(); }
         public bool OrsOde() { if (!OrsYeter) return false; var b = OrsBedel; P.akce -= b.akce; P.koz -= b.koz; Kaydet(); return true; }
@@ -22,7 +24,7 @@ namespace Kut
             var es = OrsEsya; int o = es.p; if (UnityEngine.Random.value * 100 < Mathf.Min(o < 3 ? 101 : 98, OrsSans + ek)) { es.p++; Yenile(); ui.Ses("seviye"); fx.Isik(Kural.Ors.x, Kural.Ors.y, es.p > 6 ? "#ffd76a" : "#6ff5e2"); fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 40, "#ffd76a", 5, 8, 1); DemirciSina(); ui.Gorevi(); Kaydet(); return 1; }
             ui.Ses("yer"); if (o < 4) { fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 14, "#8d86a0", 3, 3); Kaydet(); return 0; }
             if (Kese.Kullan) { Kese.TilsimVer(-1); es.p = o - 1; Yenile(); fx.Isik(Kural.Ors.x, Kural.Ors.y, "#8ff0dc"); fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 30, "#8ff0dc", 5, 6, .8f); Kaydet(); return -2; }
-            es.p = o >> 1; if (es.s == 0) P.kor++; Yenile(); sars = .5f; fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 50, "#ff5a1f", 7, 7, 1); Kaydet(); return -1;
+            es.p = o >> 1; if (es.s == 0) P.kor++; else P.kz[es.s]++; Yenile(); sars = .5f; fx.Sac(Kural.Ors.x, Zemin.Yuk(Kural.Ors.x, Kural.Ors.y) + 1.25f, Kural.Ors.y, 50, "#ff5a1f", 7, 7, 1); Kaydet(); return -1;
         }
         public int IksirBedel => (8 + P.lvl * 2) * 5; public void IksirAl() { if (!SifaciYakin || P.akce < IksirBedel) return; P.akce -= IksirBedel; P.pot = Mathf.Min(99, P.pot + 5); ui.Ses("akce"); Kaydet(); }
 

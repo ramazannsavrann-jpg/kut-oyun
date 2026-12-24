@@ -310,9 +310,9 @@ tal	Cold Water Talisman	Soğuk Su Tılsımı
 talOn	Talisman on ({n})	Tılsım takılı ({n})
 talOff	Use a talisman ({n})	Tılsım kullan ({n})
 talRule	With the talisman a failed hit only drops it to +{p}. The talisman is used up. It does not raise the chance.	Tılsımla tutmayan vuruş eşyayı yalnız +{p} yapar. Tılsım harcanır. Şansı artırmaz.
-burnRuleItem	If it burns, it drops to +{p}.	Yanarsa +{p} olur.
+burnRuleItem	If it burns, it drops to +{p}, but the smith learns: {c} chance for good on this slot, up to 10 times ({k}/10).	Yanarsa +{p} olur ama demirci öğrenir: bu yuvada kalıcı {c} şans, en çok 10 kez ({k}/10).
 itemBurned	It burned	Eşya yandı
-itemBurnedSub	+{o} is gone. It is +{p} now.	+{o} gitti, şimdi +{p}.
+itemBurnedSub	+{o} is gone, it is +{p} now. The smith learned: {c} more chance from now on.	+{o} gitti, şimdi +{p}. Demirci öğrendi: artık {c} fazla şansın var.
 talSaved	The talisman broke, not the item	Eşya yerine tılsım kırıldı
 talSavedSub	It dropped from +{o} to +{p}.	+{o} iken +{p} oldu.
 nextVal	{s}: {a}, at +{p}: {b}	{s}: {a}, +{p} olunca {b}

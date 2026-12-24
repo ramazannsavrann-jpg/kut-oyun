@@ -19,6 +19,10 @@ Lisans gereği yapımcı adları oyunun içinde de gösterilmeli.
 | Silah görünüşleri | Cethiel's weapons (3D) | Cethiel, Drummyfish | CC0 | https://opengameart.org/content/cethiels-weapons-3d |
 | Dövüş hareketleri | Humanoid SoulsLike Animations | Gres | CC0 | https://opengameart.org/content/humanoid-soulslike-animations |
 | Vuruş sesleri | Impact Sounds | Kenney | CC0 | https://kenney.nl/assets/impact-sounds |
+| Müzik: ana ekran | Fantasy: Lament for a Warrior's Soul | RandomMind | CC0 | https://opengameart.org/content/fantasy-lament-for-a-warriors-soul |
+| Müzik: köy | Medieval: Exploration | RandomMind | CC0 | https://opengameart.org/content/medieval-exploration |
+| Müzik: Devin Omzu | Fantasy: Rising Moon | RandomMind | CC0 | https://opengameart.org/content/fantasy-rising-moon |
+| Müzik: dev savaşı | Boss Battle Music | Juhani Junkala (SubspaceAudio) | CC0 | https://opengameart.org/content/boss-battle-music |
 | Zemin, kaya, ağaç, eşya | Poly Haven | Poly Haven | CC0 | https://polyhaven.com |
 
 Çantadaki zırh, miğfer, eldiven, çizme ve silah görselleri aynı kahraman modellerinden çizildi; Avcı ve Kam görselleri bu yüzden CC-BY-SA 3.0 taşır.

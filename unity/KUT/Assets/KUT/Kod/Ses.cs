@@ -18,6 +18,17 @@ namespace Kut
             Y("akce", .22f, t => (S(1320, t) * E(t, .05f) + (t > .06f ? S(1980, t) * E(t - .06f, .06f) : 0)) * .3f); Y("tik", .05f, t => S(900, t) * E(t, .012f) * .35f);
             Y("seviye", .9f, t => { float v = 0; float[] n = { 392, 523, 659, 784 }; for (int i = 0; i < 4; i++) { float q = t - i * .1f; if (q > 0) v += (S(n[i], q) + S(n[i] * 2, q) * .3f) * E(q, .22f) * .28f; } return v; });
         }
+        // ---- müzik: Resources/Muzik (araclar/gercek/muzik.py), iki kaynak arasında yumuşak geçer ----
+        AudioSource[] mz; int mk; string mAd = "", mIst = ""; float mBek; public bool muzik = true; const float MuzikGuc = .34f;
+        public void MuzikAc(bool v) { muzik = v; PlayerPrefs.SetInt("kut.muzik", v ? 1 : 0); }
+        public void Muzik(string ad)
+        {
+            if (!Application.isPlaying) { mIst = ad; return; } if (mz == null) { muzik = PlayerPrefs.GetInt("kut.muzik", 1) == 1; mz = new AudioSource[2]; for (int i = 0; i < 2; i++) { mz[i] = gameObject.AddComponent<AudioSource>(); mz[i].playOnAwake = false; mz[i].loop = true; mz[i].volume = 0; mz[i].priority = 0; } }
+            // dövüş müziği hemen girer, bitince dört saniye bekler: kısa duraklarda gidip gelmez
+            float dt = Time.unscaledDeltaTime; if (ad != mIst) { mIst = ad; mBek = mAd == "dev" ? 4 : 0; } if ((mBek -= dt) <= 0 && mIst != mAd) { mAd = mIst; mk = 1 - mk; mz[mk].clip = Resources.Load<AudioClip>("Muzik/" + mAd); mz[mk].volume = 0; if (mz[mk].clip) mz[mk].Play(); }
+            for (int i = 0; i < 2; i++) { float h = i == mk && muzik ? MuzikGuc : 0; mz[i].volume = Mathf.MoveTowards(mz[i].volume, h, dt * (mAd == "dev" ? .5f : .16f)); if (i != mk && mz[i].volume <= 0 && mz[i].isPlaying) { mz[i].Stop(); mz[i].clip = null; } }
+        }
+        public string CalanMuzik => mIst;
         public void Cal(string ad) { if (!Application.isPlaying) return; if (k == null) Kur(); AudioClip c = K2.TryGetValue(ad, out var l) ? l[UnityEngine.Random.Range(0, l.Count)] : C.GetValueOrDefault(ad); if (!acik || c == null || son.TryGetValue(ad, out var t) && Time.unscaledTime - t < .05f) return; son[ad] = Time.unscaledTime; var a = k[s = (s + 1) % 8]; a.clip = c; a.pitch = UnityEngine.Random.Range(.95f, 1.05f); a.volume = .55f; a.Play(); }
     }
 }

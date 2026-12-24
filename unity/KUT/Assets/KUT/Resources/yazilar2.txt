@@ -286,3 +286,31 @@ g.ates	Fire	Ateş
 g.buz	Ice	Buz
 g.ruh	Spirit	Ruh
 g.zehir	Poison	Zehir
+backHit	From behind!	Arkadan!
+musicOff	Music off	Müziği kapat
+musicOn	Music on	Müziği aç
+dream	A dream of the future	Geleceğin düşü
+dreamSub	You and your team against an Elder giant	Sen ve takımın, Kadim bir deve karşı
+dreamWon	This is who you will become	Olacağın kahraman bu
+dreamWonSub	Everyone starts with a knife. So do you.	Herkes bir bıçakla başlar. Sen de.
+dreamSkip	Skip	Geç
+ask.team.alp	Shall we hunt together? I will stand in front.	Birlikte avlanalım mı? Ben önde dururum.
+ask.team.kam	Shall we hunt together? I will heal you.	Birlikte avlanalım mı? Ben seni iyileştiririm.
+ask.team.avci	Shall we hunt together? I will shoot from behind.	Birlikte avlanalım mı? Ben arkadan vururum.
+ask.team.ocakli	Shall we hunt together? I break stone.	Birlikte avlanalım mı? Ben taşı kırarım.
+askYes	Join up	Olur, gel
+askLater	Later	Sonra
+mateIn	{n} is on your team	{n} takımında
+mateInSub	Stay side by side and you both earn more	Yan yana durun, ikiniz de daha çok kazanın
+bakTitle	Back up your save	Kaydını yedekle
+bakHave	I have a save	Kaydım var
+bakText	Your progress is only on this phone. Copy the code and send it to yourself. On a new phone, copy it again and tap the button on the right.	İlerlemen yalnız bu telefonda. Kodu kopyala ve kendine gönder. Yeni telefonda kodu kopyalayıp sağdaki tuşa bas.
+bakTextCloud	Your progress is kept in your iCloud. You can also copy the code and use it on another phone.	İlerlemen iCloud'unda saklanıyor. İstersen kodu kopyalayıp başka telefonda da kullanabilirsin.
+bakCopy	Copy my code	Kodumu kopyala
+bakPaste	Load the copied code	Kopyaladığım kodu yükle
+bakSure	Yes, load it	Evet, yükle
+bakCopied	Copied. Paste it into a message to yourself.	Kopyalandı. Kendine mesaj olarak yapıştır.
+bakBad	There is no valid code in the clipboard.	Kopyalanmış geçerli bir kod yok.
+bakFound	Found: {c}, level {l}.	Bulundu: {c}, seviye {l}.
+bakLose	It replaces the save on this phone.	Bu telefondaki kaydın yerine geçer.
+q.dream	Bring down the Elder giant	Kadim devi devir
