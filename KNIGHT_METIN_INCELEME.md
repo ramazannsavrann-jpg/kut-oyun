@@ -18,7 +18,9 @@
 | Meslek basamağı | Knight 10. seviyede ilk, 60'ta usta; Metin2 5. seviyede yol | 5. seviyede yol; usta yok | 0.1.12, usta sırada 2 |
 | Yetenek sayısı | Metin2 sınıf başına altı yetenek; Knight'ta sınıf başına daha da çok | Altı: ikisi baştan, sonra 3, 5, 9 ve 13. seviye | 0.1.12 |
 | Takım gücü | Knight şifacısı ve Metin2 şamanı arkadaşlarını güçlendirir | Alp koruma, Kam hasar, Avcı hız, Ocaklı kritik | 0.1.12 |
-| Mana | İkisinde de yetenek mana harcar | Yok, yalnız bekleme süresi | Karar bekliyor |
+| Takım gücü sayıları | Metin2 Blessing %12-35, 70-310 sn; Knight Strength of Wolf +%20, şifacı güçleri 10-30 dk | %12-30 (puanla), 60 sn | 0.1.13 |
+| Mana | İkisinde de yetenek mana harcar | Yok; kullanıcı istemedi | Karar verildi |
+| Küçük takım | Knight 2-8 kişi | 2 ve 3 kişiyle av iyi gidiyor, dev en az 4 kişi ister | Sınandı (`-poz 10`) |
 | Puanlar | Knight seviyede 3 stat, 10'dan sonra 2 yetenek | 3 stat, 1 yetenek | Var |
 | Biyolog | Metin2 30-94 arası: yaratıktan parça topla, kalıcı güç kazan | Bilge Nine | Sırada 1 |
 | Günlük görev | İkisinde de var | Günlük üç av | Sırada 1 |

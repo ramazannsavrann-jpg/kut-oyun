@@ -6,7 +6,9 @@ namespace Kut
     public partial class Oyun
     {
         /// Yeteneklerin açıldığı seviye ve bekleme süresi (1..6)
-        public static readonly int[] YetSv = { 1, 1, Kusam.YolSv, 3, 9, 13 }; static readonly float[] EkSure = { 40, 12, 20 }; public const float GucSure = 25;
+        public static readonly int[] YetSv = { 1, 1, Kusam.YolSv, 3, 9, 13 }; static readonly float[] EkSure = { 50, 12, 20 }; public const float GucSure = 60;
+        /// Takım gücü Metin2'deki gibi puanla büyür: puansız %12, tam dolu %30
+        public static float GucOran(int puan) => .12f + .036f * puan; public int GucYuzde => Mathf.RoundToInt(GucOran(P.sk[6]) * 100);
         /// Puan sırasındaki yeri (sk dizisi): 1,2,3 -> 0,1,2; 4,5,6 -> 6,7,8
         public static int YetPuan(int i) => i < 4 ? i - 1 : i + 2;
         public bool YetAcik(int i) => P != null && P.lvl >= YetSv[i - 1] && (i != 3 || !string.IsNullOrEmpty(P.yol));
@@ -49,10 +51,10 @@ namespace Kut
         /// Her sınıfın takıma verdiği güç: Alp koruma, Kam hasar, Avcı hız, Ocaklı kritik
         void TakimGucu(int k)
         {
-            float s = GucSure + P.sk[k] * 2; string renk = P.cls.ad switch { "alp" => "#8fc4ff", "kam" => "#6ff5e2", "avci" => "#c8f27a", _ => "#ff9a3a" }; Hareket(P.cls.ad == "alp" ? "kalkan" : "vur", .6f, .35f, () =>
+            float s = GucSure; P.gucO = GucOran(P.sk[k]); string renk = P.cls.ad switch { "alp" => "#8fc4ff", "kam" => "#6ff5e2", "avci" => "#c8f27a", _ => "#ff9a3a" }; Hareket(P.cls.ad == "alp" ? "kalkan" : "vur", .6f, .35f, () =>
             {
                 switch (P.cls.ad) { case "alp": P.korT = s; break; case "kam": P.savT = s; break; case "avci": P.hizT = s; break; default: P.kesT = s; break; }
-                ui.Ses(P.cls.ad == "ocakli" ? "ors" : "davul"); ui.Ses("seviye"); fx.Halka(P.x, P.z, 9, renk, .8f); fx.Isik(P.x, P.z, renk); foreach (var b in takim) if (!b.olu && U(b, P) < 16) fx.Isik(b.x, b.z, renk); ui.Bildir(Dil.Al(P.cls.ad + ".s4"), Dil.Al("yd." + P.cls.ad + "4"));
+                ui.Ses(P.cls.ad == "ocakli" ? "ors" : "davul"); ui.Ses("seviye"); fx.Halka(P.x, P.z, 9, renk, .8f); fx.Isik(P.x, P.z, renk); foreach (var b in takim) if (!b.olu && U(b, P) < 16) fx.Isik(b.x, b.z, renk); ui.Bildir(Dil.Al(P.cls.ad + ".s4"), Dil.Al("yd." + P.cls.ad + "4", "p", GucYuzde));
             });
         }
         /// Süren hasar: n kez, ara saniyede bir

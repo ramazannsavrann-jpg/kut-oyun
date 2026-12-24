@@ -35,7 +35,7 @@ namespace Kut
         void Savas(float dt)
         {
             var m = P.kilit; if (!Gecerli(m, 24)) { P.savas = false; P.bekleyen = 0; return; } var C = P.cls; float d = U(m, P) - m.r, men = P.bekleyen > 0 ? Mathf.Min(C.menzil, 3.6f) : C.menzil; bool vuruyor = P.vur != null && P.vur.t < P.vur.sure * .8f; if (d > men - .15f) { if (!vuruyor) Yuru(dt, m.x, m.z, .1f); return; }
-            if (P.bekleyen > 0) { int i = P.bekleyen; P.bekleyen = 0; Yetenek(i); return; } if (vuruyor || P.cdA > 0) { if (!vuruyor) Bak(m); return; } Bak(m); float vs = C.hiz * P.d.rate * (P.hizT > 0 ? .8f : 1); P.cdA = vs; P.kombo = (P.kombo + 1) % 3; bool agir = P.kombo == 0; float kat = (agir ? 1.45f : 1) * (C.yakin > 0 ? 1.25f : 1);
+            if (P.bekleyen > 0) { int i = P.bekleyen; P.bekleyen = 0; Yetenek(i); return; } if (vuruyor || P.cdA > 0) { if (!vuruyor) Bak(m); return; } Bak(m); float vs = C.hiz * P.d.rate / (P.hizT > 0 ? 1 + P.gucO : 1); P.cdA = vs; P.kombo = (P.kombo + 1) % 3; bool agir = P.kombo == 0; float kat = (agir ? 1.45f : 1) * (C.yakin > 0 ? 1.25f : 1);
             Hareket("vur", vs * .98f, .4f, () =>
             {
                 if (m.olu) return; if (C.yakin > 0) { float r0 = P.rot, y = P.yan ? 1 : -1; fx.Ekle("yay", P.guc > 0 ? "#ff9a3a" : "#fff0d0", .16f, (t, k) => t.localRotation = Quaternion.Euler(0, -(r0 + y * (k - .5f) * 1.3f) * Mathf.Rad2Deg, 0), k => .16f * (1 - k)).localPosition = Zemin.Yer(P.x, P.y + 1.05f, P.z); if (U(m, P) - m.r < C.menzil + 1.2f) Vur(m, Guc() * kat, P, agir ? 5 : 1.2f); else ui.Ses("savur"); }
@@ -70,7 +70,7 @@ namespace Kut
         }
         // az önce atıldıysa ve atıldığı yer tehlikenin içindeyse
         bool Kacti(float x, float z, float r) => P.kacT > 0 && !P.olu && Mathf.Sqrt((P.kacX - x) * (P.kacX - x) + (P.kacZ - z) * (P.kacZ - z)) < r;
-        float agir; float Hiz => 6.4f * P.d.speed * (P.yavas > 0 ? .55f : 1) * (P.hizT > 0 ? 1.2f : 1) * (P.sakin > 6 ? 1.14f : 1);
+        float agir; float Hiz => 6.4f * P.d.speed * (P.yavas > 0 ? .55f : 1) * (P.hizT > 0 ? 1 + P.gucO * .7f : 1) * (P.sakin > 6 ? 1.14f : 1);
         /// Kırmızı uyarıdan son anda kaçınca: kısa ağır çekim, üç saniye güç, yetenekler erken dolar
         void TamZamaninda() { P.kacT = -1; agir = .35f; P.guc = Mathf.Max(P.guc, 3.5f); P.cd1 -= 2; P.cd2 -= 2; P.cd3 -= 2; for (int i = 0; i < 3; i++) P.cdE[i] -= 2; P.cdD = Mathf.Min(P.cdD, .5f); ui.Sayi(P.x, P.y + 2.9f, P.z, Dil.Al("justInTime"), "#6ff5e2", 24); ui.Ses("kritik"); ui.Titre(25); fx.Halka(P.x, P.z, 3.5f, "#6ff5e2", .5f); }
         /// Hedef ölünce: size saldıran biri varsa işaretlenir; saldırıya yalnız oyuncu isterse ya da menüden açıldıysa geçilir
