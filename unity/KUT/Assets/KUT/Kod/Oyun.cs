@@ -19,7 +19,7 @@ namespace Kut
         public Efekt Fx => fx; public Arayuz Ui => ui; public float KameraAcisi => ka; public float Gecen => gecen;
 
         void Start() => Hazirla(); void Update() { if (hazir) { float dt = Mathf.Min(.05f, Time.deltaTime); Ilerle(dt); Ciz(dt); ui.Olc(Time.unscaledDeltaTime); } }
-        void OnApplicationPause(bool d) { if (d) { Kaydet(); Yedek.BulutaYaz(true); } }
+        void OnApplicationPause(bool d) { if (ui != null) ui.olcAtla = 2; if (d) { Kaydet(); Yedek.BulutaYaz(true); } }
         public void Hazirla()
         {
             if (hazir) return; hazir = true; Application.targetFrameRate = 60; Screen.sleepTimeout = SleepTimeout.NeverSleep; Zemin.Yukle(0); Shader.SetGlobalTexture("_KutGurultu", gurultu); Shader.SetGlobalTexture("_KutTas", tas); Shader.SetGlobalTexture("_KutAhsap", ahsap); Shader.SetGlobalTexture("_KutKumas", kumas); Model.Klip = klipler; Model.KurtKlip = kurtKlip; float e = 1 / ((Zemin.N - 1) * Zemin.C); Shader.SetGlobalVector("_KutAlan", new Vector4(Zemin.X0, Zemin.Z0, e, e));
@@ -45,7 +45,7 @@ namespace Kut
         public bool YedekYukle(string kod) { if (!Yedek.Yukle(kod)) return false; if (ruya) { ruya = false; for (int i = 0; i < 3; i++) Gorunus.Dene[i] = null; } P = null; KarakterBul(); Secime(); return true; }
 
         // ---- başlat ----
-        void Bosalt() { foreach (var m in dusman) m.m.Sil(); foreach (var b in bot) b.m.Sil(); dusman.Clear(); bot.Clear(); takim.Clear(); farm = false; mermi.Clear(); sayac.Clear(); yerde.Clear(); foreach (var y in yoldas) y.m.Sil(); yoldas.Clear(); panel = dukkanda = false; fx.Temizle(); satici.ForEach(b => b.m.Sil()); satici.Clear(); }
+        void Bosalt() { foreach (var m in dusman) m.m.Sil(); foreach (var b in bot) b.m.Sil(); dusman.Clear(); bot.Clear(); takim.Clear(); farm = false; mermi.Clear(); sayac.Clear(); basT = 0; yerde.Clear(); foreach (var y in yoldas) y.m.Sil(); yoldas.Clear(); panel = dukkanda = false; fx.Temizle(); satici.ForEach(b => b.m.Sil()); satici.Clear(); }
 
         public void Secime() { Kaydet(); if (ruya) { ruya = false; for (int i = 0; i < 3; i++) Gorunus.Dene[i] = null; } if (teklif != null) TeklifKapat(); Bosalt(); P = null; DiyarKur(0); evre = Evre.Secim; ui.Secim(); }
         public void Basla(string ad)
@@ -53,7 +53,7 @@ namespace Kut
             if (!RuyaGordu) { RuyaBas(ad); return; } Bosalt(); var c = Kural.Siniflar[secili]; var k = Oku(secili); bool yeni = k == null; k ??= new Kayit { surum = 6 }; DiyarKur(Mathf.Clamp(k.diyar, 0, 1)); if (k.surum < 4 && k.gorev >= 7) { k.gorev = 7; k.sayac = 0; } if (k.surum < 5 && k.gorev > 0) k.gorev += 2; /* demirci görevi 7. sıradan 4. sıraya geldi */ if (k.surum < 6) { if (k.gorev == 7) { k.gorev = 8; k.sayac = 0; } else if (k.gorev is >= 4 and < 7) k.gorev++; } P = new Kahraman { cls = c, ad = ad, rot = Mathf.PI, lvl = k.lvl, xp = k.xp, akce = k.akce, koz = k.koz, pot = k.pot, kor = k.kor, sakin = 9, m = Tam(secili), yol = k.yol }; if (k.kz?.Length == 8) P.kz = k.kz;
             // eski kayıtta eşya yoktu: seviyesine uygun başlangıç kuşamı verilir
             if (k.eq != null && k.eq.Any(e => e.s == 0)) { foreach (var e in k.eq) P.eq[e.s] = e; P.bag = k.bag ?? new(); if (k.st?.Length == 4) P.st = k.st; if (k.sk != null) for (int i = 0; i < Mathf.Min(9, k.sk.Length); i++) P.sk[i] = k.sk[i]; } else if (yeni) P.eq[0] = new Esya { b = true }; else { int t0 = Kural.KademeOf(k.lvl); P.eq[0] = Kusam.Yap(0, t0, 0, k.arti); P.eq[2] = Kusam.Yap(2, t0); P.eq[4] = Kusam.Yap(4, t0); } P.d = Kusam.Hesap(P); orsYer = 0; gorev = Mathf.Max(0, k.gorev); adet = k.sayac; uyku = k.uyku; P.max = CanOf(); P.hp = P.max; Koy(P, Kural.D.dogus.x, Kural.D.dogus.y); ka = 0; kp = PlayerPrefs.GetFloat("kut.aci", .42f); izle = PlayerPrefs.GetInt("kut.izle", 1) == 1; git = false; kol = Vector2.zero;
-            Doldur(); TakimKur(); DemirciSina(); if (Simdiki.gec && Zemin.No == 1) GorevBitti(); else SefSina();
+            Doldur(); TakimKur(); isin = 0; DemirciSina(); if (Simdiki.gec && Zemin.No == 1) GorevBitti(); else SefSina();
             evre = Evre.Basliyor; say = 3.2f; ui.Oyun(); ui.Gorevi();
         }
         void Doldur()
@@ -127,7 +127,7 @@ namespace Kut
             if (kim is Bot b) { b.oldurme++; if (++b.xp > 3 + b.lv) { b.xp = 0; b.lv++; } }
             if (e.tur.ad == "vein") { uyku = Mathf.Min(100, uyku + 1.6f); fx.Halka(e.x, e.z, 7, "#ff8a26", .8f); ui.Ses("yer"); if (ben) sars = Mathf.Max(sars, .3f); foreach (var y in dusman.Where(o => o.sahip == e && !o.olu).ToList()) { if (ben) y.by.Add(P); Oldur(y, kim); } Sonra(26, () => Dogur("vein", e.x, e.z, 1, null)); }
             else if (e.tur.dev) { foreach (var y in dusman.Where(q => q.sahip == e && !q.olu).ToList()) { y.by.Clear(); Oldur(y, kim); } if (ben) { ui.Ses("seviye"); ui.Titre(200); sars = 1; ui.Bildir(Dil.Al("giantDown", "n", e.ad), Dil.Al("giantSub")); if (pay >= .1f && UnityEngine.Random.value < .25f) { Kese.TilsimVer(1); ui.Haber(Dil.Al("charmFound"), "#8ff0dc"); } } else ui.Haber(Dil.Al("rivalDone", "n", e.ad), "#9fc4ff"); int dn = e.devNo; Sonra(DevDon, () => DevDogur(dn, true)); }
-            else if (e.tur.bas) { ui.Ses("seviye"); ui.Titre(120); ui.Bildir(Dil.Al(e.tur.ad == "konco" ? "koncoDown" : "bogaDown", "n", P.ad), ""); Sonra(Kural.D.basDon, BasDogur); }
+            else if (e.tur.bas) { ui.Ses("seviye"); ui.Titre(120); ui.Bildir(Dil.Al(e.tur.ad == "konco" ? "koncoDown" : "bogaDown", "n", P.ad), ""); basT = BasGorev ? 45 : Kural.D.basDon; }
             else if (e.alan != null) Sonra(R(3, 6), () => { var q = Bos(e.alan); var y = Dogur(e.tur.ad, q.x, q.y, e.alan.lv, e.alan); if (++e.alan.olen % 14 == 0) Sefles(y); else SefSina(); });
         }
         // akçe ve köz saçılır, sonra kahramana uçar
@@ -137,7 +137,7 @@ namespace Kut
         }
         int xpT; float xpS; void XpYaz(float dt) { if (xpT > 0 && (xpS -= dt) < 0) { ui.Sayi(P.x, P.y + 2.9f, P.z, Dil.Al("gotXp", "x", xpT), "#8df07a", 15); xpT = 0; xpS = .7f; } }
         void Ilerlet(string t) { var g = Simdiki; if (g == null || g.diyar != Zemin.No || !g.tur.Contains(t)) { ui.Gorevi(); return; } if (++adet >= g.n) GorevBitti(); ui.Gorevi(); }
-        void GorevBitti() { if (gorev == 2) IlkNadir(); { int o = Mathf.Min(gorev + 1, 12); gorev++; adet = 0; Kazan(20 + o * 14 + P.lvl * 6, 30 + o * 15, o == 1 ? 1 : 3); ui.Bildir(Dil.Al("questDone"), Dil.Al("next", "q", Dil.Al(Simdiki.yazi))); ui.Ses("seviye"); git = false; } DemirciSina(); SefSina(); if (Simdiki.gec && Zemin.No == 1) GorevBitti(); ui.Gorevi(); }
+        void GorevBitti() { if (gorev == 2) IlkNadir(); { int o = Mathf.Min(gorev + 1, 12); gorev++; adet = 0; BasSira(); Kazan(20 + o * 14 + P.lvl * 6, 30 + o * 15, o == 1 ? 1 : 3); ui.Bildir(Dil.Al("questDone"), Dil.Al("next", "q", Dil.Al(Simdiki.yazi))); ui.Ses("seviye"); git = false; } DemirciSina(); SefSina(); if (Simdiki.gec && Zemin.No == 1) GorevBitti(); ui.Gorevi(); }
         void DemirciSina() { var g = Simdiki; if (g != null && g.demirci) { adet = Mathf.Min(P.arti, g.n); if (P.arti >= g.n) GorevBitti(); } }
         void Yaralan(float d, string neden, Mob kim = null)
         {

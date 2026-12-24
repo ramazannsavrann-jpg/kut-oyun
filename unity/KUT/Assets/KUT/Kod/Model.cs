@@ -27,6 +27,8 @@ namespace Kut
         }
         // başlangıç bıçağı: asıl silah gizlenir, sağ eldeki bıçak görünür (parçaları GercekKur hazırlar)
         Transform asil, bicak; bool bk, bkAra; public void Bicak(bool v) { if (!bkAra) { bkAra = true; foreach (var t in g.GetComponentsInChildren<Transform>(true)) { if (t.name == "SilahAsil") asil = t; else if (t.name == "SilahBicak") bicak = t; } } else if (bk == v) return; bk = v; if (asil) asil.gameObject.SetActive(!v); if (bicak) bicak.gameObject.SetActive(v); }
+        // uzaklığa göre yük: yalnız yakındakiler gölge atar, uzaktakilerin hareketi seyrek işlenir
+        float aralik = .03f; bool golgeli = true; Renderer[] cz; public void Yuk(bool golge, bool uzak) { aralik = uzak ? .06f : .03f; if (golgeli == golge) return; golgeli = golge; if (cz == null) { cz = g.GetComponentsInChildren<Renderer>(true); cz = System.Array.FindAll(cz, r => r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off); } foreach (var r in cz) if (r) r.shadowCastingMode = golge ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off; }
         public void Goster(bool v) { if (acik == v) return; acik = v; kok.gameObject.SetActive(v); } public bool Acik => acik;
         public void Sil() { if (gr.IsValid()) gr.Destroy(); if (kok) { if (Application.isPlaying) Object.Destroy(kok.gameObject); else Object.DestroyImmediate(kok.gameObject); } }
         public void Yerlestir(Canli c, float ek = 0) { kok.localPosition = Zemin.Yer(c.x, c.y + ek, c.z); kok.localRotation = Quaternion.Euler(0, -c.rot * Mathf.Rad2Deg, 0); }
@@ -59,7 +61,7 @@ namespace Kut
             Insan(dt, run, 1, ey, o, ag); Ger(ger); g.transform.localRotation = Quaternion.Euler(0, gy * Mathf.Rad2Deg, 0);
         }
         // uzaktakiler ve kalabalık iki karede bir işlenir
-        bool Sira(ref float dt) { if (an == null || !acik) return false; bekle += dt; if (bekle < .03f) return false; dt = bekle; bekle = 0; return true; }
+        bool Sira(ref float dt) { if (an == null || !acik) return false; bekle += dt; if (bekle < aralik) return false; dt = bekle; bekle = 0; return true; }
         /// Deneme çekimi: yaratık durur ya da yürür
         public void Yaratik(float yuru, float dt) { if (an == null) return; if (insan) Insan(dt, yuru, 1, Dur, 0, 0); else { th += dt; for (int i = 0; i < w.Length; i++) { w[i] = i == 0 ? 1 : 0; kl[i].SetTime(yuru > 0 ? (4 + Mathf.Repeat(th * 15, 7)) / 30f : Mathf.PingPong(th * 2.4f, 2.9f) / 30f); } Isle(); } }
         public void Bot(Bot b, float dt)
