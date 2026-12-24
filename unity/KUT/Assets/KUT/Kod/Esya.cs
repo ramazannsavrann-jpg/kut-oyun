@@ -4,7 +4,7 @@ namespace Kut
 {
     [Serializable] public class Ek { public string k; public float v; }
     /// s: yer (0 silah … 7 yüzük), t: basamak, r: nadirlik, p: artı
-    [Serializable] public class Esya { public bool y; /* yeni: henüz bakılmadı */ public int s, t, r, p; public List<Ek> x = new(); }
+    [Serializable] public class Esya { public bool y, b; /* y yeni: henüz bakılmadı, b başlangıç bıçağı */ public int s, t, r, p; public List<Ek> x = new(); }
     public class Toplam { public float atk, dmg, def, hp, hpP, crit, critX, skill, speed, rate, cool, leech, dash, xp, silver; }
 
     /// Eşya, güç puanı ve yetenek kuralları: web denemesindeki gear.js ile aynı sayılar. Uzmanlık yolu burada 5. seviyede açılır.
@@ -20,7 +20,7 @@ namespace Kut
         public static Esya Yap(int s, int t, int r = 0, int p = 0) { var e = new Esya { s = s, t = t, r = r, p = p }; var ks = Ekler.Keys.ToList(); while (e.x.Count < r) { var k = ks[UnityEngine.Random.Range(0, ks.Count)]; if (e.x.Any(q => q.k == k)) continue; var v = Ekler[k]; e.x.Add(new Ek { k = k, v = R1((v.a + v.b * t) * (.8f + Z * .45f) * (r > 3 ? 1.25f : 1)) }); } return e; }
         // yer: bölgenin iyi düşürdüğü eşyalar
         public static Esya Dussun(int lv, float sans, int[] yer) { int t = Kural.KademeOf(lv); if (t > 0 && Z < .25f) t--; float q = Z * 100 - sans; int s = yer != null && Z < .6f ? yer[UnityEngine.Random.Range(0, yer.Length)] : UnityEngine.Random.Range(0, 8); return Yap(s, t, q < 1.2f ? 3 : q < 8 ? 2 : q < 36 ? 1 : 0); }
-        public static Ek AnaDeger(Esya e) { var a = Ana[e.s]; return new Ek { k = a.k, v = R1((a.a + a.b * e.t) * Kat[e.r] * (1 + e.p * .1f)) }; }
+        public static Ek AnaDeger(Esya e) { if (e.b) return new Ek { k = "atk", v = 1 }; var a = Ana[e.s]; return new Ek { k = a.k, v = R1((a.a + a.b * e.t) * Kat[e.r] * (1 + e.p * .1f)) }; }
         public static IEnumerable<Ek> Satirlar(Esya e) => new[] { AnaDeger(e) }.Concat(e.x);
         public static float Skor(Esya e) => e == null ? 0 : Mathf.Round(Satirlar(e).Sum(q => q.v * Ekler[q.k].deger) + (e.s > 0 ? 0 : e.p * 14));
         public static (int akce, int koz) Bozum(Esya e) => (Mathf.RoundToInt((5 + e.t * 7) * (1 + e.r * .8f) + e.p * 6), e.r > 1 ? e.r - 1 : 0);

@@ -116,7 +116,7 @@ s.1	Hunt 6 wolf cubs	6 kurt yavrusu avla
 teamTitle	Team and clan	Takım ve klan
 teamMake	+ Team	+ Takım kur
 teamAdd	+ Invite	+ Davet et
-teamXp	Experience ×{x}  (8 players ×1.35, as a clan ×1.4)	Deneyim ×{x}  (8 kişi ×1.35, klanca ×1.4)
+teamXp	Experience ×{x}  (8 players ×1.6, as a clan ×1.65)	Deneyim ×{x}  (8 kişi ×1.6, klanca ×1.65)
 invite	Invite	Davet et
 kick	Remove	Çıkar
 others	Others {a}/{b}	Diğerleri {a}/{b}
@@ -197,3 +197,34 @@ yd.ocakli5	Hits from afar and stuns	Uzaktan vurur, sersemletir
 ocakli.s6	Mountain Fall	Dağ Düşüşü
 yd.ocakli6	Leaps on the target	Hedefin üstüne atlar
 nextPct	(next {p}%)	(sonraki %{p})
+s.silah	Buy your own weapon at the weapon shop	Silahçıdan kendi silahını al
+w.knife	Starter Knife	Çırak Bıçağı
+needWeapon	Buy your weapon first, then use skills	Önce silahını al, sonra yetenek kullanırsın
+gotWeapon	You have your weapon	Silahını kuşandın
+gotWeaponSub	Your skills are open now	Yeteneklerin açıldı
+place.shop	Shops	Dükkânlar
+shopWeapon	Weapon seller	Silahçı
+shopArmor	Armour seller	Zırhçı
+goWeapon	Weapon shop	Silahçıya bak
+goArmor	Armour shop	Zırhçıya bak
+goPotion	Potion shop	İksirciye bak
+shopT0	Weapon	Silah
+shopT1	Armour	Zırh
+shopT2	Jewels	Takı
+shopT3	Potion	İksir
+shopMoney	You have {g} silver	{g} akçen var
+shopPick	Choose something	Bir şey seç
+shopTip	The shop sells plain gear. Better pieces drop from monsters.	Dükkân düz eşya satar. İyileri yaratıklardan düşer.
+shopBuy	Buy	Satın al
+shopBuyG	Buy: {g}	Al: {g}
+shopWorn	Bought and put on	Aldın ve kuşandın
+shopBag	Bought, it is in your bag	Aldın, çantanda
+shopPoor	Not enough silver	Akçen yetmiyor
+shopLow	Needs level {l}	{l}. seviye gerekiyor
+shopFull	Your bag is full	Çantan dolu
+shopPot	{n} potions	{n} iksir
+shopPotSub	You carry {h}	Yanında {h} tane var
+sellWeakS	Sell spares +{g}	Fazlayı sat +{g}
+sellNoneS	Nothing to sell	Satacak yok
+teamLeave	Leave team	Takımdan çık
+teamLeft	You left the team	Takımdan çıktın

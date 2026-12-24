@@ -25,7 +25,7 @@ namespace Kut
             if (m == null) { bool ist = Simdiki.tur.Contains("vein"); m = s ?? dusman.Where(q => Gecerli(q, 15) && !q.tur.dev && (ist || q.tur.ad != "vein")).OrderBy(q => U(q, P) - q.r - (Simdiki.tur.Contains(q.tur.ad) ? 6 : 0) + Mathf.Max(0, q.lv - P.lvl - 2) * 2.5f).FirstOrDefault() ?? dusman.Where(q => Gecerli(q, 7) && !q.tur.dev).OrderBy(q => U(q, P)).FirstOrDefault(); }
             if (m == null) { if (dusman.Any(q => q.tur.dev && Gecerli(q, 9))) ui.Bildir("", Dil.Al("giantTap")); Bosa(); return; } if (P.kilit != m || !P.savas) Sec(m);
         }
-        void Bosa() { if (P.cdA > 0) return; P.cdA = P.cls.hiz; Hareket("vur", P.cls.hiz * .95f, .38f, () => ui.Ses("savur")); }
+        void Bosa() { if (P.cdA > 0) return; P.cdA = El.hiz; Hareket("vur", El.hiz * .95f, .38f, () => ui.Ses("savur")); }
         /// Ekrana dokununca: parmağın altındaki düşmanı seçer. v: 0..1 ekran yeri
         public bool Dokun(Vector2 v)
         {
@@ -34,7 +34,7 @@ namespace Kut
         }
         void Savas(float dt)
         {
-            var m = P.kilit; if (!Gecerli(m, 24)) { P.savas = false; P.bekleyen = 0; return; } var C = P.cls; float d = U(m, P) - m.r, men = P.bekleyen > 0 ? Mathf.Min(C.menzil, 3.6f) : C.menzil; bool vuruyor = P.vur != null && P.vur.t < P.vur.sure * .8f; if (d > men - .15f) { if (!vuruyor) Yuru(dt, m.x, m.z, .1f); return; }
+            var m = P.kilit; if (!Gecerli(m, 24)) { P.savas = false; P.bekleyen = 0; return; } var C = El; float d = U(m, P) - m.r, men = P.bekleyen > 0 ? Mathf.Min(C.menzil, 3.6f) : C.menzil; bool vuruyor = P.vur != null && P.vur.t < P.vur.sure * .8f; if (d > men - .15f) { if (!vuruyor) Yuru(dt, m.x, m.z, .1f); return; }
             if (P.bekleyen > 0) { int i = P.bekleyen; P.bekleyen = 0; Yetenek(i); return; } if (vuruyor || P.cdA > 0) { if (!vuruyor) Bak(m); return; } Bak(m); float vs = C.hiz * P.d.rate / (P.hizT > 0 ? 1 + P.gucO : 1); P.cdA = vs; P.kombo = (P.kombo + 1) % 3; bool agir = P.kombo == 0; float kat = (agir ? 1.45f : 1) * (C.yakin > 0 ? 1.25f : 1);
             Hareket("vur", vs * .98f, .4f, () =>
             {
@@ -99,7 +99,7 @@ namespace Kut
         void Serit(float x, float z, float a, float boy, float en, float s) { var o = fx.Uyar("serit", s, (t, k) => t.localScale = new(en, 1, boy * Mathf.Min(1, .3f + k * 1.6f)), .24f); float y0 = Zemin.Yuk(x, z), tum = 0; for (int i = 1; i < 10; i++) { float u = boy * i / 10, yb = Zemin.Yuk(x + Mathf.Sin(a) * boy, z + Mathf.Cos(a) * boy); tum = Mathf.Max(tum, Zemin.Yuk(x + Mathf.Sin(a) * u, z + Mathf.Cos(a) * u) - Mathf.Lerp(y0, yb, i / 10f)); } o.localPosition = Zemin.Yer(x, y0 + .22f + Mathf.Min(tum, .8f), z); float y2 = Zemin.Yuk(x + Mathf.Sin(a) * boy, z + Mathf.Cos(a) * boy); o.localRotation = Quaternion.Euler(-Mathf.Atan2(y2 - Zemin.Yuk(x, z), boy) * Mathf.Rad2Deg, -a * Mathf.Rad2Deg, 0); }
 
         // ---- eşya ----
-        public string EsyaAdi(Esya e) => (e.r > 0 ? Dil.Al("r." + e.r) + " " : "") + Dil.Al("t." + e.t) + " " + (e.s > 0 ? Dil.Al("sl." + Kusam.Yer[e.s]) : Dil.Al("w." + P.cls.ad)) + (e.p > 0 ? " +" + e.p : "");
+        public string EsyaAdi(Esya e) => (e.r > 0 ? Dil.Al("r." + e.r) + " " : "") + (e.b ? "" : Dil.Al("t." + e.t) + " ") + (e.s > 0 ? Dil.Al("sl." + Kusam.Yer[e.s]) : Dil.Al(e.b ? "w.knife" : "w." + P.cls.ad)) + (e.p > 0 ? " +" + e.p : "");
         static int[] Bolge(string t) => t switch { "wolf" => new[] { 3, 4 }, "boz" => new[] { 1, 5 }, "yonga" => new[] { 2, 7 }, "vein" => new[] { 0, 0, 6 }, "ak" => new[] { 3, 4 }, "obur" => new[] { 6, 7 }, "buz" => new[] { 1, 2 }, "arcura" => new[] { 0, 2, 5 }, _ => null };
         void EsyaDus(Mob e)
         {
@@ -118,7 +118,7 @@ namespace Kut
             if (P.bag.Count >= Kusam.CantaBoy) { var z = P.bag.Append(it).OrderBy(e => e.r).ThenBy(e => e.p).ThenBy(Kusam.Skor).First(); var b = Kusam.Bozum(z); P.akce += b.akce; P.koz += b.koz; ui.Haber(Dil.Al("bagFull", "n", EsyaAdi(z), "g", b.akce), "#ffb08a"); if (z == it) return; P.bag.Remove(z); }
             it.y = true; P.bag.Add(it); if (P.bag.Count is 20 or 24) ui.Haber(Dil.Al(P.bag.Count < 24 ? "bagNear" : "bagIsFull"), "#ff9a86"); ui.Haber(Dil.Al("found", "n", EsyaAdi(it)), Kusam.Renk[it.r]); ui.Ses("akce");
         }
-        public float SaldiriGucu => Guc(); public int GucSayisi(Oyun.Kahraman P) { var d = Kusam.Hesap(P); float g = (8 + P.lvl * 2.3f + d.atk) * (1 + P.arti * .17f) * (1 + Mathf.Min(10, P.kor) * .08f) * P.cls.atk * d.dmg * (1 + d.crit / 100 * (d.critX - 1)), hp = (P.cls.hp * (1 + (P.lvl - 1) * .11f) + d.hp) * d.hpP; return Mathf.RoundToInt(g * 7 + hp * .7f + d.def * 6 + (d.skill - 1) * 300); }
+        public float SaldiriGucu => Guc(); public int GucSayisi(Oyun.Kahraman P) { var d = Kusam.Hesap(P); float g = (8 + P.lvl * 2.3f + d.atk) * (1 + P.arti * .17f) * (1 + Mathf.Min(10, P.kor) * .08f) * (P.eq[0] is { b: true } ? BicakEl : P.cls).atk * d.dmg * (1 + d.crit / 100 * (d.critX - 1)), hp = (P.cls.hp * (1 + (P.lvl - 1) * .11f) + d.hp) * d.hpP; return Mathf.RoundToInt(g * 7 + hp * .7f + d.def * 6 + (d.skill - 1) * 300); }
         /// Bu eşya giyilse güç ne kadar değişir
         public int GucFarki(Esya it) { int a = GucSayisi(P); var o = P.eq[it.s]; P.eq[it.s] = it; int b = GucSayisi(P); P.eq[it.s] = o; return b - a; }
         public void Yenile(bool dolu = false) { float o = P.max; P.d = Kusam.Hesap(P); P.max = CanOf(); P.hp = dolu ? P.max : Mathf.Clamp(P.hp + Mathf.Max(0, P.max - o), 1, P.max); DemirciSina(); ui.Gorevi(); }
